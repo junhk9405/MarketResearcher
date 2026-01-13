@@ -134,6 +134,11 @@ class GraphState:
         self.db_query_params: Dict[str, Any] = {}
         self.db_context: Optional[str] = None  # DB 조회 결과 (문자열로)
         self.db_sufficient: bool = False  # DB 결과가 충분한지 여부
+        # 웹 검색 확인(사용자 동의) 상태
+        self.pending_web_search: bool = False
+        self.pending_web_search_query: Optional[str] = None
+        self.pending_web_search_intent: Optional[IntentType] = None  # comparison/recommendation 등
+        self.web_search_mode: Optional[IntentType] = None  # 실제 웹검색 응답 포맷 결정용
         # 기타
         self.form_config: Optional[FormConfig] = None
         self.recommendations: List[Recommendation] = []
@@ -164,6 +169,7 @@ class GraphState:
             },
             "phase": self.phase.value,
             "current_action": self.current_action.value if self.current_action else None,
+            "pending_web_search": self.pending_web_search,
             "recommendations": [
                 {
                     "solution_id": r.solution_id,

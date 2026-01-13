@@ -4,6 +4,7 @@ LangGraph 노드 정의 - Intent Router 기반 구조 + Neo4j 연동
 """
 
 import json
+import re
 from typing import Dict, Any, Optional
 
 from graph.state import (
@@ -82,10 +83,67 @@ def _reset_requirement_state(state: GraphState) -> None:
     state.db_query_params = {}
     state.db_context = None
     state.db_sufficient = False
+    state.pending_web_search = False
+    state.pending_web_search_query = None
+    state.pending_web_search_intent = None
+    state.web_search_mode = None
     state.form_config = None
     state.recommendations = []
     state.search_results = []
     state.error = None
+
+
+def _parse_yes_no(user_message: str) -> Optional[bool]:
+    """사용자 입력을 네/아니오로 해석. 애매하면 None."""
+    text = (user_message or "").strip().lower()
+    if not text:
+        return None
+
+    yes = {
+        "네", "응", "어", "ㅇㅇ", "그래", "좋아", "오케이", "ok", "ㅇㅋ", "진행", "해", "해줘", "해볼래",
+        "찾아봐", "검색해", "검색해줘", "웹검색", "웹 검색", "해줘요"
+    }
+    no = {
+        "아니", "아니오", "ㄴㄴ", "no", "안돼", "안 해", "안할래", "하지마", "스킵", "괜찮아", "필요없어"
+    }
+
+    if text in yes:
+        return True
+    if text in no:
+        return False
+
+    # 포함 휴리스틱
+    if any(k in text for k in ["해줘", "진행", "웹", "검색", "해봐", "찾아봐", "ok", "ㅇㅋ"]):
+        if any(k in text for k in ["안", "하지", "말", "필요없", "괜찮"]):
+            return False
+        return True
+    if any(k in text for k in ["아니", "안", "하지마", "필요없", "스킵"]):
+        return False
+
+    return None
+
+
+def _is_greeting_only(user_message: str) -> bool:
+    """인사만 있는 메시지인지 판단 (인사+질문은 인사로 보지 않음)."""
+    text = (user_message or "").strip().lower()
+    if not text:
+        return False
+    return re.match(r"^(안녕|안녕하세요|안녕하십니까|하이|hello|hi)\s*[!?.~]*\s*$", text) is not None
+
+
+def _is_thanks_only(user_message: str) -> bool:
+    """감사만 있는 메시지인지 판단 (감사+질문은 감사로 보지 않음)."""
+    text = (user_message or "").strip().lower()
+    if not text:
+        return False
+    return re.match(r"^(고마워(요)?|감사(합니다)?|땡큐|thank(s)?)\s*[!?.~]*\s*$", text) is not None
+
+
+def _strip_leading_greeting(user_message: str) -> str:
+    """문장 앞 인사말을 제거해 질문/요청만 남김."""
+    text = (user_message or "").strip()
+    # 예: "안녕하세요, AI 인프라 알려주세요" → "AI 인프라 알려주세요"
+    return re.sub(r"^(안녕|안녕하세요|안녕하십니까|하이|hello|hi)\s*[!?.~,]*\s*", "", text, flags=re.IGNORECASE).strip()
 
 
 def _fallback_response(db_results: list, web_results: str) -> str:
@@ -403,8 +461,31 @@ def web_search_node(state: GraphState, perplexity: PerplexityClient, llm: LLMCli
         
         print(f"[DEBUG] Perplexity 검색 완료: {len(search_result.content)}자")
         
-        # LLM으로 결과 정리
+        # LLM으로 결과 정리 (비교 모드면 표 형태 우선)
         if llm and llm.is_available():
+            if getattr(state, "web_search_mode", None) == IntentType.COMPARISON:
+                compare_prompt = COMPARISON_PROMPT.format(
+                    comparison_targets=search_query,
+                    search_result=search_result.content,
+                    user_context=conversation_context
+                )
+                response = llm.complete(compare_prompt, system_prompt=SYSTEM_PROMPT)
+
+                message = response.content if response else search_result.content
+                state.form_config = None
+                state.add_message(
+                    "assistant",
+                    message,
+                    action_type=ActionType.MESSAGE,
+                    metadata={"search_query": search_query, "citations": search_result.citations}
+                )
+                state.db_context = None
+                state.db_sufficient = False
+                state.needs_db_lookup = False
+                state.search_query = None
+                state.web_search_mode = None
+                return state
+
             reformat_prompt = WEB_SEARCH_REFORMAT_PROMPT.format(
                 conversation_context=conversation_context,
                 user_question=user_message,
@@ -437,6 +518,7 @@ def web_search_node(state: GraphState, perplexity: PerplexityClient, llm: LLMCli
                 state.db_sufficient = False
                 state.needs_db_lookup = False
                 state.search_query = None
+                state.web_search_mode = None
                 return state
         
         # LLM 없으면 원본 그대로
@@ -450,6 +532,7 @@ def web_search_node(state: GraphState, perplexity: PerplexityClient, llm: LLMCli
         state.db_sufficient = False
         state.needs_db_lookup = False
         state.search_query = None
+        state.web_search_mode = None
         return state
         
     except Exception as e:
@@ -462,6 +545,7 @@ def web_search_node(state: GraphState, perplexity: PerplexityClient, llm: LLMCli
             f"검색 중 문제가 발생했습니다. 다시 질문해주시겠어요?",
             action_type=ActionType.MESSAGE
         )
+        state.web_search_mode = None
         return state
 
 
@@ -885,9 +969,38 @@ JSON으로 답변:
         print(f"[DEBUG] ⚠️ Neo4j 사용 불가 또는 키워드 없음")
     
     # ============================================
+    # 2.5️⃣ DB 0건 정책: 웹검색 여부 사용자에게 묻기 (C 전략)
+    # ============================================
+    if len(db_results) == 0:
+        if perplexity and perplexity.is_available():
+            state.pending_web_search = True
+            state.pending_web_search_query = last_user_message
+            state.pending_web_search_intent = IntentType.RECOMMENDATION
+            state.web_search_mode = None
+
+            state.form_config = None
+            state.add_message(
+                "assistant",
+                "내부 DB(Neo4j)에서는 지금 요청과 직접 매칭되는 후보를 찾지 못했어요.\n\n웹 검색으로 후보를 찾아서 추천을 이어갈까요? (네/아니오)",
+                action_type=ActionType.MESSAGE
+            )
+            state.phase = ConversationPhase.RECOMMENDATION
+            return state
+
+        state.form_config = None
+        state.add_message(
+            "assistant",
+            "내부 DB(Neo4j)에서는 후보를 찾지 못했고, 현재 웹 검색도 사용할 수 없어요.\n\n어떤 **카테고리/용도** 기준으로 추천받고 싶으세요? (예: 고객문의/라이브채팅/헬프데스크/CRM/협업툴)",
+            action_type=ActionType.MESSAGE
+        )
+        state.phase = ConversationPhase.SLOT_FILLING
+        return state
+
+    # ============================================
     # 3️⃣ DB 결과가 부족하면 Perplexity 보완
     # ============================================
-    use_perplexity = len(db_results) < 2  # 2개 미만이면 보완
+    # 주의: DB 0건은 위에서 사용자 동의(네/아니오)를 받고 처리한다.
+    use_perplexity = 0 < len(db_results) < 2  # 1개만 있을 때만 보완
     
     if use_perplexity and perplexity and perplexity.is_available():
         print(f"[DEBUG] DB 결과 부족 ({len(db_results)}개) → Perplexity 보완 검색...")
@@ -1025,6 +1138,7 @@ JSON으로 답변:
 def general_qa_node(state: GraphState, llm: LLMClient) -> GraphState:
     """일반 대화 처리"""
     user_message = _get_last_user_message(state)
+    cleaned_user_message = _strip_leading_greeting(user_message)
     
     # 대화가 이미 진행 중인지 확인 (메시지가 4개 이상이면 진행 중)
     is_conversation_ongoing = len(state.messages) > 4
@@ -1041,7 +1155,7 @@ def general_qa_node(state: GraphState, llm: LLMClient) -> GraphState:
         return state
     
     # 인사 처리 - 대화 시작 시만
-    if any(word in user_message.lower() for word in ["안녕", "하이", "hello", "hi"]):
+    if _is_greeting_only(user_message):
         if is_conversation_ongoing:
             # 대화 중간에 "안녕"은 인사가 아니라 다른 의미일 수 있음
             state.add_message(
@@ -1055,15 +1169,24 @@ def general_qa_node(state: GraphState, llm: LLMClient) -> GraphState:
                 "안녕하세요! 무엇을 도와드릴까요? 😊",
                 action_type=ActionType.MESSAGE
             )
+        # 인사 응답으로 턴을 끝낼 때는 DB 컨텍스트 오염을 막기 위해 비움
+        state.db_context = None
+        state.db_sufficient = False
+        state.needs_db_lookup = False
+        state.search_query = None
         return state
     
     # 감사 처리
-    if any(word in user_message.lower() for word in ["고마워", "감사", "땡큐", "thank"]):
+    if _is_thanks_only(user_message):
         state.add_message(
             "assistant",
             "도움이 되셨다니 기쁩니다! 더 궁금한 것이 있으시면 언제든 물어보세요. 😊",
             action_type=ActionType.MESSAGE
         )
+        state.db_context = None
+        state.db_sufficient = False
+        state.needs_db_lookup = False
+        state.search_query = None
         return state
     
     # 대화 중간의 일반 응답 - LLM으로 자연스럽게 처리
@@ -1097,7 +1220,7 @@ def general_qa_node(state: GraphState, llm: LLMClient) -> GraphState:
 """
             
             response = llm.complete(
-                prompt=f"대화 이력:\n{conversation_context}\n{db_info}\n{context_info}\n사용자: {user_message}\n\n자연스럽게 답변하세요.",
+                prompt=f"대화 이력:\n{conversation_context}\n{db_info}\n{context_info}\n사용자: {cleaned_user_message or user_message}\n\n자연스럽게 답변하세요.",
                 system_prompt="당신은 친절한 IT/AI 솔루션 어드바이저입니다. 전문적이지만 편한 말투로 답변하세요. 문단 사이에 빈 줄을 넣어 가독성을 높이세요."
             )
             
@@ -1226,6 +1349,59 @@ def response_node(
     print(f"[DEBUG] Router LLM: {intent_llm.model if intent_llm else 'N/A'}")
     print(f"[DEBUG] Summary LLM: {recommend_llm.model if recommend_llm else 'N/A'}")
     print(f"[DEBUG] 현재 phase: {state.phase}")
+
+    # ============================================
+    # 웹 검색 동의(네/아니오) 대기 처리
+    # ============================================
+    if getattr(state, "pending_web_search", False):
+        user_reply = _get_last_user_message(state)
+        decision = _parse_yes_no(user_reply)
+
+        if decision is True:
+            # 동의 → 저장된 쿼리로 웹 검색 실행
+            state.search_query = state.pending_web_search_query or state.search_query
+            state.web_search_mode = state.pending_web_search_intent
+            state.pending_web_search = False
+            state.pending_web_search_query = None
+            state.pending_web_search_intent = None
+            return web_search_node(state, perplexity, llm)
+
+        if decision is False:
+            # 거절 → 비교 기준 제시 + 질문 1개
+            pending_intent = state.pending_web_search_intent
+            state.pending_web_search = False
+            state.pending_web_search_query = None
+            state.pending_web_search_intent = None
+            state.web_search_mode = None
+
+            criteria = (
+                "**비교 기준(체크리스트)**\n"
+                "- 기능 범위(티켓/라이브채팅/챗봇/지식베이스)\n"
+                "- 가격/과금(좌석/MAU/건수/애드온)\n"
+                "- 연동(Slack/Jira/CRM/SSO)\n"
+                "- 보안/권한/감사로그(SOC2/ISO, RBAC)\n"
+                "- 운영/확장(멀티채널, SLA, 관리자 기능)\n"
+            )
+
+            if pending_intent == IntentType.COMPARISON:
+                question = "웹 검색 없이 내부 DB 기준으로만 비교하려면, 어떤 **용도/카테고리** 기준으로 보면 될까요? (예: 고객문의/헬프데스크/CRM/협업툴)"
+            else:
+                question = "웹 검색 없이 내부 DB 후보로 추천하려면, 어떤 **용도/카테고리** 기준으로 추천받고 싶으세요? (예: 고객문의/헬프데스크/CRM/협업툴)"
+
+            state.add_message(
+                "assistant",
+                f"알겠습니다. 내부 DB에 없는 제품은 근거 없이 비교/추천하지 않을게요.\n\n{criteria}\n\n{question}",
+                action_type=ActionType.MESSAGE
+            )
+            return state
+
+        # 애매한 답 → 다시 한 번만 확인
+        state.add_message(
+            "assistant",
+            "웹 검색으로 후보를 찾아볼까요? (네/아니오)",
+            action_type=ActionType.MESSAGE
+        )
+        return state
     
     # 확인 단계 처리
     if state.phase == ConversationPhase.CONFIRMATION:
@@ -1337,6 +1513,28 @@ def response_node(
         if state.needs_db_lookup and neo4j and neo4j.is_available():
             print(f"[DEBUG] DB 조회 실행...")
             state = db_lookup_node(state, neo4j, llm, perplexity)
+
+        # 비교 요청 + DB 0건이면: 웹 검색 여부를 사용자에게 먼저 물어본다 (C 전략)
+        if intent == IntentType.COMPARISON:
+            if (state.db_context or "").strip() == "[DB 조회 결과 없음]":
+                if perplexity and perplexity.is_available():
+                    state.pending_web_search = True
+                    state.pending_web_search_query = _get_last_user_message(state)
+                    state.pending_web_search_intent = IntentType.COMPARISON
+                    state.form_config = None
+                    state.add_message(
+                        "assistant",
+                        "내부 DB(Neo4j)에는 요청하신 비교 대상이 없어요.\n\n웹 검색으로 제품 정보를 찾아서 비교해볼까요? (네/아니오)",
+                        action_type=ActionType.MESSAGE
+                    )
+                    return state
+                else:
+                    state.add_message(
+                        "assistant",
+                        "내부 DB(Neo4j)에는 요청하신 비교 대상이 없고, 현재 웹 검색도 사용할 수 없어요.\n\n제품명 철자/공식명 또는 비교 기준(용도)을 하나만 더 알려주실래요?",
+                        action_type=ActionType.MESSAGE
+                    )
+                    return state
         
         # Intent에 따라 분기
         if intent == IntentType.WEB_SEARCH:
