@@ -1,0 +1,117 @@
+{
+  "solution": {
+    "id": "sol_grafana_cloud",
+    "name": "Grafana Cloud",
+    "description": "Grafana Cloud는 Grafana Labs가 제공하는 완전 관리형 풀스택 관측 가능성 플랫폼으로, 메트릭스, 로그, 트레이스, 프로파일 및 대시보드를 단일 플랫폼에서 통합하여 애플리케이션과 인프라의 가시성을 제공합니다. OpenTelemetry와 Prometheus를 네이티브로 지원해 프론트엔드부터 인프라 레이어까지 데이터를 상관 분석하여 근본 원인 탐색(MTTR 감소)을 돕습니다. 핵심 가치는 오픈 표준 기반의 벤더 락인 방지, AI 기반 온보딩과 워크플로 가속, 그리고 비용 효율적 데이터 관리에 있습니다.",
+    "features": [
+      {
+        "name": "애플리케이션 관측 대시보드",
+        "detail": "OpenTelemetry 기반 서비스 인벤토리와 동적 서비스 맵으로 실시간 서비스 성능 추적 및 의존성 시각화 제공"
+      },
+      {
+        "name": "전체 스택 상관 분석",
+        "detail": "메트릭스, 로그, 트레이스, 프로파일을 OpenTelemetry 모델로 통합해 한 클릭으로 근본 원인 탐색 지원"
+      },
+      {
+        "name": "이상 탐지 및 베이스라이닝",
+        "detail": "성능 메트릭스 자동 베이스라인 설정 및 이상 감지, 속성별 그룹화/필터링 기능 제공"
+      },
+      {
+        "name": "Adaptive Telemetry",
+        "detail": "중요한 신호를 자동 증폭해 노이즈를 제거하고 메트릭스/로그/트레이스 비용을 절감"
+      },
+      {
+        "name": "AI 지원 온보딩 및 워크플로",
+        "detail": "AI 에이전트로 인시던트 분석을 가속화하고 지식 그래프 기반의 컨텍스트 풍부 알림 제공"
+      },
+      {
+        "name": "클라우드 제공자 관측",
+        "detail": "AWS/Azure 등 자동 서비스 감지와 out-of-the-box 대시보드로 멀티클라우드 모니터링 지원"
+      },
+      {
+        "name": "OpenTelemetry/Prometheus 통합",
+        "detail": "기존 도구와의 원활한 연결로 벤더 락인 방지 및 PromQL 쿼리 지원"
+      }
+    ],
+    "strengths": [
+      "오픈 표준 우선 - OpenTelemetry와 Prometheus를 완벽 지원해 기존 스택을 유지하면서 통합 가능하며 벤더 락인이 없음",
+      "빠른 시작과 확장성 - AI 온보딩으로 빠른 셋업이 가능하고 수백만 시계열을 처리할 수 있는 확장성 보유",
+      "비용 효율 - 실용적인 무료 티어 제공과 Adaptive Telemetry로 데이터 비용 절감(주장: 35-50%)",
+      "보안 및 컴플라이언스 - SOC 2, GDPR, FedRAMP High 등 엔터프라이즈 수준의 컴플라이언스 및 SLA 지원"
+    ],
+    "weaknesses": [
+      "셀프 호스팅 한계 - Grafana OSS는 시각화/알림 중심이라 풀 관측 기능을 위해서는 Cloud 사용이 필요할 수 있음",
+      "가격 세부 불투명 - 유료 티어의 정확한 가격 공개가 제한되어 대규모 도입 시 비용 예측이 어려움",
+      "복잡 환경 초기 셋업 - 고도로 커스텀된 환경에서는 OpenTelemetry 도입의 학습 곡선 존재"
+    ],
+    "use_cases": [
+      "멀티클라우드 인프라 및 서비스 모니터링",
+      "애플리케이션 MTTR 최소화 및 근본 원인 분석",
+      "Kubernetes 및 OpenTelemetry 기반 DevOps 관측 플랫폼",
+      "스타트업의 빠른 시범 도입(무료 티어), 엔터프라이즈의 컴플라이언스 준수 관측"
+    ],
+    "deployment_type": [
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "확인필요",
+      "pricing_model": "사용량 기반"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "모니터링",
+    "mad_category": "Infrastructure - Integrate & Operate",
+    "mad_subcategory": "Cloud Observability",
+    "support_korean": "",
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_grafanalabs",
+    "name": "Grafana Labs",
+    "description": "오픈소스 기반의 시각화 및 관측 솔루션을 제공하는 회사"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Datadog",
+        "comparison": "에이전트 중심의 통합 APM/모니터링 솔루션으로 벤더 락인 성향이 강한 반면, Grafana는 오픈 표준과 멀티클라우드/오픈소스 호환성에서 강점"
+      },
+      {
+        "name": "New Relic",
+        "comparison": "풀스택 관측을 지원하지만 Grafana는 무료 티어와 OpenTelemetry 네이티브 지원으로 비용 효율성과 표준 기반 통합에서 우위"
+      },
+      {
+        "name": "Google Cloud Observability",
+        "comparison": "GCP 네이티브 관측 솔루션으로 GCP 통합성이 강한 반면 Grafana는 멀티클라우드 지원 및 오픈소스 호환성에서 강점"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Kubernetes",
+        "direction": "upstream",
+        "use_case": "컨테이너 오케스트레이션과 서비스 의존성 모니터링 연동"
+      },
+      {
+        "name": "Prometheus",
+        "direction": "upstream",
+        "use_case": "메트릭 수집 및 PromQL 쿼리를 통한 통합 모니터링"
+      },
+      {
+        "name": "OpenTelemetry",
+        "direction": "upstream",
+        "use_case": "애플리케이션 텔레메트리 표준화 및 데이터 수집"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_grafanalabs_20251229_150438.json",
+    "converted_at": "2025-12-29T16:29:16.838595",
+    "original_collected_at": "2025-12-29T15:04:38.237794"
+  }
+}

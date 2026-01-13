@@ -1,0 +1,118 @@
+{
+  "solution": {
+    "id": "sol_groq_lpu",
+    "name": "Groq LPU",
+    "description": "Groq LPU는 AI 추론에 특화된 고성능 가속기 칩으로, 저지연과 고처리량을 제공해 전통 GPU의 병목현상을 해결한다. Tensor Streaming Processor(TSP) 아키텍처와 온칩 SRAM을 통해 대형 언어모델(LLM)을 실시간으로 처리하며 메모리 대역폭을 극대화한다. 핵심 가치는 GPU 대비 높은 에너지 효율성과 속도 우위로 실시간 AI 애플리케이션에 적합하다는 점이다.",
+    "features": [
+      {
+        "name": "저지연 AI 추론",
+        "detail": "밀리초 단위 응답으로 LLM 및 생성 AI 워크로드를 처리하며 GPU 대비 2배 이상 빠른 처리 속도 제공"
+      },
+      {
+        "name": "온칩 SRAM 메모리",
+        "detail": "80TB/s 대역폭으로 외부 메모리 의존을 줄이고 캐시 미스 없이 데이터 스트리밍 처리"
+      },
+      {
+        "name": "프로그래머블 어셈블리 라인 아키텍처",
+        "detail": "모델 독립적 컴파일러와 정적 스케줄링으로 소프트웨어 우선 원칙을 적용, 병목 현상 제거"
+      },
+      {
+        "name": "텐서 병렬 처리",
+        "detail": "단일 레이어를 여러 칩에 분산 처리해 대규모 모델(수십억~조 단위 파라미터) 스케일링 지원"
+      },
+      {
+        "name": "결정론적 실행",
+        "detail": "단일 코어 설계로 예측 가능한 실행 보장, 인터럽트나 동적 스케줄링 오버헤드 제거"
+      },
+      {
+        "name": "에너지 효율",
+        "detail": "GPU 대비 낮은 전력 소비(약 1/3)로 대규모 배포 시 전력 비용 절감"
+      },
+      {
+        "name": "TruePoint 수치 처리",
+        "detail": "추론 품질을 유지하면서 속도를 최적화하는 수치 처리 방식 제공"
+      }
+    ],
+    "strengths": [
+      "속도 우위 - GPU 대비 높은 메모리 대역폭(약 10배)과 2배 이상의 처리량으로 실시간 AI에 적합",
+      "비용/에너지 효율 - GPU 대비 비용 및 전력 효율성이 높아 대규모 배포 시 경제적 이점",
+      "추론 특화 설계 - 훈련이 아닌 순수 추론에 최적화되어 '제로 웨이스트 사이클' 달성",
+      "소프트웨어 중심 - 범용 컴파일러로 다양한 모델과의 호환성 확보"
+    ],
+    "weaknesses": [
+      "훈련 미지원 - 모델 훈련 워크로드에는 부적합하여 별도 GPU 의존 필요",
+      "범용성 제한 - 선형대수 중심 설계로 비-AI 작업이나 복잡한 멀티태스킹에 제약",
+      "성숙도 - 생태계 및 대규모 생산 측면에서 Nvidia 수준의 성숙도에는 미치지 못함(확인필요)"
+    ],
+    "use_cases": [
+      "실시간 챗봇/대화형 AI 추론",
+      "자율주행 및 로보틱스의 저지연 추론",
+      "에이전틱 AI 및 실시간 생성 AI 애플리케이션"
+    ],
+    "deployment_type": [
+      "On-premise",
+      "Cloud",
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "별도문의",
+      "pricing_model": "사용량"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Hardware",
+    "functional_role": "GPU서버",
+    "mad_category": "Machine Learning & Artificial Intelligence - Run & Deploy",
+    "mad_subcategory": "AI Hardware",
+    "support_korean": "확인필요",
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_groq",
+    "name": "Groq",
+    "description": "Groq는 고성능 AI 추론용 하드웨어와 클라우드 서비스를 제공하는 기업이다."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "NVIDIA GPU",
+        "comparison": "범용 훈련/추론 지원하나 지연/비용/전력 면에서 Groq보다 불리함; Groq는 추론에서 저지연·고효율을 강조"
+      },
+      {
+        "name": "Google TPU",
+        "comparison": "추론에 최적화된 TPU와 경쟁하나 Groq는 온칩 메모리와 저지연 측면에서 실시간 앱에 더 적합하다고 주장"
+      },
+      {
+        "name": "AMD Instinct",
+        "comparison": "GPU 기반 솔루션으로 유사한 범용성 제약이 있으며 Groq는 에너지 효율 및 추론 특화 설계로 차별화"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Kubernetes",
+        "direction": "upstream",
+        "use_case": "오케스트레이션 및 GroqCloud 클러스터 관리"
+      },
+      {
+        "name": "Hugging Face Transformers",
+        "direction": "parallel",
+        "use_case": "LLM 모델 로드 및 Groq 컴파일러 연동"
+      },
+      {
+        "name": "Ray",
+        "direction": "upstream",
+        "use_case": "분산 컴퓨팅으로 LPU 워크로드 스케일링"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_groq_lpu_20251229_145510.json",
+    "converted_at": "2025-12-29T16:30:42.218248",
+    "original_collected_at": "2025-12-29T14:55:10.931077"
+  }
+}

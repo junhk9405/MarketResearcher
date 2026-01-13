@@ -1,0 +1,118 @@
+{
+  "solution": {
+    "id": "sol_onetrust",
+    "name": "OneTrust",
+    "description": "OneTrust는 개인정보 보호, 보안, 데이터 거버넌스 및 책임 있는 AI 관리를 위한 통합 SaaS 플랫폼으로 기업의 규정 준수와 데이터 오용 방지를 자동화합니다. 동의 관리, 데이터 매핑, 제3자 위험 평가 등으로 개인정보 처리 문제를 해결하며 GDPR, EU AI Act, PDPA 등 글로벌 규제 준수를 지원합니다. 단일 플랫폼에서 지속적인 모니터링과 자동 제어를 제공하여 위험을 최소화하고 운영 효율성을 높이는 것이 핵심 가치입니다.",
+    "features": [
+      {
+        "name": "동의 및 선호도 관리",
+        "detail": "팝업·양식 등을 통해 고객 동의를 중앙에서 수집·기록하고 CRM(Sales Cloud, HubSpot 등)과 자동 동기화하여 채널 전반의 일관된 준수를 유지합니다."
+      },
+      {
+        "name": "제3자 관리",
+        "detail": "공급업체의 개인정보 처리 관행을 자동 스캔하고 위험 평가·보고를 지원하며 GDPR 준수 여부를 추적해 데이터 유출 위험을 줄입니다."
+      },
+      {
+        "name": "데이터 매핑 및 분류",
+        "detail": "Asana 등 원본 데이터 소스와 연동해 개인 데이터를 자동 식별·매핑하고 분류하여 거버넌스와 규정 준수를 돕습니다."
+      },
+      {
+        "name": "개인정보 보호 자동화",
+        "detail": "삭제 요청 처리, 민감 데이터 플래그 지정, 보존 규칙 적용 등 반복 작업을 자동화해 운영 효율을 개선합니다."
+      },
+      {
+        "name": "AI 거버넌스",
+        "detail": "AI 도구의 학습 데이터셋, 권한, 위험 점검을 추적해 EU AI Act 등 규제 준수 및 감사 추적성을 제공합니다."
+      },
+      {
+        "name": "위험 및 컴플라이언스 관리",
+        "detail": "제3자 라이프사이클 전 과정에서 위험 평가와 완화 조치를 자동화하고 실시간 모니터링으로 문제를 예방합니다."
+      },
+      {
+        "name": "통합 워크플로 및 API 연동",
+        "detail": "Sales Cloud, HubSpot, Asana 등 기존 도구와 API로 연동해 데이터 흐름을 단일화하고 워크플로 자동화를 지원합니다."
+      }
+    ],
+    "strengths": [
+      "통합 플랫폼 접근성 - 개인정보 보호, 보안, AI 거버넌스를 하나의 플랫폼에서 연결해 지속 모니터링과 자동 제어 제공; Forrester 평가에서 높은 점수 획득",
+      "확장성과 유연성 - 소규모부터 대기업까지 확장 가능하며 다양한 글로벌 규제 지원",
+      "기존 도구 호환성 - 풍부한 API와 사전 구축 통합으로 CRM·업무툴과의 동기화 용이",
+      "실시간 위험 예방 - 연속적 데이터·AI 사용 뷰로 문제 발생 전 탐지 및 대응 가능"
+    ],
+    "weaknesses": [
+      "가격 불투명성 - 공개 가격이 없어 기업 맞춤형 계약으로 비용이 높을 수 있어 소규모 업체에 부담",
+      "복잡한 초기 설정 - 다양한 기능으로 학습 곡선이 가파르며 타사 연동 시 개발자 지원 필요",
+      "온프레미스 유연성 제한(확인필요) - 클라우드 중심 아키텍처로 온프레미스 환경 지원이 제한적일 수 있음"
+    ],
+    "use_cases": [
+      "글로벌 규제(GDPR, PDPA 등) 준수 자동화 및 감사 추적성 확보",
+      "고객 데이터 동의 및 선호도 중앙 관리와 CRM 동기화",
+      "공급업체·제3자 개인정보 처리 관행의 위험 평가 및 관리",
+      "AI 도입 시 학습 데이터·접근 권한·리스크 관리를 통한 AI 거버넌스"
+    ],
+    "deployment_type": [
+      "SaaS",
+      "Cloud",
+      "Hybrid"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": false,
+      "price_range": "별도문의",
+      "pricing_model": "시트/사용자 기반 또는 고정 계약 (확인필요)"
+    },
+    "target_company_size": [
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "보안",
+    "mad_category": "Infrastructure - Integrate & Operate",
+    "mad_subcategory": "Privacy & Security",
+    "support_korean": true,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_onetrust",
+    "name": "OneTrust",
+    "description": "개인정보 보호·보안·데이터 거버넌스·AI 거버넌스를 위한 통합 SaaS 플랫폼을 제공하는 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "TrustArc",
+        "comparison": "동의 관리 기능은 강하나 AI 거버넌스 통합이나 글로벌 규제 커버리지에서는 OneTrust보다 약함"
+      },
+      {
+        "name": "Osano",
+        "comparison": "개인정보 자동화에 강점이 있으나 제3자 관리와 글로벌 규제 지원 측면에서 OneTrust에 밀림"
+      },
+      {
+        "name": "BigID",
+        "comparison": "데이터 발견·식별에 특화되어 있으나 컴플라이언스 워크플로 통합 범위는 OneTrust만큼 포괄적이지 않음"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Asana",
+        "direction": "downstream",
+        "use_case": "워크플로 자동화 및 데이터 매핑 연동으로 개인정보 요청 처리 간소화"
+      },
+      {
+        "name": "Sales Cloud",
+        "direction": "downstream",
+        "use_case": "동의 데이터 실시간 동기화로 CRM 상의 준수 상태 유지"
+      },
+      {
+        "name": "Cloudflare",
+        "direction": "parallel",
+        "use_case": "인프라 및 애플리케이션 보안 강화와 연동하여 보호 범위 확장"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_onetrust_20251229_153459.json",
+    "converted_at": "2025-12-29T16:44:18.378934",
+    "original_collected_at": "2025-12-29T15:34:59.219505"
+  }
+}

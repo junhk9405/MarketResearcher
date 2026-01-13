@@ -1,0 +1,115 @@
+{
+  "solution": {
+    "id": "sol_sambanova",
+    "name": "SambaNova Systems",
+    "description": "SambaNova는 하드웨어(SN40L RDU 칩)와 소프트웨어(SambaStudio), 대규모 모델(Samba-1)을 통합한 풀스택 AI 플랫폼으로, 기업 및 정부의 딥러닝 및 생성 AI 워크로드를 효율적으로 훈련, 파인튜닝 및 배포한다. 데이터플로우 아키텍처와 전용 RDU 하드웨어를 통해 GPU 대비 높은 에너지 효율성과 낮은 풋프린트로 비용과 복잡성을 줄인다. 엔터프라이즈급 데이터 보안과 거버넌스를 제공해 프라이빗 데이터 기반의 생산 환경 도입을 가속화한다.",
+    "features": [
+      {
+        "name": "고속 AI 추론 엔진",
+        "detail": "세계 기록 수준의 추론 성능으로 대규모 생성 AI 모델을 밀리초 단위로 처리하며 GPU 대비 우수한 효율성을 제공"
+      },
+      {
+        "name": "Samba-1 대형 모델",
+        "detail": "1조 파라미터 규모의 기업용 모델로 프라이빗 데이터로 파인튜닝 가능하며 엔터프라이즈 작업에 최적화"
+      },
+      {
+        "name": "SambaStudio",
+        "detail": "직관적인 모델 파인튜닝, 관리 및 다중 모델 통합 기능으로 정확도와 운영 효율성 향상"
+      },
+      {
+        "name": "DataScale® 하드웨어 시스템",
+        "detail": "SN40L RDU 칩 기반의 통합 하드웨어-소프트웨어 시스템으로 대규모 훈련 및 배포를 지원"
+      },
+      {
+        "name": "Sambaverse 단일 엔드포인트",
+        "detail": "수백 개 모델을 한 곳에서 테스트·비교·쿼리할 수 있는 플랫폼(API 제공)"
+      },
+      {
+        "name": "Sovereign AI 플랫폼",
+        "detail": "데이터 보안과 거버넌스를 유지하면서 비즈니스 팀이 자율적으로 쿼리·작업할 수 있게 지원"
+      },
+      {
+        "name": "Composable AI",
+        "detail": "구조화·비구조화 데이터를 통합하고 모든 AI 모델에 배포 가능한 에이전트 빌드 지원"
+      }
+    ],
+    "strengths": [
+      "풀스택 통합 - 칩부터 소프트웨어와 모델까지 통합 제공하여 관리 용이 및 총소유비용(TCO) 절감",
+      "데이터플로우 아키텍처 우위 - 재구성 가능한 RDU로 GPU 한계 극복 및 에너지 효율성과 스케일링에서 우수",
+      "엔터프라이즈 최적화 - 프라이빗 데이터 보안과 빠른 생산 전환으로 정부/대기업에 적합",
+      "세계 최고 추론 성능 - 기록적인 속도와 정확도로 대규모 모델 처리 가능"
+    ],
+    "weaknesses": [
+      "하드웨어 의존성 높음 - 전용 RDU 칩과 DataScale 시스템 필요로 기존 GPU 인프라와 호환성 낮음",
+      "오픈소스 생태계 제한 - 폐쇄형 상용 플랫폼으로 커뮤니티 모델·도구 연동에 제약",
+      "비용 부담 - 엔터프라이즈 중심 설계로 스타트업·소규모에는 초기 도입 장벽이 높음 (확인필요)"
+    ],
+    "use_cases": [
+      "대기업 및 정부 기관의 프라이빗 생성 AI 배포",
+      "대규모 모델 훈련 및 고성능 추론(금융, 의료, 제조, 과학 연구 등)"
+    ],
+    "deployment_type": [
+      "On-premise",
+      "Cloud",
+      "Hybrid"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": false,
+      "price_range": "별도문의",
+      "pricing_model": "사용량 기반 또는 별도계약 (확인필요)"
+    },
+    "target_company_size": [
+      "Enterprise"
+    ],
+    "tech_layer": "Infrastructure",
+    "functional_role": "LLM추론엔진",
+    "mad_category": "Machine Learning & Artificial Intelligence - Run & Deploy",
+    "mad_subcategory": "Model Serving & Inference Runtimes",
+    "support_korean": "확인필요",
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_sambanova",
+    "name": "SambaNova Systems",
+    "description": "하드웨어, 소프트웨어, 대규모 모델을 통합한 엔터프라이즈용 풀스택 AI 플랫폼 제공 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Cerebras",
+        "comparison": "웨이퍼 스케일 프로세서 기반의 AI 슈퍼컴퓨터로 대규모 훈련에 강점; 소프트웨어 통합 측면에서 SambaNova와 차별화"
+      },
+      {
+        "name": "Tenstorrent",
+        "comparison": "AI 칩셋 중심 업체로 하드웨어 경쟁이 되나 풀스택 통합과 추론 성능에서 SambaNova와 차이"
+      },
+      {
+        "name": "NVIDIA",
+        "comparison": "범용 GPU 기반의 강력한 생태계를 보유하나 SambaNova의 데이터플로우 아키텍처가 비용·효율성에서 경쟁 우위"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Kubernetes",
+        "direction": "upstream",
+        "use_case": "DataScale 클러스터의 오케스트레이션 및 서비스 스케일링"
+      },
+      {
+        "name": "AWS Marketplace",
+        "direction": "parallel",
+        "use_case": "클라우드 기반 프로비저닝 및 SambaNova Cloud 통합 유통"
+      },
+      {
+        "name": "PostgreSQL",
+        "direction": "downstream",
+        "use_case": "Sovereign AI의 데이터 쿼리·거버넌스 연동(확인필요)"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_sambanova_20251229_153208.json",
+    "converted_at": "2025-12-29T16:54:01.287495",
+    "original_collected_at": "2025-12-29T15:32:08.393570"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "solution": {
+    "id": "sol_gong",
+    "name": "Gong",
+    "description": "Gong은 영업·고객 상호작용을 자동으로 캡처·전사·분석해 딜 헬스, 파이프라인 리스크 및 코칭 포인트를 제공하는 Revenue Intelligence 플랫폼이다. 대화에서 발언 비율, 이의 제기, 경쟁사 언급, 감정 변화, 구매 신호 등을 추출해 CRM과 연동하고 예측 정확도와 영업 성과를 향상시킨다. 실시간에 가까운 인사이트를 통해 영업 매니저의 데이터 기반 코칭과 개별 셀즈의 성공 패턴 학습을 지원하며, Revenue AI OS 및 Revenue Graph 개념으로 매출 관련 의사결정 운영 시스템을 지향한다.",
+    "features": [
+      {
+        "name": "자동 통화 캡처·녹음·전사",
+        "detail": "캘린더 연동 및 Zoom/Google Meet/MS Teams 등 회의에 봇으로 참여해 오디오·비디오를 녹음하고 ASR로 화자 분리 포함 전사를 생성, 타임스탬프 기반 오디오 재생을 지원한다."
+      },
+      {
+        "name": "대화 인텔리전스 분석",
+        "detail": "NLP/ML로 발언 비율, 질문 빈도, 이의 제기 유형, 경쟁사 언급, 가격 논의, 감정·톤·속도 등 대화 이벤트를 자동 태깅하고 고객 반응을 분석한다."
+      },
+      {
+        "name": "Revenue Intelligence 및 딜·파이프라인 인사이트",
+        "detail": "Salesforce/HubSpot/MS Dynamics 등과 연동해 통화·이메일·미팅 데이터를 딜 레벨로 연결하고 딜 헬스·리스크 신호를 표면화해 포캐스팅 정확도를 향상시킨다."
+      },
+      {
+        "name": "AI 기반 영업 코칭 및 플레이북 추천",
+        "detail": "상위 퍼포머의 패턴을 템플릿화해 팀원별 스킬 부족을 자동 진단하고 콜 하이라이트, 구간별 코멘트·피드백 기능으로 코칭 효율을 높인다."
+      },
+      {
+        "name": "사용자 정의 대시보드·리포트",
+        "detail": "역할별 KPI와 지표를 커스터마이즈 가능한 대시보드로 제공하며 기간·팀·제품·지역 등 다양한 차원 필터링과 트렌드 분석을 지원한다."
+      },
+      {
+        "name": "Revenue AI OS 및 Revenue Graph",
+        "detail": "이메일·콜·미팅 등 상호작용 데이터를 통합해 고객·딜 관계의 Revenue Graph를 구축하고 이를 기반으로 예측·추천·워크플로 모듈을 제공한다."
+      },
+      {
+        "name": "엔터프라이즈급 통합 및 보안",
+        "detail": "주요 CRM·커뮤니케이션 툴과 네이티브 통합을 제공하고 SOC2/GDPR 등 컴플라이언스, RBAC·SAML SSO 등 엔터프라이즈 기능을 지원한다 (세부는 플랜별 상이)."
+      }
+    ],
+    "strengths": [
+      "대화·매출 인텔리전스 분야에서의 성숙도와 정확도 - 통화 분석, 발언·감정·토픽 추출 및 예측·코칭 품질이 높다는 평판",
+      "CRM·커뮤니케이션 툴과의 깊은 연동으로 End-to-End Revenue View 제공 - 통화·이메일·캘린더와 CRM 데이터를 통합해 파이프라인 전체 가시성 제공",
+      "엔터프라이즈 스케일·보안·관리 기능 - 역할 기반 접근제어, 멀티 레벨 대시보드 등 대규모 팀 운영에 적합",
+      "영업에 특화된 UI/워크플로 - 영업 코칭·딜 리뷰·파이프라인 미팅 등에 맞춘 UX로 도입 후 활용도 높음"
+    ],
+    "weaknesses": [
+      "높은 가격과 최소 좌석 요건 - 엔터프라이즈 대상의 고가 정책으로 스타트업·소규모 팀에 부담",
+      "영업 중심 특화로 범용 회의록/협업 용도에는 과함 - 엔지니어링·HR 등 비영업 용도에는 기능 과다 및 비용 비효율",
+      "온프렘 옵션 부재 및 규제 이슈 가능성 - 클라우드 중심 SaaS로 완전 온프레미스 배포 미공개이며 일부 국가의 콜 녹음·AI 규제에 제약 가능"
+    ],
+    "use_cases": [
+      "엔터프라이즈 B2B 복잡한 세일즈 사이클의 딜 리뷰 및 포캐스팅 정교화",
+      "영업 온보딩 및 코칭 자동화로 상위 퍼포머 패턴 조직 확산",
+      "SDR·AE·CSM 전 과정의 대화 품질 관리 및 파이프라인 리스크 모니터링",
+      "글로벌 영업 조직의 지역별 메시지·반응 차이 분석 및 마케팅·제품 인사이트 추출"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS",
+      "Hybrid"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": false,
+      "price_range": "별도문의",
+      "pricing_model": "시트"
+    },
+    "target_company_size": [
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "BI분석",
+    "mad_category": "Applications - Enterprise",
+    "mad_subcategory": "Sales & Marketing AI (GTM)",
+    "support_korean": "확인필요",
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_gong",
+    "name": "Gong",
+    "description": "영업·고객 상호작용을 녹음·전사·분석해 매출 인사이트와 코칭을 제공하는 Revenue Intelligence 플랫폼 기업."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Chorus.ai",
+        "comparison": "유사한 영업 대화 인텔리전스 기능(콜 녹음·전사·분석·코칭)을 제공하나 Gong은 Revenue OS/Graph와 딜·파이프라인 인사이트에 강점, Chorus는 ZoomInfo 데이터 결합 강점."
+      },
+      {
+        "name": "SalesLoft",
+        "comparison": "SalesLoft는 세일즈 인게이지먼트와 시퀀싱 중심으로 캠페인 실행에 강점이 있으며 Gong은 코칭·딜 인사이트 측면에서 우위."
+      },
+      {
+        "name": "tl;dv",
+        "comparison": "tl;dv는 저비용 회의록·전사·요약에 강점인 반면 Gong은 영업 특화 분석 및 대규모 파이프라인 인사이트에 초점."
+      }
+    ],
+    "complements": [
+      {
+        "name": "Salesforce",
+        "direction": "downstream",
+        "use_case": "Gong에서 추출한 콜 인사이트와 활동 기록을 기회·계정에 싱크해 딜 헬스·다음 액션을 CRM에서 노출"
+      },
+      {
+        "name": "HubSpot",
+        "direction": "downstream",
+        "use_case": "HubSpot의 마케팅·세일즈 데이터와 Gong 대화 데이터를 결합해 리드 소스별 콜 품질 및 전환율 분석"
+      },
+      {
+        "name": "Zoom",
+        "direction": "parallel",
+        "use_case": "미팅에 자동 참여해 녹음·전사·분석을 수행함으로써 기존 화상회의 툴과 함께 인사이트 자산화"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_gong_20251229_154011.json",
+    "converted_at": "2025-12-29T16:28:37.596686",
+    "original_collected_at": "2025-12-29T15:40:11.901342"
+  }
+}

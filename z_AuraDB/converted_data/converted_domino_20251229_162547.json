@@ -1,0 +1,119 @@
+{
+  "solution": {
+    "id": "sol_domino",
+    "name": "Domino Enterprise AI / Domino Enterprise MLOps Platform",
+    "description": "Domino는 엔터프라이즈용 AI/MLOps 플랫폼으로 데이터 과학자부터 MLOps 엔지니어, 비즈니스 담당자까지 하나의 플랫폼에서 모델 개발·실험관리·배포·모니터링·재훈련 등 전체 ML 수명주기를 운영할 수 있게 한다. 코드·데이터·실험·실행환경을 자동으로 버전 관리해 완전한 재현성 및 감사 추적을 제공하며 규제 산업의 컴플라이언스 요구를 충족하도록 설계되었다. 다양한 IDE와 언어를 그대로 사용하면서 중앙에서 거버넌스·비용·보안을 통제할 수 있는 개방형·확장형 엔터프라이즈 AI 작업공간을 제공한다. 온프렘·하이브리드·멀티클라우드 환경에서 인프라와 도구, 데이터를 안전하게 오케스트레이션해 대규모 조직의 AI 운영을 표준화·자동화·확장한다.",
+    "features": [
+      {
+        "name": "자동 버전 관리 및 재현성",
+        "detail": "코드, 데이터셋, 실행환경, 결과를 자동으로 추적·버전관리하여 완전한 재현성과 감사 로그(audit trail)를 제공하고 규제 준수를 지원한다."
+      },
+      {
+        "name": "실험·모델 수명주기 관리",
+        "detail": "병렬 실험 실행, 결과 비교·선정, 모델 레지스트리 등을 통해 개발-검증-배포-운영-재훈련 전체 라이프사이클을 관리한다."
+      },
+      {
+        "name": "유연한 모델 배포 옵션",
+        "detail": "REST API 서빙, 배치 작업, 내장 대시보드, 외부 플랫폼 연동 등 다양한 배포 방식을 지원하며 외부 서비스로 모델 내보내기/연동이 가능하다."
+      },
+      {
+        "name": "지속적 모니터링 및 자동 재훈련",
+        "detail": "운영 모델의 성능·입력분포·에러를 모니터링하고 데이터 드리프트 감지 시 자동 재훈련 워크플로우를 트리거하며 롤백 기능을 제공한다."
+      },
+      {
+        "name": "거버넌스·보안·RBAC",
+        "detail": "프로젝트·모델·데이터에 대한 역할기반 접근제어(RBAC), 승인 워크플로우, 모델 검증·리뷰 기능으로 기업급 거버넌스와 책임 있는 AI 구현을 지원한다."
+      },
+      {
+        "name": "개방형 도구 통합",
+        "detail": "Jupyter, RStudio, VS Code, SAS, MATLAB 등 주요 IDE와 언어를 지원하고 컨테이너 기반 커스텀 환경으로 기존 CI/CD, Git, 데이터 카탈로그와 통합된다."
+      },
+      {
+        "name": "하이브리드·멀티클라우드 오케스트레이션 및 비용 최적화",
+        "detail": "온프렘·프라이빗·퍼블릭 클라우드의 컴퓨트·스토리지를 단일 콘솔에서 관리하고 스마트 스케일링 및 비용 분석으로 TCO 최적화를 돕는다."
+      }
+    ],
+    "strengths": [
+      "엔터프라이즈 거버넌스와 컴플라이언스 최적화 - 감사 추적, 모델 승인 워크플로우 등 규제 산업 요구를 충족",
+      "개방형 생태계 및 도구 유연성 - 특정 클라우드/프레임워크에 종속되지 않고 다양한 IDE·플랫폼과 통합 가능",
+      "하이브리드·멀티클라우드 배포 유연성 - 온프렘·클라우드·SaaS를 아우르는 배포 옵션 제공",
+      "대규모 실험·운영 지원을 위한 스케일링·자동화 능력 - 수십~수백 명의 사용자와 다수 모델 운영에 적합"
+    ],
+    "weaknesses": [
+      "중소규모 환경에는 과도한 복잡도·비용 가능성 - 엔터프라이즈급 기능으로 소규모 팀에 부담될 수 있음",
+      "학습 곡선 및 조직 변화 관리 필요 - 거버넌스·프로세스·인프라 정비와 교육이 요구됨",
+      "공개 가격·패키지 정보 부족 - 가격은 견적 기반으로 공개 정보가 제한적"
+    ],
+    "use_cases": [
+      "대기업·규모 있는 중견기업·공공기관에서의 중앙집중형 MLOps 허브 구축",
+      "금융권의 대규모 리스크/사기 탐지 모델 운영 및 규제 감사 대응",
+      "제약·생명과학의 임상·R&D 모델 관리 및 규제(GxP) 대응",
+      "제조·유통의 예측·예방정비·공급망 모델을 다부서·다지역에서 공동 운영"
+    ],
+    "deployment_type": [
+      "On-premise",
+      "Cloud",
+      "SaaS",
+      "Hybrid"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": "확인필요",
+      "price_range": "확인필요",
+      "pricing_model": "별도문의"
+    },
+    "target_company_size": [
+      "Enterprise",
+      "SMB"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "ML플랫폼",
+    "mad_category": "Machine Learning & Artificial Intelligence - Operate & Supply",
+    "mad_subcategory": "MLOps",
+    "support_korean": "확인필요",
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_dominodatalab",
+    "name": "Domino Data Lab",
+    "description": "엔터프라이즈 AI·MLOps 플랫폼을 제공하는 기업으로, 대규모 조직의 모델 개발·운영·거버넌스 솔루션을 전문으로 한다."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Databricks Lakehouse Platform",
+        "comparison": "데이터·ETL·BI와의 강한 통합이 강점인 반면 Domino는 다양한 외부 플랫폼과의 개방형 통합 및 엔터프라이즈 거버넌스에 더 중점."
+      },
+      {
+        "name": "AWS SageMaker",
+        "comparison": "AWS 네이티브 통합이 강점인 SageMaker에 비해 Domino는 멀티클라우드·온프렘을 아우르는 중앙 거버넌스 허브로 차별화."
+      },
+      {
+        "name": "Google Vertex AI",
+        "comparison": "클라우드 벤더 종속적 관리형 서비스와 달리 Domino는 여러 클라우드와 온프렘을 통합해 단일 거버넌스로 운영할 수 있음."
+      }
+    ],
+    "complements": [
+      {
+        "name": "Snowflake",
+        "direction": "downstream",
+        "use_case": "Domino에서 개발한 모델을 Snowflake로 배포해 인-데이터베이스 예측 및 대규모 분석에 활용"
+      },
+      {
+        "name": "AWS SageMaker",
+        "direction": "downstream",
+        "use_case": "Domino에서 모델을 개발해 SageMaker로 내보내 컨테이너 호스팅·엔드포인트 서빙에 활용하거나 SageMaker 모델을 중앙 관리"
+      },
+      {
+        "name": "Kubernetes",
+        "direction": "parallel",
+        "use_case": "컨테이너 오케스트레이션 플랫폼과 연동해 Domino의 컨테이너 기반 실행환경과 워크로드 관리를 지원"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_domino_20251229_153031.json",
+    "converted_at": "2025-12-29T16:25:47.002968",
+    "original_collected_at": "2025-12-29T15:30:31.646660"
+  }
+}

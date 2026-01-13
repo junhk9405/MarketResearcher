@@ -1,0 +1,92 @@
+{
+  "solution": {
+    "id": "sol_mapbox",
+    "name": "Mapbox",
+    "description": "Mapbox는 OpenStreetMap 기반의 위치 데이터 플랫폼으로 웹 및 모바일 애플리케이션에 맞춤형 인터랙티브 지도와 지리공간 서비스를 제공한다. 벡터 기반 렌더링과 실시간 스타일 변경으로 고성능 지도 시각화와 3D 표현을 지원하며, 경로 탐색·지오코딩 등 위치 문제를 해결한다. 개발자 중심의 커스터마이징과 고해상도 베이스맵 통합을 핵심 가치로 글로벌 매핑 경험을 혁신한다.",
+    "features": [
+      {
+        "name": "벡터 기반 지도 렌더링",
+        "detail": "래스터 대신 벡터 데이터를 사용해 고해상도 웹 인터랙티브 지도와 3D 시각화, 빠른 로딩 성능 제공"
+      },
+      {
+        "name": "실시간 스타일 변경",
+        "detail": "Mapbox Studio에서 베이스맵 레이어 편집 및 데이터 기반 커스텀 테마 생성 가능"
+      },
+      {
+        "name": "경로 최적화 및 탐색",
+        "detail": "Optimization API로 경로 최적화 지원(최대 10개 경유지) 및 네비게이션 관련 API 제공"
+      },
+      {
+        "name": "지오코딩 및 POI 검색",
+        "detail": "텍스트 쿼리 기반 지오코딩과 POI 검색 제공(최대 10개 결과)"
+      },
+      {
+        "name": "고해상도 베이스맵 통합",
+        "detail": "Maxar Vivid Basemap과 같은 고해상도 항공·위성 데이터 통합으로 상세 지리정보 시각화 지원"
+      }
+    ],
+    "strengths": [
+      "개발자 중심 커스터마이징 - 엔지니어가 자유롭게 스타일과 기능을 정의·조합할 수 있어 유연성 우수",
+      "고성능 벡터/3D 렌더링 - 벡터 데이터 기반으로 빠른 로딩과 3D 시각화 제공, Mapbox Studio로 직관적 편집 가능",
+      "오픈소스 기반 확장성 - OpenStreetMap 등 오픈데이터 활용으로 비용 효율적이며 SDK/오픈소스 컴포넌트로 확장 가능",
+      "데이터 수집 활용 - 익명화된 앱 사용자 위치 데이터를 통해 지도 정밀도 및 품질 개선 가능"
+    ],
+    "weaknesses": [
+      "경유지/교통 제한 - 경로 최적화 최대 10개, 실시간 교통 적용은 최대 3개 경유지로 경쟁사 대비 제한적",
+      "언어/POI 지원 부족 - 제한된 언어(약 13개)와 POI 결과 수(최대 10개), 한국어 상세화 미비",
+      "대중교통 미지원 - 기본 경로 안내에 대중교통 길찾기 미지원으로 별도 구현 필요"
+    ],
+    "use_cases": [
+      "맞춤형 지도 시각화 및 3D 데이터 표현(웹/모바일)",
+      "배송·라스트마일 경로 최적화",
+      "AR 네비게이션 및 위치 기반 서비스 통합",
+      "스타트업/중소기업의 초기 매핑 솔루션 도입(무료 티어 활용)"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "확인필요",
+      "pricing_model": "사용량"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "데이터파이프라인",
+    "mad_category": "Data Sources & APIs",
+    "mad_subcategory": "Geospatial, Satellite & Location",
+    "support_korean": true,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_mapbox",
+    "name": "Mapbox",
+    "description": "위치 데이터와 지리공간 API 및 SDK를 제공하는 플랫폼 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Google Maps Platform",
+        "comparison": "글로벌 POI·언어·경유지 지원에서 우위(예: POI 수, 경유지 수, 언어 지원 등)하지만 Mapbox는 커스터마이징과 벡터 렌더링 유연성에서 강점"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Kubernetes",
+        "direction": "upstream",
+        "use_case": "Mapbox API 및 서비스의 스케일링과 컨테이너화된 배포 관리"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_mapbox_20251229_152406.json",
+    "converted_at": "2025-12-29T16:39:02.168117",
+    "original_collected_at": "2025-12-29T15:24:06.821000"
+  }
+}

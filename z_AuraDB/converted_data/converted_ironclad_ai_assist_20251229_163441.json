@@ -1,0 +1,112 @@
+{
+  "solution": {
+    "id": "sol_ironclad_ai_assist",
+    "name": "Ironclad AI Assist",
+    "description": "Ironclad AI Assist는 Ironclad Contract Lifecycle Management(CLM)에 내장된 GPT-4 기반의 생성형 AI 계약 검토·협상 보조 기능으로, 전체 문서 레드라인 자동 생성과 조항 단위의 프롬프트 기반 편집 제안을 제공한다. 법무팀의 반복적이고 표준화 가능한 조항 검토 작업을 자동화해 초기 레드라인 시간을 대폭 단축하고 검토 일관성과 컴플라이언스를 유지한다. 내부 Playbook(사전 승인된 조항·가이드라인)과 연동되어 회사 표준에 맞춘 제안을 내놓으며, 항상 인간 검토자의 최종 승인을 전제로 설계되어 법적 통제권을 유지하게 해준다.",
+    "features": [
+      {
+        "name": "전체 문서 자동 레드라인 생성",
+        "detail": "GPT‑4 기반으로 계약 전체를 분석해 비표준 조항·리스크를 식별하고 추적 변경(Tracked changes) 형식의 전 문서 레드라인 제안을 자동 생성한다."
+      },
+      {
+        "name": "프롬프트 기반 조항 단위 편집",
+        "detail": "특정 문단·조항을 선택하고 자연어 프롬프트를 입력하면 여러 개의 수정 옵션을 제시하여 세밀한 협상 전략을 빠르게 반영할 수 있다."
+      },
+      {
+        "name": "법무팀 Playbook 연동",
+        "detail": "사전 정의된 회사 표준 조항·허용 범위·Fallback 문구(Playbook)를 학습 기준으로 사용해 제안의 일관성과 컴플라이언스를 확보한다."
+      },
+      {
+        "name": "GPT‑4 기반 계약 협상 특화 워크플로·UI",
+        "detail": "OpenAI의 GPT‑4를 계약 도메인에 적용한 특화된 워크플로와 UI를 통해 이슈 포인트를 빠르게 식별하고 리스크를 줄이는 방향으로 수정안을 제시한다."
+      },
+      {
+        "name": "기존 CLM 워크플로와의 통합",
+        "detail": "계약 생성·협상·체결·사후 관리 전체 흐름에서 Ironclad의 워크플로 디자이너, 협업 편집, 저장소, 전자서명, 분석 기능과 완전 통합된다."
+      },
+      {
+        "name": "인간 검토 전제의 제안형 설계",
+        "detail": "AI가 자동으로 변경을 적용하지 않으며, 모든 제안은 사용자의 최종 승인(수락·거절)을 필요로 하도록 설계되어 법적 통제권을 유지한다."
+      }
+    ],
+    "strengths": [
+      "GPT‑4 기반 상용 계약 협상 도구로서의 선도성 - 생성형 AI를 프로덕션 수준으로 계약 협상에 도입한 사례로 소개됨",
+      "엔터프라이즈 CLM과의 깊은 통합 - 워크플로·저장소·분석·통합 기능을 한 플랫폼에서 제공하여 도입·운영 편의성이 높음",
+      "회사 Playbook 기반의 정책 일관성 확보 - 내부 승인된 조항 기준으로 제안해 컴플라이언스와 일관성이 높음",
+      "검증된 ROI 및 성능 수치 제공 - 고객 사례에서 초기 레드라인 시간을 크게 단축한 구체적 성과가 보고됨"
+    ],
+    "weaknesses": [
+      "Ironclad 플랫폼 종속성 - AI Assist는 Ironclad CLM 내 기능으로 제공되며 독립형으로 다른 CLM에 바로 통합하기 어려움",
+      "영어·미국법 중심 최적화 가능성 - 마케팅과 자료가 미국·영어 기반으로, 한국어·현지 법체계 최적화는 별도 검증 필요",
+      "가격 및 라이선스 구조 비공개 - 공식 가격이 공개되지 않아 중소기업 접근성 판단이 어려움"
+    ],
+    "use_cases": [
+      "대량의 표준화 가능한 상용 계약(판매·조달·MSA·NDA 등)의 자동 검토·초기 레드라인 생성",
+      "영업 워크플로(예: Salesforce)에서 계약 생성 후 AI Assist로 빠르게 법무 가이드를 받아 세일즈 사이클 가속",
+      "조달/벤더 관리에서 공급업체 계약의 리스크·의무·SLA 조항을 자동으로 비교·레드라인하여 표준화"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": false,
+      "price_range": "별도문의",
+      "pricing_model": "별도문의"
+    },
+    "target_company_size": [
+      "Startup",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "문서AI",
+    "mad_category": "Applications - Enterprise",
+    "mad_subcategory": "Legal AI",
+    "support_korean": false,
+    "has_api": false
+  },
+  "company": {
+    "id": "comp_ironclad",
+    "name": "Ironclad",
+    "description": "엔터프라이즈 계약 수명주기 관리를 위한 클라우드 기반 SaaS 플랫폼 제공업체"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Legitt AI",
+        "comparison": "AI 기반 계약 생성·검토 기능을 제공하나 CLM 워크플로 통합 및 엔터프라이즈 성숙도에서 차이가 있을 수 있음"
+      },
+      {
+        "name": "Pocketlaw",
+        "comparison": "계약 생성·검토 및 라이프사이클 관리를 제공하며 지역 및 UX 포지셔닝에서 차별화 요소가 존재함"
+      },
+      {
+        "name": "DocuSign CLM",
+        "comparison": "계약 관리 및 일부 AI 보조 기능을 제공하지만 GPT‑4 기반 전 문서 레드라인과 Playbook 연동 특화는 제한적일 수 있음"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Salesforce",
+        "direction": "upstream",
+        "use_case": "딜·거래 데이터 기반으로 계약을 생성하여 Ironclad로 전달하고 AI Assist로 레드라인 후 체결 상태를 Salesforce에서 추적"
+      },
+      {
+        "name": "Coupa",
+        "direction": "upstream",
+        "use_case": "조달·구매 워크플로와 연동해 구매 요청→계약 단계에서 AI Assist로 리스크를 줄이고 조건을 표준화"
+      },
+      {
+        "name": "전자서명(eSignature)",
+        "direction": "downstream",
+        "use_case": "AI Assist로 협상·레드라인을 완료한 계약을 Ironclad 내장 또는 외부 전자서명 솔루션으로 즉시 체결"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_ironclad_ai_assist_20251229_152822.json",
+    "converted_at": "2025-12-29T16:34:41.364085",
+    "original_collected_at": "2025-12-29T15:28:22.575156"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "solution": {
+    "id": "sol_bloom",
+    "name": "BLOOM",
+    "description": "BLOOM은 BigScience 협력 프로젝트에서 개발된 오픈소스 대형 다국어 언어 모델로, 176억 파라미터 트랜스포머 기반 아키텍처를 사용한다. 연구자와 개발자가 다국어 처리, 텍스트 생성 및 AI 연구 재현성을 위해 활용할 수 있도록 모델 가중치와 훈련 데이터의 투명성을 제공한다. 상용 폐쇄형 모델 대비 접근성과 연구 재현성, 다국어 지원을 핵심 가치로 둔다.",
+    "features": [
+      {
+        "name": "다국어 처리",
+        "detail": "46개 자연어와 13개 프로그래밍 언어를 지원하며 제로샷 번역과 생성 능력을 제공한다."
+      },
+      {
+        "name": "텍스트 생성",
+        "detail": "프롬프트 기반으로 인간 수준의 텍스트 생성이 가능하며 창의적 글쓰기와 코드 완성에 적합하다."
+      },
+      {
+        "name": "질의응답(QA) 및 요약",
+        "detail": "입력 텍스트 기반 질문 응답과 긴 문서 요약을 통해 핵심 정보를 유지하면서 압축한다."
+      },
+      {
+        "name": "제로샷 학습",
+        "detail": "사전 미세조정 없이 다양한 NLP 작업을 수행할 수 있는 제로샷 능력을 제공한다."
+      },
+      {
+        "name": "대규모 스케일 및 토크나이저",
+        "detail": "176억 파라미터와 350B 토큰으로 훈련되었으며 byte-level BPE 토크나이저와 ALiBi 위치 임베딩을 사용한다."
+      }
+    ],
+    "strengths": [
+      "완전 공개 투명성 - 훈련 데이터, 중간 체크포인트, 옵티마이저 상태 등 연구 재현성을 높이는 자료를 공개함",
+      "다국어 특화 - 저자원 언어를 포함한 46개 언어 지원으로 글로벌 연구 및 애플리케이션에 유리함",
+      "커뮤니티 주도 개발 - Hugging Face 주관으로 39개국 1,000명 이상의 협력으로 다양성 반영 및 지속적 개선",
+      "효율적 훈련 안정성 - ALiBi와 임베딩 정규화 등으로 대규모 모델의 안정적 학습 가능"
+    ],
+    "weaknesses": [
+      "컴퓨팅 자원 요구 - 풀 모델(176B) 실행에는 수백 GPU(A100 384개급) 등 고성능 하드웨어가 필요함",
+      "작은 변형 권장 - 실제 사용 시 560M/3B 등 작은 변형부터 시작 권장, 풀 모델은 소규모 환경에 부적합함",
+      "특정 작업 최적화 부족 - 제로샷 성능은 우수하나 작업별 파인튜닝이 필요한 경우 상용 모델에 비해 성능이 낮을 수 있음"
+    ],
+    "use_cases": [
+      "AI 연구(편향 분석, 다국어 NLP 연구 및 학술 벤치마킹)",
+      "텍스트 생성/번역/요약 및 코드 완성",
+      "학술 및 오픈소스 기반 모델 개발 및 재현성 검증"
+    ],
+    "deployment_type": [
+      "On-premise",
+      "Cloud",
+      "Hybrid"
+    ],
+    "license_type": "오픈소스",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "확인필요",
+      "pricing_model": "확인필요"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "LLM추론엔진",
+    "mad_category": "Machine Learning & Artificial Intelligence - Modalities & Research",
+    "mad_subcategory": "AI R&D - Nonprofit / Academic",
+    "support_korean": true,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_bigscience",
+    "name": "BigScience",
+    "description": "오픈소스·협력 기반의 대형 언어모델 연구 프로젝트 및 커뮤니티"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "GPT-3",
+        "comparison": "상용 폐쇄형 모델로서 성능과 에코시스템에서 우위가 있으나 BLOOM은 오픈접근성과 연구 재현성에서 우위"
+      },
+      {
+        "name": "LLaMA",
+        "comparison": "유사한 오픈소스 LLM 계열이나 BLOOM은 다국어 지원과 대규모 협력 네트워크를 강조"
+      },
+      {
+        "name": "PaLM",
+        "comparison": "대규모 상용 모델로서 성능과 자원에서 강점을 지니지만 BLOOM은 무료 접근성과 연구 투명성에서 차별화"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Hugging Face Transformers",
+        "direction": "downstream",
+        "use_case": "모델 호스팅, 배포 및 파인튜닝 도구로 BLOOM을 호스팅하고 활용"
+      },
+      {
+        "name": "Kubernetes",
+        "direction": "downstream",
+        "use_case": "대규모 GPU 클러스터 배포 및 스케일링을 위해 인프라 오케스트레이션에 연동"
+      },
+      {
+        "name": "PyTorch",
+        "direction": "downstream",
+        "use_case": "훈련 및 추론 프레임워크로 모델 개발·연동에 사용"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_bigscience_20251229_145722.json",
+    "converted_at": "2025-12-29T15:59:38.620813",
+    "original_collected_at": "2025-12-29T14:57:22.890009"
+  }
+}

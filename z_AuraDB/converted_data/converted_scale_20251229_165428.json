@@ -1,0 +1,118 @@
+{
+  "solution": {
+    "id": "sol_scale_data_engine",
+    "name": "Scale Data Engine / Scale AI",
+    "description": "Scale는 Scale AI가 제공하는 엔터프라이즈용 데이터 생성·라벨링 및 GenAI 플랫폼으로, 이미지·영상·텍스트·오디오·3D 등 다양한 비정형 데이터를 대규모로 생성·관리해 ML·LLM 개발을 가속화한다. human-in-the-loop(인간-루프)와 ML 보조 도구를 결합해 고정밀의 ground truth를 생산하고 RLHF·모델 평가·안전성 검증·합성데이터 생성까지 포함한 엔드투엔드 데이터 파이프라인을 제공한다. 자율주행·국방·금융·헬스케어 등 고난도·고위험 도메인에 신뢰 가능한 데이터 인프라를 제공하는 것이 핵심 가치이다.",
+    "features": [
+      {
+        "name": "멀티모달 데이터 라벨링",
+        "detail": "이미지·비디오·텍스트·오디오·3D 센서퓨전 등 다양한 데이터 유형에 대해 전문화된 라벨링 워크플로우와 툴셋을 제공한다."
+      },
+      {
+        "name": "Human-in-the-loop 기반 품질관리",
+        "detail": "대규모 글로벌 라벨러 네트워크와 자동화된 ML 보조 도구, 통계적 검증·리뷰 체계로 고정밀 ground truth를 생성한다."
+      },
+      {
+        "name": "GenAI·RLHF 지원",
+        "detail": "프롬프트·응답 라벨링, 선호도 레이팅, 안전성 평가 및 RLHF 데이터 생성 기능으로 LLM·생성모델 학습을 지원한다."
+      },
+      {
+        "name": "데이터 큐레이션 및 모델 평가 도구",
+        "detail": "샘플 셀렉션 기반 큐레이션, 모델 비교·평가, 유해·편향 검사 등 데이터 품질·안전성 평가 기능을 통합 제공한다."
+      },
+      {
+        "name": "엔터프라이즈 GenAI 플랫폼",
+        "detail": "데이터 연결, 임베딩·RAG 파이프라인, 파인튜닝 및 VPC 내 안전 배포를 포함한 엔터프라이즈급 GenAI 스택을 지원한다."
+      },
+      {
+        "name": "API·SDK·CLI 통합",
+        "detail": "라벨링 요청·결과 자동화, SDK·CLI 연동을 통해 기존 MLOps 파이프라인과 이벤트 기반 라벨링 루프를 구성할 수 있다."
+      },
+      {
+        "name": "Ops Center 및 실시간 모니터링",
+        "detail": "진행중인 작업의 실시간 모니터링과 품질 지표 확인·조정이 가능한 대시보드를 제공한다."
+      }
+    ],
+    "strengths": [
+      "광범위한 모달리티·대규모 운영 경험 - 3D 센서퓨전·지도·자율주행 등 복잡한 데이터와 대형 프로젝트 운영 경험 보유",
+      "GenAI·RLHF 특화 역량 - RLHF·안전성 데이터 공급 및 GenAI 전용 데이터 엔진과 평가 프레임워크 제공",
+      "엔드투엔드 통합 파이프라인 - 데이터 수집부터 라벨링·큐레이션·평가·파인튜닝·배포까지 단일 스택으로 지원",
+      "개발자 친화적 자동화 설계 - API·SDK·CLI 및 SLA 기반 품질 보장으로 프로덕션 MLOps에 적합"
+    ],
+    "weaknesses": [
+      "가격·계약 구조 불투명성 - 엔터프라이즈 요율이 공개되지 않아 비용 확인이 필요",
+      "크라우드소싱 기반 품질 편차 가능성 - 대규모 라벨러 사용으로 태스크별 품질 변동 우려",
+      "중소규모 조직에 대한 진입 장벽 - 개발자·데이터팀 중심 설계로 소규모·비개발 조직에 복잡·고가일 수 있음"
+    ],
+    "use_cases": [
+      "자율주행용 인지·HD맵 데이터 라벨링 및 평가",
+      "LLM·챗봇·에이전트용 RLHF 데이터 생성, 안전성 평가 및 합성데이터 생성",
+      "리테일·금융·헬스케어 등 도메인 특화 NLU/NLP 모델용 대규모 텍스트·문서 라벨링",
+      "대규모 비정형 데이터 자산을 가진 기업의 엔드투엔드 ML 데이터 파이프라인 구축"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS",
+      "Hybrid"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "별도문의",
+      "pricing_model": "사용량 기반 / 별도문의"
+    },
+    "target_company_size": [
+      "Enterprise",
+      "Startup"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "ML플랫폼",
+    "mad_category": "Machine Learning & Artificial Intelligence - Operate & Supply",
+    "mad_subcategory": "Data Generation & Labelling",
+    "support_korean": false,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_scale",
+    "name": "Scale",
+    "description": "AI 데이터 생성·라벨링 및 GenAI 플랫폼을 제공하는 엔터프라이즈 소프트웨어 기업."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Labelbox",
+        "comparison": "유사한 멀티모달 라벨링·데이터 관리 기능을 제공하나 Labelbox는 셀프서비스형 플랫폼 특성이 강해 중소·중견기업 접근성이 더 좋음"
+      },
+      {
+        "name": "SuperAnnotate",
+        "comparison": "컴퓨터비전 중심의 강력한 어노테이션 및 협업 툴을 제공하지만 RLHF·GenAI·국방 특화 기능은 Scale보다 적음"
+      },
+      {
+        "name": "Kili Technology",
+        "comparison": "품질 관리·협업 기능에 강점이 있고 투명한 가격정책과 셀프 온보딩을 제공해 라벨링·데이터 품질 관리에 더 집중함"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Kubeflow",
+        "direction": "downstream",
+        "use_case": "Scale에서 라벨링된 데이터를 Kubeflow 파이프라인으로 연계해 학습·실험 관리 및 연속학습을 수행"
+      },
+      {
+        "name": "Snowflake",
+        "direction": "upstream",
+        "use_case": "원천 데이터를 데이터웨어하우스에서 관리하고 샘플을 Scale로 보내 라벨링 후 결과를 다시 적재해 분석·학습에 활용"
+      },
+      {
+        "name": "OpenAI",
+        "direction": "parallel",
+        "use_case": "Scale의 GenAI 플랫폼에서 OpenAI 등 외부 모델을 파인튜닝·RAG 파이프라인과 결합해 애플리케이션 개발"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_scale_20251229_150946.json",
+    "converted_at": "2025-12-29T16:54:28.023131",
+    "original_collected_at": "2025-12-29T15:09:46.185499"
+  }
+}

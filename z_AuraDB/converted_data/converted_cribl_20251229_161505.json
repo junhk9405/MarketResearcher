@@ -1,0 +1,119 @@
+{
+  "solution": {
+    "id": "sol_cribl_stream",
+    "name": "Cribl Stream",
+    "description": "Cribl Stream은 벤더-애그노스틱 observability 파이프라인 솔루션으로 로그, 메트릭, 트레이스 같은 관찰성 데이터를 수집·필터링·변환·라우팅합니다. 과도한 데이터 인제스트로 발생하는 비용 증가와 데이터 사일로 문제를 완화하고, 저비용 스토리지로 장기 보관 및 검색을 지원합니다. 핵심 가치는 데이터 비용 절감, 전사적 가시성 향상 및 빠른 근본 원인 분석이며 Stream, Lake, Search 스택을 통해 실시간 처리와 회고적 분석 모두를 제공합니다.",
+    "features": [
+      {
+        "name": "데이터 필터링 및 샘플링",
+        "detail": "DEBUG 로그나 반복 이벤트를 집계·샘플링하여 전송되는 데이터 볼륨을 줄이고 고가치 데이터만 유지함으로써 비용을 절감."
+      },
+      {
+        "name": "데이터 변환 및 엔리치먼트",
+        "detail": "클라우드 리전/환경 태그 추가, PII 마스킹 등으로 데이터 일관성과 보안성 강화."
+      },
+      {
+        "name": "라우팅 및 목적지 분배",
+        "detail": "로그를 SIEM, APM, 데이터 레이크 등 다양한 목적지로 실시간 라우팅하여 하이브리드·멀티클라우드 환경 지원."
+      },
+      {
+        "name": "저비용 장기 저장 (Cribl Lake)",
+        "detail": "S3나 Azure Blob 같은 오브젝트 스토리지에 풀-피델리티 데이터를 저장하고 자동 티어링으로 핫/콜드 스토리지 관리."
+      },
+      {
+        "name": "아카이브 데이터 검색 (Cribl Search)",
+        "detail": "재인덱싱 없이 아카이브된 데이터를 직접 쿼리하여 감사 및 조사에 활용, 컴퓨트 비용 절감."
+      },
+      {
+        "name": "에지 데이터 수집 (Cribl Edge)",
+        "detail": "리눅스 머신이나 마이크로서비스에서 실시간으로 로그/메트릭을 수집해 Stream으로 전달."
+      },
+      {
+        "name": "Kubernetes observability",
+        "detail": "컨테이너 워크로드의 텔레메트리를 상관분석하고 실시간 알림으로 근본 원인 분석을 가속화."
+      }
+    ],
+    "strengths": [
+      "비용 최적화 우위 - 고가의 분석 도구로 모든 데이터를 보내지 않고 저비용 스토리지로 라우팅하여 저장 비용을 크게 절감.",
+      "벤더 중립성 - 다양한 소스와 목적지 간 자유로운 라우팅으로 관찰성 데이터 사일로를 해소하고 기존 툴과 손쉽게 통합.",
+      "스케일링 및 유연성 - 하이브리드/멀티클라우드 및 Kubernetes 환경에서 중앙집중형 가시성을 제공하며 마이그레이션 시 데이터 손실을 최소화.",
+      "프로액티브 분석 - 이상 징후 자동 탐지와 리소스 사용 스파이크 예측으로 운영 리스크를 줄임."
+    ],
+    "weaknesses": [
+      "인프라 관리 부담 - 온프레미스 배포 시 자체 인프라 운영이 필요하며 Cribl.Cloud로 완화되나 완전 SaaS 전용은 아님.",
+      "초보자 학습 곡선 - 파이프라인 설정이 복잡해 DevOps 전문 지식과 초기 구성 시간이 요구됨.",
+      "가격 불투명성 - 사용량 기반 과금 구조로 대규모 데이터 환경에서 비용 예측이 어려움."
+    ],
+    "use_cases": [
+      "하이브리드 클라우드 및 대규모 Kubernetes 워크로드의 관찰성 데이터 관리",
+      "클라우드 마이그레이션 시 데이터 일관성 유지 및 마이그레이션 지원",
+      "보안 감사 및 컴플라이언스 목적의 장기 로그 저장 및 검색",
+      "근본 원인 분석(RCA) 가속화 및 관찰성 비용 최적화"
+    ],
+    "deployment_type": [
+      "On-premise",
+      "Cloud",
+      "SaaS",
+      "Hybrid"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "확인필요",
+      "pricing_model": "사용량 기반"
+    },
+    "target_company_size": [
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "데이터파이프라인",
+    "mad_category": "Infrastructure - Integrate & Operate",
+    "mad_subcategory": "Cloud Observability",
+    "support_korean": false,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_cribl",
+    "name": "Cribl",
+    "description": "관찰성 데이터를 수집·변환·라우팅하는 벤더-애그노스틱 observability 파이프라인 솔루션 제공업체."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Splunk Observability Cloud",
+        "comparison": "풀스택 인사이트 제공하지만 인제스트 비용이 높아 Cribl은 비용 절감 라우팅으로 우위를 점함."
+      },
+      {
+        "name": "New Relic Instant Observability",
+        "comparison": "빠른 계측과 모니터링에 강점이 있으나 파이프라인 유연성은 제한적이며 Cribl은 벤더 중립 라우팅으로 차별화."
+      },
+      {
+        "name": "ChaosSearch",
+        "comparison": "S3 기반 로그 검색에 특화되어 있으나 Cribl은 수집·변환·라우팅 전단계를 보완하여 통합적 솔루션 제공."
+      }
+    ],
+    "complements": [
+      {
+        "name": "Amazon S3",
+        "direction": "downstream",
+        "use_case": "저비용 장기 로그 저장 및 Cribl Lake와의 연동을 통한 아카이브 저장소."
+      },
+      {
+        "name": "Splunk",
+        "direction": "downstream",
+        "use_case": "고가치 데이터만 실시간으로 Splunk에 라우팅하여 분석 비용 절감."
+      },
+      {
+        "name": "Kubernetes",
+        "direction": "upstream",
+        "use_case": "컨테이너 기반 워크로드의 텔레메트리 수집 및 상관분석을 위한 소스 통합."
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_cribl_20251229_150454.json",
+    "converted_at": "2025-12-29T16:15:05.044389",
+    "original_collected_at": "2025-12-29T15:04:54.078877"
+  }
+}

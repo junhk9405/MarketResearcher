@@ -1,0 +1,114 @@
+{
+  "solution": {
+    "id": "sol_koreai",
+    "name": "Kore.ai Bots Platform",
+    "description": "Kore.ai는 엔터프라이즈용 대화형 AI 플랫폼으로, 기업이 AI 기반 가상 비서를 설계·구축·테스트·호스팅·배포할 수 있는 종단 간 솔루션을 제공합니다. 고객 서비스, 직원 지원, IT 데스크, HR 등 다양한 엔터프라이즈 시나리오에서 자연어 처리와 컨텍스트 이해를 통해 업무 자동화와 효율성을 향상시킵니다. 핵심 가치는 노코드 봇 빌더, 산업별 특화 모듈, 그리고 가트너 리더십으로 검증된 대화형 AI 역량입니다.",
+    "features": [
+      {
+        "name": "자연어 처리(NLP) 및 의도 인식",
+        "detail": "대화 맥락 이해, 다중 의도 처리, 감정 분석, 엔티티 추출을 통해 복잡한 사용자 쿼리를 처리합니다."
+      },
+      {
+        "name": "노코드 봇 빌더",
+        "detail": "코딩 없이 대화 흐름·대화 작업·스몰 토크 등을 설계하고 현업에서 직접 배포할 수 있도록 지원합니다."
+      },
+      {
+        "name": "API 통합 및 채널 지원",
+        "detail": "Zendesk, Slack, MS Teams, Messenger 등 주요 플랫폼과 연동되며 커스텀 웹사이트 통합이 가능합니다."
+      },
+      {
+        "name": "봇 수명 주기 관리",
+        "detail": "빌드·테스트·배포·분석 대시보드를 통해 봇의 전체 라이프사이클을 관리하고 기본 훈련 기능을 제공합니다."
+      },
+      {
+        "name": "산업별 특화 솔루션 세트",
+        "detail": "뱅크, 헬스, 리테일, HR, IT 어시스트 등 사전 학습된 모듈로 빠른 커스터마이징을 지원합니다."
+      },
+      {
+        "name": "멀티모달 및 인터럽션 처리",
+        "detail": "대화 중 인터럽션 관리, 음성/텍스트 멀티모달 입출력, 마이크로 앱 조율을 지원합니다."
+      },
+      {
+        "name": "분석 및 성능 대시보드",
+        "detail": "기본 분석 도구로 봇 성능 모니터링과 최적화를 수행할 수 있습니다."
+      }
+    ],
+    "strengths": [
+      "가트너 리더 그룹 상단 - 대화 맥락 이해와 산업별 모듈로 뛰어난 시장 평가를 받음",
+      "쉬운 사용성 및 직관적 UI - 노코드 워크플로우로 비개발자도 봇을 설계·배포 가능",
+      "강력한 NLP 기능 - 다중 의도, 감정 분석, 엔티티 추출 등 엔터프라이즈 시나리오 처리에 유리함",
+      "광범위한 통합 지원 - 주요 티케팅·메시징 플랫폼과 연동되어 CX 향상에 기여"
+    ],
+    "weaknesses": [
+      "통합 설정 복잡성 - Zendesk 등과 연동 시 연결 이슈로 CX에 영향이 발생할 수 있음",
+      "문서화 및 협업 부족 - 문서 탐색이 어려우며 일부 클라우드 버전에서 버전 고정 등 불편함 존재",
+      "복잡한 초기 설정 - 대규모 설정 과정이 복잡해 초보자에게 부담이 될 수 있음"
+    ],
+    "use_cases": [
+      "대기업(글로벌 2000) 대상 엔터프라이즈 챗봇 도입",
+      "고객 서비스 자동화 및 콜센터 보조",
+      "IT 서비스 데스크 및 HR 지원 자동화",
+      "리쿠르트·세일즈 등 업무 워크플로우 자동화"
+    ],
+    "deployment_type": [
+      "On-premise",
+      "Cloud",
+      "SaaS",
+      "Hybrid"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": "확인필요",
+      "price_range": "확인필요",
+      "pricing_model": "확인필요"
+    },
+    "target_company_size": [
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "에이전트프레임워크",
+    "mad_category": "Applications - Enterprise",
+    "mad_subcategory": "Customer Experience & Support Agents",
+    "support_korean": true,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_koreai",
+    "name": "Kore.ai",
+    "description": "엔터프라이즈용 대화형 AI 및 챗봇 플랫폼을 제공하는 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Zendesk",
+        "comparison": "티케팅 중심 솔루션인 Zendesk와는 접근 방식이 달라 Kore.ai는 풀 NLP 기반 챗봇 빌더로 기능적 우위를 가지나 연동 시 안정성 이슈가 보고됨"
+      },
+      {
+        "name": "Jasper",
+        "comparison": "Jasper는 콘텐츠 생성에 특화된 반면 Kore.ai는 산업별 엔터프라이즈 챗봇과 대화 관리 기능에서 차별화됨"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Zendesk",
+        "direction": "downstream",
+        "use_case": "티케팅 시스템 통합으로 챗봇에서 인간 에이전트로 전환"
+      },
+      {
+        "name": "Slack",
+        "direction": "parallel",
+        "use_case": "실시간 메시징 채널 연동으로 직원 커뮤니케이션 및 알림 처리"
+      },
+      {
+        "name": "kubernetes",
+        "direction": "upstream",
+        "use_case": "플랫폼 계층에서 봇 배포 및 스케일링 관리"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_kore_ai_20251229_150824.json",
+    "converted_at": "2025-12-29T16:35:12.381711",
+    "original_collected_at": "2025-12-29T15:08:24.861439"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "solution": {
+    "id": "sol_clickhouse",
+    "name": "ClickHouse",
+    "description": "ClickHouse는 OLAP에 특화된 오픈소스 컬럼 지향형 SQL DBMS로 대규모 실시간 분석을 위해 설계되었다. 컬럼 단위 저장, 고효율 압축, 멀티코어 병렬처리를 통해 초고속 쿼리 성능을 제공하며 초당 수억~수십억 행 단위의 처리도 가능하다. 실시간 데이터 삽입과 스트리밍 연동을 통해 HTAP 및 대용량 로그/시계열 분석 워크로드에서 높은 퍼포먼스를 제공하는 것이 핵심 가치다.",
+    "features": [
+      {
+        "name": "컬럼 지향 저장",
+        "detail": "데이터를 열 단위로 저장해 분석 쿼리 시 필요한 컬럼만 읽어 I/O를 최소화하고 쿼리 속도를 대폭 향상시킨다."
+      },
+      {
+        "name": "효율적 데이터 압축",
+        "detail": "고급 압축 알고리즘과 불필요 값 배제를 통해 저장 공간을 줄이면서도 쿼리 성능을 유지한다."
+      },
+      {
+        "name": "멀티코어 및 병렬 처리",
+        "detail": "멀티코어 연산과 병합 트리 기반의 백그라운드 병합으로 시스템 리소스를 최대한 활용하여 lock 없이 빠른 쿼리 실행을 지원한다."
+      },
+      {
+        "name": "실시간 데이터 삽입 및 스트리밍 연동",
+        "detail": "대용량 실시간 삽입 시 자동 중복 제거와 네트워크 재시도 기능을 제공하며 Kafka 등과의 연동으로 HTAP 워크로드를 지원한다."
+      },
+      {
+        "name": "샤딩 및 복제",
+        "detail": "Distributed 엔진과 샤딩/복제를 통해 수백 노드 규모로 확장 가능하며 고가용성을 제공한다."
+      },
+      {
+        "name": "다양한 테이블 엔진",
+        "detail": "MergeTree 계열 등 여러 테이블 엔진을 통해 워크로드 특성에 맞춘 저장 및 쿼리 최적화를 제공한다."
+      },
+      {
+        "name": "SQL 및 데이터 형식 호환",
+        "detail": "표준 SQL을 지원하며 CSV/JSON/Avro 등 다양한 데이터 형식과 연동이 용이하다."
+      }
+    ],
+    "strengths": [
+      "초고속 OLAP 성능 - 서버당 초당 수십억 행 처리 등 벤치마크상 뛰어난 분석 쿼리 속도",
+      "저수준 최적화 - 다양한 알고리즘과 자료구조 최적화로 일반 DB 대비 우수한 처리 속도 및 비용 효율",
+      "클러스터 확장성 - 샤딩/복제로 대규모 빅데이터 환경에서 안정적 확장 및 실시간 수집·분석 동시 처리",
+      "오픈소스 비용 효과 - 커뮤니티 에디션 무료 제공과 높은 압축률로 저장 비용 절감"
+    ],
+    "weaknesses": [
+      "업데이트/삭제 제한 - 데이터 불변성 특성으로 실시간 빈번한 수정/삭제는 제한적이며 OLTP에는 부적합",
+      "복잡한 SQL/인덱싱 한계 - JOIN 제약 및 풀 인덱싱 미지원으로 일부 복합 쿼리에서 비효율적이고 학습 곡선 존재",
+      "디스크 의존성 - 디스크 사용을 적극적으로 권장하며 메모리 부족 시 성능 저하 가능"
+    ],
+    "use_cases": [
+      "실시간 빅데이터 분석(로그, IoT, 시계열 데이터)",
+      "OLAP 대시보드 및 분석용 데이터베이스",
+      "HTAP 워크로드(실시간 수집과 분석 병행)"
+    ],
+    "deployment_type": [
+      "On-premise",
+      "Cloud",
+      "Hybrid",
+      "SaaS"
+    ],
+    "license_type": "오픈소스",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "$50~수천 달러/월",
+      "pricing_model": "사용량 기반"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "데이터웨어하우스",
+    "mad_category": "Infrastructure - Store & Stream",
+    "mad_subcategory": "Real-Time Analytics / HTAP",
+    "support_korean": "확인필요",
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_clickhouse_inc",
+    "name": "ClickHouse Inc.",
+    "description": "ClickHouse를 관리·개발하는 기업으로 ClickHouse 오픈소스 및 ClickHouse Cloud 서비스를 운영한다."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Apache Druid",
+        "comparison": "실시간 스트림 수집에 강점이 있으나 ClickHouse보다 일부 분석 쿼리에서 속도 면에서 뒤처질 수 있음"
+      },
+      {
+        "name": "Elasticsearch",
+        "comparison": "텍스트 검색에 강점이 있으나 분석(OLAP) 성능에서는 ClickHouse가 우위"
+      },
+      {
+        "name": "Snowflake",
+        "comparison": "클라우드 관리형 편의성은 높지만 오픈소스 기반 ClickHouse 대비 비용이 높고 사용 패턴에 따라 성능/비용 차이가 있음"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Kubernetes",
+        "direction": "upstream",
+        "use_case": "클러스터 배포 및 오케스트레이션"
+      },
+      {
+        "name": "Kafka",
+        "direction": "upstream",
+        "use_case": "실시간 데이터 스트림 수집 및 MergeTree 연동"
+      },
+      {
+        "name": "Grafana",
+        "direction": "downstream",
+        "use_case": "쿼리 결과 시각화 및 모니터링 대시보드"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_clickhouse_20251229_153643.json",
+    "converted_at": "2025-12-29T16:03:14.328748",
+    "original_collected_at": "2025-12-29T15:36:43.836199"
+  }
+}

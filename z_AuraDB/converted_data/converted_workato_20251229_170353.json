@@ -1,0 +1,117 @@
+{
+  "solution": {
+    "id": "sol_workato",
+    "name": "Workato",
+    "description": "Workato는 엔터프라이즈급 iPaaS 워크플로우 자동화 플랫폼으로 클라우드 및 온프레미스 애플리케이션 간 프로세스 통합과 자동화를 지원합니다. 로우코드/노코드 인터페이스와 AI 기반 Copilot을 통해 비기술자도 복잡한 비즈니스 프로세스를 자동화할 수 있게 하며, 데이터 동기화, IT 운영 효율화, 문서 처리 등 다양한 통합 과제를 해결합니다. 1000개 이상의 커넥터와 확장 가능한 엔터프라이즈 보안으로 미션 크리티컬 워크플로우를 지원하는 것이 핵심 가치입니다.",
+    "features": [
+      {
+        "name": "AI Copilot 제품군",
+        "detail": "레시피 생성, 데이터 매핑, 커넥터 생성, 문서화 등을 자동화하여 워크플로우 라이프사이클 전반을 지원."
+      },
+      {
+        "name": "공통 Workato 런타임",
+        "detail": "용량 계획, 로드 밸런싱, 장애 허용을 자동 처리하는 관리형 환경으로 거의 무제한 확장성 제공."
+      },
+      {
+        "name": "지능형 문서 처리",
+        "detail": "템플릿 없이 문서에서 구조화된 데이터를 추출하며 문맥 파악과 HIPAA/GDPR 준수를 지원."
+      },
+      {
+        "name": "워크플로우 앱",
+        "detail": "저코드로 맞춤형 업무 앱 개발, 작업 관리, 데이터 테이블 기능과 Slack/Teams 통합 지원."
+      },
+      {
+        "name": "방대한 커넥터 라이브러리",
+        "detail": "1000개 이상 사전 구축 커넥터와 REST 커넥터, SDK를 통해 Salesforce, NetSuite, Workday 등과 연결."
+      },
+      {
+        "name": "데이터 오케스트레이션",
+        "detail": "실시간 데이터 파이프라인 구축, reverse ETL, 데이터 변환 및 검증을 통한 데이터 이동 및 활성화 지원."
+      },
+      {
+        "name": "엔터프라이즈 보안",
+        "detail": "데이터 암호화, 역할 기반 접근 제어, 감사 추적 및 거버넌스 도구로 데이터 보호."
+      }
+    ],
+    "strengths": [
+      "엔터프라이즈급 확장성 및 견고성 - 자동 로드 밸런싱과 하이브리드 환경 지원으로 미션 크리티컬 통합에 적합하며 가트너 iPaaS 리더로 인정됨.",
+      "로우코드/노코드 사용성 - 비기술자도 직관적 인터페이스로 빠르게 워크플로우를 구축할 수 있고 AI Copilot으로 자동화 최적화가 가능함.",
+      "광범위한 통합 범위 - 1000+ 커넥터와 레거시 시스템(RPA 포함) 연결로 클라우드 및 온프레미스 환경을 모두 커버함.",
+      "AI 에이전트 오케스트레이션 - Genies와 MCP 서버를 통한 예측 가능하고 거버넌스된 AI 워크플로우 실행 지원."
+    ],
+    "weaknesses": [
+      "가격 정책 불투명 - 상세 과금 정보 공개 부족으로 초기 도입 시 비용 예측이 어려움.",
+      "복잡한 엔터프라이즈 설정 시 학습 곡선 - 고급 AI/거버넌스 기능 활용을 위해 전문 지식이 필요함.",
+      "레거시 시스템 의존 시 추가 RPA 필요 - API 없는 오래된 시스템에서는 Robotiq.ai 같은 RPA 통합이 필수적일 수 있음."
+    ],
+    "use_cases": [
+      "Quote-to-Cash 프로세스 자동화 (Salesforce-NetSuite 연동)",
+      "HR 온보딩 및 사용자 프로비저닝 (Workday-Okta 연동)",
+      "IT 인시던트 관리 자동화 (Jira-PagerDuty 연동)",
+      "실시간 데이터 동기화 파이프라인 및 문서 승인 워크플로우"
+    ],
+    "deployment_type": [
+      "SaaS",
+      "Hybrid"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": "확인필요",
+      "price_range": "확인필요",
+      "pricing_model": "확인필요"
+    },
+    "target_company_size": [
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Infrastructure",
+    "functional_role": "데이터파이프라인",
+    "mad_category": "Infrastructure - Integrate & Operate",
+    "mad_subcategory": "Data Integration",
+    "support_korean": true,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_workato",
+    "name": "Workato",
+    "description": "클라우드 및 온프레미스 애플리케이션 간 통합과 자동화를 제공하는 엔터프라이즈 iPaaS 기업."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Zapier",
+        "comparison": "노코드 자동화에 강하나 Workato 대비 엔터프라이즈 보안과 확장성이 부족해 소규모 팀에 적합."
+      },
+      {
+        "name": "MuleSoft",
+        "comparison": "API 중심 통합에 강점이 있으나 Workato의 로우코드 사용성과 AI 기능에서는 뒤처짐."
+      },
+      {
+        "name": "Boomi",
+        "comparison": "클라우드 통합에 강점이 있으나 Workato만큼 방대한 커넥터와 AI 오케스트레이션을 제공하지 않음."
+      }
+    ],
+    "complements": [
+      {
+        "name": "Salesforce",
+        "direction": "downstream",
+        "use_case": "영업 프로세스 자동화 연동(Quote-to-Cash 워크플로우)"
+      },
+      {
+        "name": "Workday",
+        "direction": "downstream",
+        "use_case": "HR 온보딩 및 사용자 프로비저닝 동기화"
+      },
+      {
+        "name": "Snowflake",
+        "direction": "downstream",
+        "use_case": "실시간 데이터 파이프라인 및 reverse ETL 연동"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_workato_20251229_151116.json",
+    "converted_at": "2025-12-29T17:03:53.009150",
+    "original_collected_at": "2025-12-29T15:11:16.835004"
+  }
+}

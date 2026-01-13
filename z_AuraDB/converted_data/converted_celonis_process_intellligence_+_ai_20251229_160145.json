@@ -1,0 +1,116 @@
+{
+  "solution": {
+    "id": "sol_celonis_process_intelligence_ai",
+    "name": "Celonis Process Intellligence + AI",
+    "description": "Celonis Process Intelligence는 프로세스 마이닝과 AI를 결합한 플랫폼으로 기업의 비즈니스 프로세스를 데이터 기반으로 분석·시각화하여 병목현상과 비효율을 식별합니다. 실시간 데이터 분석과 AI 기반 추천(Action Engine)을 통해 운영 이슈를 자동 감지하고 해결 방안을 제시해 의사결정을 단순화합니다. RPA 통합과 프로세스 디지털 트윈을 활용해 반복 작업을 자동화하고 지속적 프로세스 개선으로 즉각적인 비용 절감·현금 효과·고객 경험 개선을 실현합니다.",
+    "features": [
+      {
+        "name": "프로세스 마이닝",
+        "detail": "시스템 로그에서 이벤트를 추출해 엔드투엔드 프로세스를 시각화하고 병목·반복·변형을 식별해 데이터 기반 인사이트 제공"
+      },
+      {
+        "name": "실시간 데이터 분석",
+        "detail": "운영 상황을 실시간으로 모니터링해 공급망·고객 서비스 등 동적 환경에서 신속한 대응 지원"
+      },
+      {
+        "name": "Action Engine (AI 권고)",
+        "detail": "지연이나 이상 발생 시 자동 감지하고 해결 방안을 추천해 의사결정과 실행을 단순화"
+      },
+      {
+        "name": "프로세스 자동화 통합",
+        "detail": "UiPath 등 RPA와 연동해 반복 작업을 자동화하고 인적 오류를 감소시켜 전략적 업무에 집중하도록 지원"
+      },
+      {
+        "name": "프로세스 코파일럿",
+        "detail": "자연어 질의로 빠른 인사이트 제공, 대시보드 없이 조직 전반의 분석 가능"
+      },
+      {
+        "name": "광범위한 시스템 통합",
+        "detail": "SAP, Oracle, Salesforce 등 주요 ERP/CRM과 연동해 다중 데이터 소스 기반 분석 수행"
+      },
+      {
+        "name": "프리미엄 프로세스 쿼리 엔진",
+        "detail": "대규모 데이터 처리 성능 향상(처리량·속도 개선)으로 엔터프라이즈급 분석 최적화"
+      }
+    ],
+    "strengths": [
+      "기술 리더십 - 프로세스 마이닝 특허 기술과 AI 결합으로 경쟁사 대비 우위 및 엔터프라이즈 AI 기반 제공",
+      "AI 가속화 - Process Intelligence Graph로 프로세스 디지털 트윈 생성 및 코파일럿·AI 앱 개발 지원",
+      "통합 및 확장성 - SAP/Oracle/Salesforce 등과 원활 연동되며 1,400+ 기업 채택으로 입증된 운영 개선 효과",
+      "즉각적 가치 실현 - 실시간 분석과 자동화를 통해 현금 효과, 고객 경험 개선, 탄소 배출 저감 등 즉시 효과 창출"
+    ],
+    "weaknesses": [
+      "복잡한 초기 설정 - 대규모 데이터 추출·통합 필요로 도입 초기 학습 곡선이 가파르며 전문 파트너가 필요할 수 있음",
+      "가격 불투명성 - 공개된 가격 정보가 부족해 중소기업 도입 결정에 제약이 있음",
+      "대규모 데이터 의존 - 소규모 데이터 환경에서는 효과가 제한적이며 대기업 중심 최적화"
+    ],
+    "use_cases": [
+      "대기업의 엔드투엔드 프로세스 최적화 및 운영 효율화",
+      "공급망 최적화(제조업)",
+      "결제·규제 준수 및 프로세스 개선(금융)",
+      "환자 관리 및 헬스케어 워크플로우 개선",
+      "IT 시스템 마이그레이션 및 대규모 프로세스 리엔지니어링"
+    ],
+    "deployment_type": [
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": "확인필요",
+      "price_range": "확인필요",
+      "pricing_model": "확인필요"
+    },
+    "target_company_size": [
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "BI분석",
+    "mad_category": "Applications - Enterprise",
+    "mad_subcategory": "Automation & Operations (Agentic RPA)",
+    "support_korean": true,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_celonis",
+    "name": "Celonis",
+    "description": "프로세스 마이닝과 실행 관리(Execution Management) 솔루션을 제공하는 소프트웨어 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "UiPath Process Mining",
+        "comparison": "RPA 중심 자동화 강점이 있으나 Celonis만큼의 AI 기반 프로세스 인텔리전스 및 디지털 트윈 깊이는 부족"
+      },
+      {
+        "name": "Signavio",
+        "comparison": "프로세스 모델링에서 강점이 있으나 실시간 AI 추천 및 디지털 트윈 기능은 Celonis에 비해 열위"
+      },
+      {
+        "name": "ARIS",
+        "comparison": "분석·모델링 도구로 강점을 가지나 ERP 통합 및 대규모 실시간 처리 성능은 Celonis보다 약함"
+      }
+    ],
+    "complements": [
+      {
+        "name": "SAP",
+        "direction": "upstream",
+        "use_case": "ERP 데이터 소스 연동으로 프로세스 로그 추출 및 분석 강화"
+      },
+      {
+        "name": "UiPath",
+        "direction": "downstream",
+        "use_case": "RPA 자동화와 결합해 Action Engine의 권고를 실행 자동화"
+      },
+      {
+        "name": "Salesforce",
+        "direction": "upstream",
+        "use_case": "CRM 데이터 통합으로 고객 여정 매핑 및 경험 개선"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_celonis_process_intellligence_+_ai_20251229_150327.json",
+    "converted_at": "2025-12-29T16:01:45.231298",
+    "original_collected_at": "2025-12-29T15:03:27.773268"
+  }
+}

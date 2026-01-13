@@ -1,0 +1,116 @@
+{
+  "solution": {
+    "id": "sol_eightfold_ai",
+    "name": "Eightfold AI",
+    "description": "Eightfold AI는 기업의 채용, 내부 이동, 리스킬링, 워크포스 재배치 등을 통합 지원하는 AI 기반 Talent Intelligence 플랫폼으로, 대규모 인재·스킬 데이터를 학습해 후보자의 기술·잠재력·커리어 경로를 추론하고 최적 인재를 매칭한다. 플랫폼은 내부 인재 마켓플레이스와 경력 개발 추천을 통해 내부 이동성 및 직원 성장 촉진을 지원하며 이탈률 감소에 기여한다. 핵심 가치는 딥러닝 기반의 정교한 매칭·인재 인사이트·편견 감소 기능을 통해 채용 효율성과 인재 활용도를 극대화하는 데 있다.",
+    "features": [
+      {
+        "name": "AI 기반 후보자·직무 매칭",
+        "detail": "딥러닝과 대규모 이력·직무·스킬 데이터를 활용해 기술, 잠재력, 커리어 궤적을 분석하고 적합도를 계산하여 숨겨진 인재 발굴에 중점."
+      },
+      {
+        "name": "엔드투엔드 채용 자동화",
+        "detail": "기존 인재풀과 과거 지원자를 재발굴하여 소싱·스크리닝·재매칭을 자동화하고 채용 시간을 단축하며 워크플로우 자동화를 지원."
+      },
+      {
+        "name": "내부 인재 마켓플레이스 및 경력 개발 추천",
+        "detail": "직원의 스킬·경력·관심사를 분석해 내부 공고, 프로젝트, 러닝 기회를 매칭하여 내부 이동성·업스킬링을 촉진."
+      },
+      {
+        "name": "DE&I 및 편견 감소 기능",
+        "detail": "학력·회사 브랜드보다 기술·역량 기반 평가를 통해 무의식적 편견을 줄이고 다양성·공정성 향상에 기여."
+      },
+      {
+        "name": "인재 관련 분석·리포팅 대시보드",
+        "detail": "채용 파이프라인, 소요 시간, 소스별 성과, 다양성 지표 등 KPI 기반 인사이트를 제공하여 병목 지점 및 스킬 갭 진단 지원."
+      },
+      {
+        "name": "기존 ATS/HRIS와의 통합",
+        "detail": "Workday, SAP SuccessFactors, Oracle, Greenhouse 등과 연동해 기존 시스템 위에 AI 인텔리전스를 추가하는 방식으로 도입 가능."
+      },
+      {
+        "name": "워크포스 전환 및 계획(Workforce Transformation)",
+        "detail": "미래 필요한 스킬·역할 예측과 재교육·재배치 시뮬레이션을 지원해 전략적 인력 계획 수립에 활용."
+      }
+    ],
+    "strengths": [
+      "방대한 글로벌 인재 데이터와 정교한 AI 매칭 정확도로 키워드 기반 솔루션 대비 깊이 있는 적합도 산출",
+      "채용부터 내부 이동성, 리스킬링, 워크포스 전환까지 전체 인재 라이프사이클을 포괄하는 통합 엔터프라이즈 플랫폼",
+      "기술·잠재력 중심 설계로 DE&I·공정성 목표를 가진 조직에 적합한 편견 감소 기능",
+      "대규모 조직을 위한 스케일 및 성능으로 수십만~수백만 후보자 데이터 처리에 최적화"
+    ],
+    "weaknesses": [
+      "고급 기능과 광범위한 설정으로 소규모 채용팀에는 복잡도 및 학습 곡선이 큼",
+      "주요 타깃이 엔터프라이즈여서 가격 및 도입 장벽이 높아 중소기업에는 비용·ROI 부담이 될 수 있음",
+      "대화형 일정 조율 등 일부 채용 커뮤니케이션 워크플로우는 전문 솔루션보다 약할 수 있음"
+    ],
+    "use_cases": [
+      "대량 채용 및 전문 인력 채용에서 AI 기반 스크리닝·매칭·재발굴로 효율과 품질을 동시에 개선",
+      "디지털 전환·조직 재편 시 워크포스 재배치, 리스킬링, 내부 이동성 강화 전략 수립",
+      "DE&I 목표를 추진하며 기술 기반 편견 최소화 채용 프로세스를 구축하려는 대기업"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS",
+      "Hybrid"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": "확인필요",
+      "price_range": "별도문의",
+      "pricing_model": "시트/인원 + 모듈 기반 엔터프라이즈 라이선스 (별도문의)"
+    },
+    "target_company_size": [
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "BI분석",
+    "mad_category": "Applications - Enterprise",
+    "mad_subcategory": "Human Capital & Talent",
+    "support_korean": "확인필요",
+    "has_api": "확인필요"
+  },
+  "company": {
+    "id": "comp_eightfold_ai",
+    "name": "Eightfold.ai",
+    "description": "AI 기반 인재 인텔리전스 및 채용/인사 플랫폼을 제공하는 엔터프라이즈 SaaS 기업."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Phenom",
+        "comparison": "유사한 Talent Intelligence/Experience 플랫폼으로 채용·내부 이동을 지원하나 Phenom은 후보자 경험(TXM)과 브랜딩에 상대적 강점이 있고 Eightfold는 인재 인텔리전스·기술 기반 매칭과 DE&I에 더 초점."
+      },
+      {
+        "name": "MokaHR",
+        "comparison": "엔드투엔드 채용 자동화에 강한 지역 중심 솔루션으로 실무 채용 운영·속도·생산성 측면에서 차별화되며, Eightfold는 전략적 인재 인텔리전스와 내부 이동성에 강점."
+      },
+      {
+        "name": "Applicant AI",
+        "comparison": "경량 AI 기반 사전 스크리닝 솔루션으로 순수 스크리닝·저품질 지원서 필터링에 특화되어 있어 Eightfold의 넓은 범위(내부 인재·워크포스 계획 포함)와 보완적 관계."
+      }
+    ],
+    "complements": [
+      {
+        "name": "Workday",
+        "direction": "upstream",
+        "use_case": "직원 마스터·조직 구조·성과 데이터를 제공하여 Eightfold의 내부 인재 인텔리전스와 이동성 분석에 활용"
+      },
+      {
+        "name": "Greenhouse",
+        "direction": "upstream",
+        "use_case": "ATS 데이터 연동을 통해 Eightfold의 AI 매칭·재발굴·스크리닝 기능을 기존 채용 파이프라인에 추가"
+      },
+      {
+        "name": "Cornerstone",
+        "direction": "downstream",
+        "use_case": "러닝 플랫폼과 연동해 Eightfold가 식별한 스킬 갭·커리어 경로에 맞춘 교육 콘텐츠 추천 및 리스킬링 실행"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_eightfold_ai_20251229_152726.json",
+    "converted_at": "2025-12-29T16:26:12.037656",
+    "original_collected_at": "2025-12-29T15:27:26.614622"
+  }
+}

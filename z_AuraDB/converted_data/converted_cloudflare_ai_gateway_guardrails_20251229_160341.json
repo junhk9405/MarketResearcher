@@ -1,0 +1,117 @@
+{
+  "solution": {
+    "id": "sol_cloudflare_ai_gateway_guardrails",
+    "name": "Cloudflare AI Gateway Guardrails",
+    "description": "Cloudflare가 제공하는 AI Gateway Guardrails는 AI 게이트웨이에서 사용자 프롬프트와 모델 응답을 실시간으로 검사·차단하여 해로운 콘텐츠로부터 AI 애플리케이션을 보호하는 보안 솔루션입니다. 다양한 모델 제공자 간의 프록시 역할을 수행해 일관된 중재 레이어를 제공하며 규제 준수와 사용자 신뢰를 지원합니다. 핵심 가치는 모델 독립적 일관성, 실시간 모니터링 및 세밀한 제어(플래그/블록)로 비용 최적화와 운영 편의성을 제공합니다.",
+    "features": [
+      {
+        "name": "실시간 콘텐츠 검사",
+        "detail": "프롬프트와 모델 응답을 밀리초 단위로 Llama Guard 3 8B 모델(Workers AI 호스팅)로 평가해 폭력·혐오·성적 콘텐츠 등 해로운 카테고리 감지"
+      },
+      {
+        "name": "세밀한 제어 옵션",
+        "detail": "프롬프트/응답별 플래그(기록), 블록(전송 차단), 무시 설정 가능하며 해로운 프롬프트를 사전 차단해 비용 절감"
+      },
+      {
+        "name": "모델 타입 자동 적응",
+        "detail": "텍스트 생성 모델(프롬프트+응답 검사), 임베딩 모델(프롬프트만), 알 수 없는 모델(프롬프트만) 등을 자동으로 감지·처리"
+      },
+      {
+        "name": "통합 로깅 및 추적",
+        "detail": "모든 요청에 eventID를 부여해 Guardrails 평가 로그와 연동, 대시보드에서 실시간 관찰 및 규제 감사 지원"
+      },
+      {
+        "name": "DLP(데이터 유출 방지) 지원",
+        "detail": "주소·신용카드 등 민감 데이터 보호 기능 제공(OWASP 기반)"
+      },
+      {
+        "name": "쉬운 활성화",
+        "detail": "AI Gateway 설정에서 클릭 몇 번으로 온/오프 가능하고 카테고리 커스터마이징 지원"
+      },
+      {
+        "name": "광범위한 제공자 호환성",
+        "detail": "OpenAI, Anthropic 등 20개 이상의 모델 제공자와 독립적으로 작동"
+      }
+    ],
+    "strengths": [
+      "모델/제공자 독립적 일관성 - 단일 인터페이스로 다양한 AI 제공자에 대해 일관된 중재를 제공해 별도 moderation API 호출 불필요",
+      "저지연 글로벌 인프라 - Cloudflare 네트워크 내 GPU 분산 Workers AI로 밀리초 응답 및 비용 효율적 차단",
+      "간편 구현 및 관찰성 - 클릭 몇 번으로 활성화 가능하며 상세 로그로 규제 준수·감사 용이",
+      "비용 최적화 - 해로운 요청을 사전 블록해 불필요한 토큰 소비 방지"
+    ],
+    "weaknesses": [
+      "텍스트 모델 한정 - 현재 텍스트 기반 모델만 지원하며 이미지/비디오 등 멀티모달 미지원",
+      "Workers AI 의존 및 과금 이슈 - Llama Guard 3 기반 Workers AI에 의존하며 사용량 과금으로 대규모 트래픽 시 비용 증가 가능",
+      "온프레미스 미지원 - Cloudflare 클라우드 전용으로 자체 온프레미스 환경에는 부적합"
+    ],
+    "use_cases": [
+      "AI 챗봇/에이전트 배포 시 안전 중재 및 해로운 응답 차단",
+      "규제 준수가 중요한 산업(의료·금융)에서의 AI 응용 프로그램 감시 및 감사 로그 제공",
+      "다중 LLM 통합 애플리케이션에서 제공자 간 일관된 중재 레이어로 운영 단순화"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": "확인필요",
+      "price_range": "확인필요",
+      "pricing_model": "사용량 기반"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "보안",
+    "mad_category": "Machine Learning & Artificial Intelligence - Validate & Secure",
+    "mad_subcategory": "AI Safety & Security",
+    "support_korean": "확인필요",
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_cloudflare",
+    "name": "Cloudflare",
+    "description": "글로벌 엣지 네트워크와 보안·성능 서비스를 제공하는 클라우드 인프라 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Llama Guard",
+        "comparison": "Llama Guard는 Workers AI에서 직접 사용 가능한 검열 모델로, Cloudflare의 프록시 기반 통합·글로벌 로깅·중재 기능에 비해 프록시 통합 측면이 약함"
+      },
+      {
+        "name": "OpenAI Moderation API",
+        "comparison": "OpenAI Moderation API는 OpenAI 모델에 특화되어 있으며 다중 제공자 지원 및 통합 프록시 기능이 부족해 Cloudflare의 제공자 독립적 중재에 비해 제약이 있음"
+      },
+      {
+        "name": "Anthropic Claude Safety",
+        "comparison": "Anthropic의 안전 툴은 Claude 에코시스템에 최적화되어 있어 제공자 종속적이며 Cloudflare는 글로벌 저지연과 통합 로그 측면에서 우위"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Cloudflare Workers AI",
+        "direction": "upstream",
+        "use_case": "Guardrails의 Llama Guard 모델 호스팅 및 저지연 추론 엔진으로 사용"
+      },
+      {
+        "name": "Cloudflare AI Gateway Caching",
+        "direction": "parallel",
+        "use_case": "요청 캐싱을 통해 Guardrails 처리 속도 향상 및 비용 절감"
+      },
+      {
+        "name": "Cloudflare Zero Trust",
+        "direction": "downstream",
+        "use_case": "AI 에이전트 인증 및 접근 제어 연동"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_cloudflare_ai_gateway_guardrails_20251229_145808.json",
+    "converted_at": "2025-12-29T16:03:41.327693",
+    "original_collected_at": "2025-12-29T14:58:08.695791"
+  }
+}

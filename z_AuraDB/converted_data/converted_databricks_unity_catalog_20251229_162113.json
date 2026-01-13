@@ -1,0 +1,115 @@
+{
+  "solution": {
+    "id": "sol_databricks_unity_catalog",
+    "name": "Databricks Unity Catalog",
+    "description": "Databricks Unity Catalog은 Databricks 플랫폼 내 중앙화된 메타데이터 레이어로 테이블, 파일, ML 모델 등 데이터 자산의 접근 제어, 보안, 라인리지 추적을 통합 관리한다. 워크스페이스 간 데이터 분산 문제를 해결하고 세밀한 액세스 제어와 규정 준수를 통해 데이터 거버넌스를 강화한다. 핵심 가치는 'Define once, secure everywhere'로 단일 정책을 모든 워크스페이스에 적용해 협업과 컴플라이언스를 간소화한다.",
+    "features": [
+      {
+        "name": "중앙화된 메타스토어",
+        "detail": "metastore > catalog > schema의 3계층 네임스페이스 구조로 테이블, 뷰, 볼륨 등 데이터 자산의 메타데이터 저장과 발견, 라인리지 추적을 지원한다."
+      },
+      {
+        "name": "세밀한 액세스 제어",
+        "detail": "catalog, schema, table, column 수준의 권한 부여로 fine-grained access control을 구현하고 멀티 워크스페이스에 적용 가능하다."
+      },
+      {
+        "name": "데이터 라인리지",
+        "detail": "데이터 흐름 시각화와 사용자별 감사 로그 자동 캡처로 변경 추적 및 무결성을 보장하며 규정 준수를 지원한다."
+      },
+      {
+        "name": "데이터 발견 및 검색",
+        "detail": "태그, 문서화, 검색 인터페이스를 통해 데이터 자산 탐색을 지원하고 Databricks Assistant와 연동된다."
+      },
+      {
+        "name": "감사 및 컴플라이언스",
+        "detail": "실시간 라인리지와 사용자 액세스 로그를 통해 규정 준수 보고를 간소화한다."
+      },
+      {
+        "name": "AI 기반 최적화",
+        "detail": "자동 문서/태그 생성, Predictive Optimization으로 테이블 자동 튜닝하고 Liquid Clustering으로 파티션 없이 스케일링한다."
+      },
+      {
+        "name": "다양한 데이터 형식 지원",
+        "detail": "Delta Lake, Apache Iceberg, Hudi 등 오픈 포맷과 S3, Azure Blob 등 외부 스토리지를 통합 지원한다."
+      }
+    ],
+    "strengths": [
+      "통합 거버넌스 - Databricks 네이티브 통합으로 실시간 라인리지와 보안 제어를 제공해 기존 카탈로그 대비 원활한 연동성 제공",
+      "멀티 클라우드 지원 - AWS, Azure, GCP에서 일관된 정책 적용으로 멀티클라우드 환경에 유연하게 대응",
+      "AI/ML 자산 관리 - 모델과 피처 스토어까지 거버넌스를 확장하고 라인리지 상속으로 ML 워크플로우 효율화",
+      "자동화 및 사용성 - AI 기반 문서화·태깅과 최적화 기능으로 관리 부담을 최소화하고 직관적 검색 UI 제공"
+    ],
+    "weaknesses": [
+      "Databricks 종속성 - Databricks 워크스페이스 외부에서 독립 사용 불가하여 플랫폼 락인 발생",
+      "초기 설정 복잡 - metastore 생성 및 권한 구성 등에서 계정 관리자 권한이 필요하고 기존 워크스페이스 마이그레이션이 어려움",
+      "가격 불투명 - DBU 기반 과금으로 대규모 사용 시 비용 예측이 어렵고 무료 티어 부재"
+    ],
+    "use_cases": [
+      "대규모 멀티 워크스페이스를 가진 대기업의 중앙화된 데이터 거버넌스 구축",
+      "엔터프라이즈 데이터 레이크하우스 구축 및 멀티클라우드 통합 분석",
+      "ML 모델과 피처 공유 및 컴플라이언스 요구가 있는 ML 워크플로우"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": false,
+      "price_range": "확인필요",
+      "pricing_model": "사용량"
+    },
+    "target_company_size": [
+      "Enterprise"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "데이터레이크",
+    "mad_category": "Infrastructure - Integrate & Operate",
+    "mad_subcategory": "Data Governance & Catalog",
+    "support_korean": "확인필요",
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_databricks",
+    "name": "Databricks",
+    "description": "Databricks는 데이터 엔지니어링, 데이터 사이언스 및 머신러닝을 위한 통합 데이터 분석 플랫폼을 제공하는 기업이다."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Collibra",
+        "comparison": "비즈니스 중심의 거버넌스 기능이 강점이나 Databricks와의 네이티브 통합 및 실시간 라인리지 측면에서 Unity Catalog에 비해 부족하고 비용이 높음"
+      },
+      {
+        "name": "Alation",
+        "comparison": "데이터 카탈로그링과 메타데이터 관리에 강점을 가지고 있으나 실시간 라인리지 및 ML 자산 지원에서 Unity Catalog에 밀리는 편임"
+      },
+      {
+        "name": "Amundsen",
+        "comparison": "오픈소스 기반으로 비용 이점이 있으나 중앙화된 액세스 제어와 멀티클라우드 지원, 엔터프라이즈 통합성에서 Unity Catalog보다 약함"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Databricks Delta Lake",
+        "direction": "downstream",
+        "use_case": "구조화/비구조화 데이터 저장과 트랜잭션 지원을 통해 Unity Catalog의 메타데이터 및 거버넌스 대상 데이터로 사용"
+      },
+      {
+        "name": "Kubernetes",
+        "direction": "parallel",
+        "use_case": "컴퓨트 클러스터 관리 및 Unity Catalog 관련 워크로드 스케일링을 위한 인프라 관리"
+      },
+      {
+        "name": "Apache Iceberg",
+        "direction": "downstream",
+        "use_case": "오픈 테이블 포맷으로서 Unity Catalog와 호환되는 데이터 레이크 관리에 활용"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_databricks_unity_catalog_20251229_151015.json",
+    "converted_at": "2025-12-29T16:21:13.657242",
+    "original_collected_at": "2025-12-29T15:10:15.762610"
+  }
+}

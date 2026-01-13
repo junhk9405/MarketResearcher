@@ -1,0 +1,14 @@
+{
+  "company_name": "Hazelcast",
+  "parent_category": "Infrastructure - Store & Stream",
+  "sub_category": "Stream Processing & Streaming ETL",
+  "extra_context": {
+    "founded_year": 2010.0,
+    "headquarters": "United States",
+    "investment": "$93.91M",
+    "website": "https://hazelcast.com/"
+  },
+  "collected_at": "2025-12-29T15:44:16.635307",
+  "raw_response": null,
+  "status": "failed"
+}

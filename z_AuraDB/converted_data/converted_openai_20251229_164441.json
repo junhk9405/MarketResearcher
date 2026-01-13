@@ -1,0 +1,118 @@
+{
+  "solution": {
+    "id": "sol_openai",
+    "name": "OpenAI",
+    "description": "OpenAI는 GPT 시리즈 및 o 시리즈 등 생성형 AI 모델과 플랫폼을 제공하는 상용 AI 솔루션으로 텍스트, 이미지, 오디오, 비디오 등 멀티모달 콘텐츠 생성과 복잡한 문제 해결을 지원합니다. 개발자와 기업이 에이전트, 앱, 자동화 시스템을 빠르게 구축하도록 모델 API, 에이전트 빌더, 코드 에이전트를 제공합니다. 핵심 가치는 높은 정확도 추론, 멀티모달 처리 능력 및 효율적 비용 구조로 실무와 연구 양측에서 생산성 향상을 돕습니다.",
+    "features": [
+      {
+        "name": "멀티모달 처리 (GPT-4o)",
+        "detail": "이미지·오디오·텍스트를 동시에 처리하며 밀리초 단위 응답으로 멀티미디어 콘텐츠 제작과 작업을 지원"
+      },
+      {
+        "name": "고급 추론 (o1, o3, GPT-5)",
+        "detail": "단계적 사고를 통한 복잡한 수학·과학·프로그래밍 문제 해결로 높은 추론 정확도 제공"
+      },
+      {
+        "name": "코드 에이전트 (GPT-5-Codex)",
+        "detail": "코드 리팩토링, 리뷰 및 대규모 코드베이스 분석으로 소프트웨어 엔지니어링 자동화 지원"
+      },
+      {
+        "name": "에이전트 빌더 (AgentKit)",
+        "detail": "코드 없이 에이전트 개발·배포·최적화, 커스텀 도구 호출과 평가 기준 설정 지원"
+      },
+      {
+        "name": "비디오 생성 (Sora 2)",
+        "detail": "텍스트 프롬프트로 사실적 오디오 포함 동영상 생성 및 3D 공간·물리 일관성 유지"
+      },
+      {
+        "name": "실시간 음성 (GPT Real-Time Mini)",
+        "detail": "저비용으로 지연을 최소화한 음성 에이전트를 구현하여 다기기 실시간 상호작용 지원"
+      },
+      {
+        "name": "앱 통합 (ChatGPT Apps SDK)",
+        "detail": "ChatGPT 내에서 외부 서비스(예: 배달·예약 등) 연동 및 앱 디렉터리 탐색 기능 제공"
+      }
+    ],
+    "strengths": [
+      "최고 수준 추론 성능 - GPT-5 Pro 등 고급 모델로 금융·의료 등 고정밀 분야에서 높은 정확도와 효율성 제공",
+      "개발자 중심 플랫폼 - AgentKit, Codex 등으로 비개발자·개발자 모두 에이전트와 앱을 빠르게 구축 가능",
+      "멀티모달·실시간 최적화 - 비디오 생성과 저비용 실시간 음성 기능으로 포괄적 미디어 처리 역량 보유",
+      "빠른 모델 업데이트 - 연속적인 모델 출시로 기능·성능을 신속하게 개선"
+    ],
+    "weaknesses": [
+      "비용 효율성 불확실성 - 고급 모델 사용 시 토큰 기반 과금으로 대규모 배포에서 비용 부담(구체 가격 미공개)",
+      "복잡한 커스터마이징 의존 - 커스텀 도구·그레이더 구현은 개발자 전문성 요구",
+      "한국어 최적화 미흡 - 영어 중심 훈련으로 비영어권 고급 추론에서 성능 저하 가능(확인필요)"
+    ],
+    "use_cases": [
+      "챗봇 및 고객 서비스용 실시간 음성 에이전트",
+      "대규모 코드 리뷰·리팩토링 및 개발자 생산성 향상",
+      "콘텐츠·비디오 생성 및 크리에이티브 워크플로우 자동화",
+      "연구·과학 문제 해결 및 고정밀 추론(금융·의료 등)"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "확인필요",
+      "pricing_model": "사용량"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "AI연구",
+    "mad_category": "Machine Learning & Artificial Intelligence - Modalities & Research",
+    "mad_subcategory": "AI R&D - Commercial",
+    "support_korean": true,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_openai",
+    "name": "OpenAI",
+    "description": "생성형 AI 모델과 플랫폼을 개발·제공하는 상용 AI 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Anthropic Claude",
+        "comparison": "추론에 강점을 두지만 멀티모달(특히 비디오) 및 코드 에이전트 측면에서 OpenAI보다 약함(확인필요)"
+      },
+      {
+        "name": "Google Gemini",
+        "comparison": "실시간 처리와 통합 생태계 강점이 있으나 OpenAI의 일부 고급 모델이 비용·정확도 측면에서 우위(확인필요)"
+      },
+      {
+        "name": "xai grok",
+        "comparison": "오픈소스 성향으로 커뮤니티 기반 확장이 강하나 OpenAI의 에이전트 빌더·앱 SDK 생태계에는 미달(확인필요)"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Kubernetes",
+        "direction": "upstream",
+        "use_case": "에이전트 및 서비스의 대규모 배포·스케일링"
+      },
+      {
+        "name": "Microsoft Azure AI",
+        "direction": "upstream",
+        "use_case": "모델 훈련·호스팅 연동을 통한 인프라 확장 및 관리"
+      },
+      {
+        "name": "PostgreSQL (with pgvector)",
+        "direction": "downstream",
+        "use_case": "OpenAI 임베딩 저장·검색용 벡터 DB로 연동"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_openai_20251229_145635.json",
+    "converted_at": "2025-12-29T16:44:41.976685",
+    "original_collected_at": "2025-12-29T14:56:35.938648"
+  }
+}

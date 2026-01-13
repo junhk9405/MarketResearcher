@@ -1,0 +1,112 @@
+{
+  "solution": {
+    "id": "sol_slalom",
+    "name": "Slalom",
+    "description": "Slalom은 데이터 및 AI 컨설팅 서비스를 제공하는 솔루션으로, 클라우드·데이터·AI·디지털 혁신 및 조직 변화 전반에 걸쳐 맞춤형 실행을 지원합니다. Microsoft Fabric, AWS Bedrock, Salesforce, OpenAI 등 주요 플랫폼과 연계해 데이터 통합, 실시간 분석 및 지능형 제품 개발 문제를 해결합니다. GenAI/AI·ML을 활용해 의사결정 속도와 효율성을 높이며 인간 중심의 윤리적 AI 실행을 핵심 가치로 강조합니다.",
+    "features": [
+      {
+        "name": "통합 데이터 분석 플랫폼 구현",
+        "detail": "Microsoft Fabric(OneLake, Synapse, Data Factory, Power BI 등)을 활용해 모든 D&A 워크로드를 단일 플랫폼으로 통합하고 데이터 플랫폼 현대화를 지원합니다."
+      },
+      {
+        "name": "실시간 분석 최적화",
+        "detail": "Synapse Real Time Analytics(Kusto)를 통해 이벤트 스트리밍을 통합하고 Power BI와 기본 연동해 구조화·비구조화 데이터를 네이티브로 처리합니다."
+      },
+      {
+        "name": "데이터 사이언스 엔드투엔드 지원",
+        "detail": "문제 정의부터 데이터 전처리, 실험, 모델 운영화까지 Fabric 도구를 통합해 예측 인사이트와 모델 배포를 지원합니다."
+      },
+      {
+        "name": "GenAI 기반 고객 서비스 효율화",
+        "detail": "Amazon Bedrock 등 GenAI 플랫폼을 활용해 티켓·문서 검색 및 지원 에이전트의 업무 속도를 향상시킵니다."
+      },
+      {
+        "name": "OneLake 데이터 레이크 서비스",
+        "detail": "조직 전체 SaaS 데이터 레이크 구축 및 도메인 기반 데이터 조직화로 데이터 사일로를 제거합니다."
+      },
+      {
+        "name": "Copilot 통합",
+        "detail": "Microsoft Fabric 전 영역에 Copilot을 적용해 접근성 높은 인사이트 제공과 작업 스트림 지원을 구현합니다."
+      }
+    ],
+    "strengths": [
+      "인간 중심 AI 접근 - 윤리적·책임적 프레임워크로 GenAI 도입 시 보안과 편향 관리를 강조하여 실무 적용의 신뢰성 확보",
+      "다중 클라우드 파트너십 우위 - AWS Bedrock, Microsoft Fabric, Salesforce, OpenAI 등과의 파트너십으로 유연한 통합 솔루션 제공",
+      "산업 맞춤 실행력 - 글로벌 네트워크와 지역 전문성을 결합해 클라우드/AI 현대화 프로젝트 실행에서 높은 현장 실행력 보유",
+      "성과 검증된 고객 사례 - Norwegian Cruise Line(예약 증가), LogicMonitor(챗봇) 등 구체적 사례로 실질적 영향력 입증"
+    ],
+    "weaknesses": [
+      "컨설팅 중심 모델 - 독립 소프트웨어 제품 부재로 자체 솔루션 배포가 어려우며 파트너 플랫폼에 의존적",
+      "가격 투명성 부족 - 프로젝트 기반 견적으로 인해 명확한 가격 표준이 없어 예산 예측이 어려움",
+      "온프레미스 한계 - 클라우드 중심 접근으로 순수 대규모 온프레미스 환경에는 최적화되지 않을 가능성"
+    ],
+    "use_cases": [
+      "클라우드 데이터 플랫폼 현대화 및 통합(D&A 워크로드 통합)",
+      "GenAI 기반 고객 서비스 자동화 및 문서 검색",
+      "실시간 분석 기반 운영 최적화(제조, 소프트웨어 등 산업군)",
+      "데이터 사이언스 전주기(모델 개발부터 운영화) 지원"
+    ],
+    "deployment_type": [
+      "Hybrid"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": "부분적으로 있음 (Microsoft Fabric 일부 오퍼링 표기)",
+      "price_range": "별도문의",
+      "pricing_model": "프로젝트/컨설팅 기반"
+    },
+    "target_company_size": [
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "데이터웨어하우스",
+    "mad_category": "Data & AI Consulting",
+    "mad_subcategory": "Data & AI Consulting",
+    "support_korean": "확인필요",
+    "has_api": "확인필요"
+  },
+  "company": {
+    "id": "comp_slalom",
+    "name": "Slalom Consulting",
+    "description": "글로벌 네트워크와 지역 전문성을 결합해 클라우드, 데이터 및 AI 컨설팅 서비스를 제공하는 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Accenture AI Consulting",
+        "comparison": "글로벌 규모가 크고 포괄적이나 Slalom은 지역 전문성과 빠른 Fabric/Bedrock 통합 실행에서 우위"
+      },
+      {
+        "name": "Deloitte AI Factory",
+        "comparison": "산업 특화 역량이 강하나 Slalom은 인간 중심 접근과 특정 플랫폼(Fabric/Bedrock) 통합 속도에서 차별화"
+      },
+      {
+        "name": "PwC AI Services",
+        "comparison": "전략 컨설팅 강점이 있으나 Slalom은 구체적 GenAI 실행 사례와 플랫폼 연동성에서 강점 보유"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Microsoft Fabric",
+        "direction": "downstream",
+        "use_case": "데이터 플랫폼 현대화 및 Copilot 통합 컨설팅을 통해 Fabric 기반 D&A 구현 지원"
+      },
+      {
+        "name": "Amazon Bedrock",
+        "direction": "downstream",
+        "use_case": "GenAI 기반 고객 서비스 및 문서 검색 솔루션 구축을 위한 모델·인프라 연동"
+      },
+      {
+        "name": "Salesforce Agentforce",
+        "direction": "parallel",
+        "use_case": "슬랙/CRM 연동을 통한 생산성 향상 및 고객 서비스 자동화 연계"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_slalom_20251229_150915.json",
+    "converted_at": "2025-12-29T16:55:51.708594",
+    "original_collected_at": "2025-12-29T15:09:15.101925"
+  }
+}

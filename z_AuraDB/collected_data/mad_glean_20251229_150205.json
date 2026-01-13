@@ -1,0 +1,14 @@
+{
+  "company_name": "Glean",
+  "parent_category": "Machine Learning & Artificial Intelligence - Build",
+  "sub_category": "Agent Platforms",
+  "extra_context": {
+    "founded_year": 2019.0,
+    "headquarters": "United States",
+    "investment": "$765.3M",
+    "website": "https://www.glean.com/"
+  },
+  "collected_at": "2025-12-29T15:02:05.113298",
+  "raw_response": null,
+  "status": "failed"
+}

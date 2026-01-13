@@ -1,0 +1,14 @@
+{
+  "company_name": "Hailo",
+  "parent_category": "Machine Learning & Artificial Intelligence - Run & Deploy",
+  "sub_category": "Edge AI",
+  "extra_context": {
+    "founded_year": 2017.0,
+    "headquarters": "Israel",
+    "investment": "$451M",
+    "website": "https://hailo.ai/"
+  },
+  "collected_at": "2025-12-29T15:17:13.163224",
+  "raw_response": null,
+  "status": "failed"
+}

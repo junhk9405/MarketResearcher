@@ -1,0 +1,119 @@
+{
+  "solution": {
+    "id": "sol_redis_enterprise",
+    "name": "Redis Enterprise",
+    "description": "Redis Enterprise는 Redis OSS 기반의 메모리 내 멀티모델 데이터베이스로, 고가용성·선형 스케일링·멀티테넌시를 통해 실시간 애플리케이션의 데이터 실로 문제를 해결합니다. 초당 수억 건의 처리량과 서브밀리초 응답시간을 제공하여 캐싱, 세션 관리, AI 피처 스토어 등에서 즉각적인 사용자 경험을 지원합니다. Active-Active 복제와 자동 페일오버, 자동 샤딩 등 운영 자동화를 통해 무중단 서비스를 목표로 합니다.",
+    "features": [
+      {
+        "name": "고가용성(HA)",
+        "detail": "자동 노드/프록시 페일오버와 마스터-레플리카 구조로 최대 99.999% SLA 수준의 무중단 운영을 지원합니다."
+      },
+      {
+        "name": "선형 확장성",
+        "detail": "자동 샤딩 및 무중단 리샤딩으로 워크로드 증가 시 제로 다운타임으로 확장 가능하며 초당 수억 건 처리 성능을 제공합니다."
+      },
+      {
+        "name": "멀티모델 지원",
+        "detail": "JSON, Search, Graph, TimeSeries, Bloom 필터 등 모듈을 통합하여 단일 플랫폼에서 다양한 데이터 모델을 처리합니다."
+      },
+      {
+        "name": "Geo Distribution",
+        "detail": "CRDT 기반 Active-Active 복제로 다중 리전/클라우드 간 동기화와 지역 간 읽기/쓰기 지연 최소화를 지원합니다."
+      },
+      {
+        "name": "데이터 내구성 및 확장",
+        "detail": "디스크 스냅샷/덤프, Flash RAM 확장(SSD 기반), 다중 레이어 백업으로 데이터 손실을 방지합니다."
+      },
+      {
+        "name": "보안 및 컴플라이언스",
+        "detail": "LDAP, RBAC, TLS, 감사 로그 기능과 SOC2 Type 2 준수 등 엔터프라이즈급 보안 기능을 제공합니다."
+      },
+      {
+        "name": "관리 도구",
+        "detail": "RedisInsight GUI, REST API 및 통합 모니터링으로 운영, 진단 및 자동화를 지원합니다."
+      }
+    ],
+    "strengths": [
+      "제로 지연 아키텍처 - 프록시 기반 무정지 확장과 Active-Active로 다운타임을 최소화하여 고가용성 특징",
+      "통합 멀티모델 - 단일 플랫폼에서 여러 데이터 모델을 지원해 데이터 실로(data silo) 문제 해소",
+      "유연한 배포 옵션 - 온프레미스, 멀티클라우드, 하이브리드 배포 및 Redis OSS 클라이언트 호환",
+      "TCO 절감 가능성 - Flash 확장을 통한 RAM 비용 절감 및 24/7 SLA 제공으로 총소유비용 저감"
+    ],
+    "weaknesses": [
+      "비용 부담 - 상용 라이선스 및 관리형 서비스로 인해 OSS 대비 초기 및 운영 비용이 높을 수 있음",
+      "강한 정합성 부족 - 인메모리 중심 아키텍처로 데이터 보존·정합성이 엄격히 요구되는 시나리오에서 제약이 있을 수 있음",
+      "복잡한 마이그레이션 - 기존 OSS 클러스터와의 샤드 제한 및 사이트 간 전환이 복잡할 수 있음"
+    ],
+    "use_cases": [
+      "애플리케이션 캐싱 및 세션 관리",
+      "실시간 사용자 프로필 저장 및 개인화",
+      "AI 피처 스토어 및 저지연 실시간 추론 데이터 저장",
+      "사기 탐지 및 리스크 분석 같은 실시간 분석 워크로드"
+    ],
+    "deployment_type": [
+      "On-premise",
+      "Cloud",
+      "SaaS",
+      "Hybrid"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "별도문의",
+      "pricing_model": "사용량 / 고정"
+    },
+    "target_company_size": [
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Infrastructure",
+    "functional_role": "스트리밍",
+    "mad_category": "Infrastructure - Store & Stream",
+    "mad_subcategory": "NoSQL Databases",
+    "support_korean": "확인필요",
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_redis_inc",
+    "name": "Redis Inc.",
+    "description": "Redis Inc.는 Redis 오픈소스 및 상용 Redis Enterprise 제품을 제공하는 데이터베이스 벤더입니다."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Redis OSS",
+        "comparison": "무료 오픈소스 버전으로 비용 이점이 있으나 Enterprise 대비 자동화, HA 및 확장성 기능이 제한적임"
+      },
+      {
+        "name": "Amazon ElastiCache",
+        "comparison": "AWS 네이티브 관리형 캐시 서비스로 AWS 통합이 강점이나 멀티모델 및 Active-Active 기능은 미지원"
+      },
+      {
+        "name": "MongoDB",
+        "comparison": "문서형 DB로 복잡한 문서 쿼리에 강점이 있으나 인메모리 성능 및 초저지연 실시간 처리에서는 열위"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Kubernetes",
+        "direction": "upstream",
+        "use_case": "클러스터 오케스트레이션 및 컨테이너 기반 배포 관리"
+      },
+      {
+        "name": "Kafka",
+        "direction": "parallel",
+        "use_case": "메시징/스트리밍 파이프라인과 연동하여 실시간 데이터 파이프라인 구성"
+      },
+      {
+        "name": "RedisInsight",
+        "direction": "downstream",
+        "use_case": "모니터링, 관리 및 성능 진단을 위한 GUI 도구"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_redis_enterprise_20251229_153307.json",
+    "converted_at": "2025-12-29T16:53:10.489925",
+    "original_collected_at": "2025-12-29T15:33:07.222235"
+  }
+}

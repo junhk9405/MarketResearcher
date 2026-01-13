@@ -1,0 +1,117 @@
+{
+  "solution": {
+    "id": "sol_snowflake_horizon",
+    "name": "Snowflake Horizon Catalog",
+    "description": "Snowflake Horizon Catalog는 Snowflake AI 데이터 클라우드 내에서 데이터, 애플리케이션, 모델을 통합 관리하고 검색할 수 있는 내장형 데이터 거버넌스 및 카탈로그 솔루션이다. 규정 준수, 보안, 개인정보 보호, 상호운용성, 액세스 제어를 단일 플랫폼으로 제공해 데이터 관리자가 조직의 콘텐츠를 보호하고 모니터링하도록 돕는다. 중앙 집중식 모니터링과 세분화된 RBAC를 통해 AI/앱 제품화에 필요한 빠르고 안전한 데이터 기반을 제공하는 것을 핵심 가치로 한다.",
+    "features": [
+      {
+        "name": "데이터 품질 모니터링",
+        "detail": "기본 및 사용자 지정 지표로 오브젝트 업데이트 시간, 행 수 등을 추적하고 중앙 테이블 기반 실시간 경고로 문제를 시각화 및 해결"
+      },
+      {
+        "name": "데이터 리니지 시각화",
+        "detail": "테이블, 뷰, ML Asset 간 관계와 종속성을 분석하고 Snowsight에서 소스-대상 테이블 계보를 확인하며 태그 설정 지원"
+      },
+      {
+        "name": "세분화된 액세스 제어",
+        "detail": "집계 정책(행 수준 검색 제한)과 프로젝션 정책(열별 SELECT 제어) 등으로 공유 데이터의 쿼리 유형을 제한"
+      },
+      {
+        "name": "Universal Search",
+        "detail": "자연어 기반 내부/외부 콘텐츠(데이터, 앱, 모델, Iceberg/Delta 테이블) 검색 및 AI 생성 설명으로 테이블/열 내용을 빠르게 이해"
+      },
+      {
+        "name": "오브젝트 인사이트",
+        "detail": "SQL 없이 테이블/뷰 정보를 확인할 수 있는 UI 제공 및 AI 기반 설명 자동 생성으로 검색성 향상"
+      },
+      {
+        "name": "규정 준수 감사",
+        "detail": "콘텐츠 액세스 감사 및 보안/품질/민감 데이터 흐름 모니터링 기능 제공"
+      },
+      {
+        "name": "Copilot for Horizon Catalog",
+        "detail": "Cortex AI 기반 챗 인터페이스로 SQL 지식 없이 거버넌스/보안 질문에 응답 (일부 기능 GA 예정)"
+      }
+    ],
+    "strengths": [
+      "통합 거버넌스 - Snowflake 내에서 규정 준수, 보안, 검색을 원스톱으로 제공해 관리 효율성 극대화",
+      "AI/ML 확장성 - ML Asset 리니지와 외부 테이블(Iceberg 등) 지원으로 AI 데이터 클라우드에 최적화된 상호운용성 제공",
+      "쉬운 협업 - Internal/Snowflake Marketplace와 자연어 검색을 통해 데이터 제품 공유 및 팀 간 발견/작업 속도 향상",
+      "실시간 모니터링 - 중앙 경고와 옵저버빌리티로 데이터 품질 및 보안 문제를 즉시 감지"
+    ],
+    "weaknesses": [
+      "플랫폼 종속성 - Snowflake 플랫폼 내장으로 독립 사용 불가, Snowflake 비사용 조직에는 도입 장벽 존재",
+      "기능 가용성 제한 - 일부 고급 기능(Copilot 등)이 GA 예정으로 즉시 이용 불가",
+      "비용 위험 - 사용량 기반 과금으로 대규모 데이터 환경에서 비용이 증가할 수 있음"
+    ],
+    "use_cases": [
+      "대기업/중견기업의 전사 데이터 카탈로그화 및 규정 준수 관리",
+      "AI/ML 모델 관리 및 리니지 추적",
+      "민감 데이터 공유와 협업을 위한 보안 및 액세스 제어 구현",
+      "클라우드 전반의 데이터 보안·품질 모니터링"
+    ],
+    "deployment_type": [
+      "SaaS",
+      "Cloud"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "확인필요",
+      "pricing_model": "사용량"
+    },
+    "target_company_size": [
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "데이터웨어하우스",
+    "mad_category": "Infrastructure - Integrate & Operate",
+    "mad_subcategory": "Data Governance & Catalog",
+    "support_korean": true,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_snowflake",
+    "name": "Snowflake",
+    "description": "클라우드 기반 데이터 플랫폼을 제공하는 기업으로 데이터웨어하우스, 데이터 공유 및 데이터 클라우드 서비스를 운영"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Collibra",
+        "comparison": "별도 거버넌스 플랫폼으로 Snowflake 내장 통합 수준이 낮아 통합성 측면에서 차별화"
+      },
+      {
+        "name": "Alation",
+        "comparison": "데이터 카탈로그 기능 강점이나 Horizon에 비해 보안/RBAC 세분화와 AI 검색 기능이 덜 정교함"
+      },
+      {
+        "name": "DataHub",
+        "comparison": "오픈소스 대안으로 비용 면에서 유리하지만 엔터프라이즈용 내장 AI·규정 준수 기능은 부족"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Snowpark",
+        "direction": "upstream",
+        "use_case": "ML 모델 개발 및 리니지 연동을 통해 Horizon의 리니지·거버넌스와 통합"
+      },
+      {
+        "name": "Snowflake Cortex AI",
+        "direction": "parallel",
+        "use_case": "Copilot 등 AI 기반 기능을 강화해 자연어/챗 기반 거버넌스 쿼리 지원"
+      },
+      {
+        "name": "Streamlit",
+        "direction": "downstream",
+        "use_case": "앱/대시보드 생성 후 Horizon에 카탈로그 등록하여 발견성 및 배포 관리"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_snowflake_horizon_20251229_151027.json",
+    "converted_at": "2025-12-29T16:57:22.800042",
+    "original_collected_at": "2025-12-29T15:10:27.916739"
+  }
+}

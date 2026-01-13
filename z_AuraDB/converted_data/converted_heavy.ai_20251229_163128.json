@@ -1,0 +1,110 @@
+{
+  "solution": {
+    "id": "sol_heavyai",
+    "name": "HEAVY.AI (HeavyDB)",
+    "description": "HEAVY.AI의 핵심 엔진 HeavyDB는 GPU 가속 컬럼형 SQL 데이터베이스로 수십억 행 규모의 데이터를 인덱스나 사전집계 없이 밀리초 단위로 질의할 수 있도록 설계되었다. GPU·CPU·스토리지 간 다단계 캐싱과 JIT 쿼리 컴파일을 통해 실시간 대화형 분석 워크로드를 처리하며, 서버측 GPU 렌더링을 포함한 시각화 플랫폼까지 제공해 별도 BI 없이도 실시간 시각 분석을 지원한다. 금융·통신·공공안전 등 초저지연 분석이 필요한 산업에서 CPU 기반 데이터웨어하우스 대비 높은 성능과 비용 효율을 제공하는 것이 핵심 가치이다.",
+    "features": [
+      {
+        "name": "GPU 가속 컬럼형 SQL 데이터베이스",
+        "detail": "컬럼 지향 스토리지와 GPU/CPU 하이브리드 실행 엔진으로 수십억 행 쿼리를 밀리초 단위로 처리하며 인덱스/사전집계 없이 고성능을 제공한다."
+      },
+      {
+        "name": "다단계 메모리/스토리지 캐싱",
+        "detail": "GPU 메모리(L1), CPU RAM(L2), 디스크(L3)를 활용한 멀티 티어 캐싱으로 핫 데이터는 GPU에 적재되어 제로 레이지 쿼리를 구현하고, 부족 시 자동으로 오버플로우한다."
+      },
+      {
+        "name": "분산 클러스터 및 선형 확장성",
+        "detail": "Aggregator-Leaf 구조의 분산 설정을 지원해 여러 서버·GPU에 데이터를 분산 저장/처리하며 GPU 수 증대에 따라 거의 선형적 성능 향상을 보인다."
+      },
+      {
+        "name": "GPU 기반 백엔드 렌더링 및 시각 분석",
+        "detail": "서버측 GPU에서 대규모 포인트맵 등 차트를 렌더링해 클라이언트에 이미지를 전달하며, 분산 노드에서 병렬 렌더링을 수행해 실시간 시각화를 제공한다."
+      },
+      {
+        "name": "JIT 쿼리 컴파일 및 최적화 실행 엔진",
+        "detail": "쿼리를 JIT 컴파일해 GPU/CPU에 최적화된 기계 코드로 변환하고, 컬럼 압축과 최적화된 실행 계획으로 높은 처리량과 짧은 지연을 달성한다."
+      }
+    ],
+    "strengths": [
+      "압도적인 쿼리 성능과 비용 효율 - GPU 우선 설계로 TPC-H 등에서 CPU 기반 DW 대비 수배에서 수십배 빠른 성능 및 낮은 시간당 운영비를 보임",
+      "실시간 시각 분석 통합 플랫폼 - 서버측 GPU 렌더링과 대시보드를 포함해 별도 BI 없이도 대규모 지리공간·시계열 데이터의 실시간 시각화를 제공",
+      "대용량 데이터셋에 대한 상호작용 속도 유지 - 멀티 티어 캐싱과 분산 클러스터로 GPU 메모리를 초과하는 데이터도 인터랙티브하게 분석 가능",
+      "최신 GPU 하드웨어와의 긴밀한 통합 - NVIDIA Grace Hopper 등 최신 아키텍처를 지원해 AI/LLM 인프라와의 결합에 유리"
+    ],
+    "weaknesses": [
+      "GPU 중심 인프라 의존성 - 최적 성능을 위해 NVIDIA GPU 및 충분한 GPU 메모리/CPU RAM이 필요하여 하드웨어 의존성이 큼",
+      "특정 워크로드 적합성 - OLAP/대화형 분석에 최적화되어 있어 고빈도 트랜잭션(OLTP) 중심 워크로드에는 적합하지 않을 수 있음",
+      "상용 플랫폼 기능·가격 정보의 불투명성 - 엔터프라이즈/클라우드 에디션의 상세 기능과 가격이 공개되지 않아 도입 전 PoC 및 견적 협의가 필수"
+    ],
+    "use_cases": [
+      "실시간 로그·이벤트 대시보드 및 모니터링(통신, 광고, 게임, IoT)",
+      "초저지연 금융 거래·마켓 데이터 분석(시계열/스트리밍 분석)",
+      "수십억 포인트 수준의 지리공간 데이터 시각 분석(포인트맵, 히트맵)",
+      "운영 데이터 기반 상황 인식(공공안전, 유틸리티, 네트워크 인프라)"
+    ],
+    "deployment_type": [
+      "On-premise",
+      "Cloud",
+      "Hybrid"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": "확인필요",
+      "price_range": "확인필요",
+      "pricing_model": "별도문의"
+    },
+    "target_company_size": [
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "데이터웨어하우스",
+    "mad_category": "Infrastructure - Store & Stream",
+    "mad_subcategory": "GPU Databases",
+    "support_korean": "확인필요",
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_heavyai",
+    "name": "HEAVY.AI",
+    "description": "GPU 가속 데이터베이스와 시각화 플랫폼을 제공하는 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Kinetica",
+        "comparison": "GPU 가속 컬럼형 DB로 실시간 스트리밍·지리공간 분석에 강점이 있으며, 상용 솔루션으로서의 포지셔닝이 유사"
+      },
+      {
+        "name": "SQream DB",
+        "comparison": "GPU 기반 대용량 분석 DB로 대규모 DWH 현대화에 사용되며, HEAVY.AI는 서버측 렌더링과 시각화 통합이 차별점"
+      },
+      {
+        "name": "BlazingSQL",
+        "comparison": "GPU 기반 SQL/분석 엔진으로 데이터사이언스 워크플로에 가깝고 완전한 DBMS와 플랫폼 제공 여부에서 차이가 있음"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Kubernetes",
+        "direction": "upstream",
+        "use_case": "GPU 노드 풀을 가진 K8s 위에서 컨테이너화된 HEAVY.AI 서비스의 배포·스케일링·관리"
+      },
+      {
+        "name": "Apache Kafka",
+        "direction": "upstream",
+        "use_case": "로그/이벤트 스트리밍을 수집해 실시간으로 HeavyDB로 연계하는 스트리밍 분석 파이프라인"
+      },
+      {
+        "name": "Superset",
+        "direction": "downstream",
+        "use_case": "기업 표준 BI 도구에서 HeavyDB를 SQL 데이터 소스로 연결해 리포팅·대시보드 보조"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_heavy_ai_20251229_152315.json",
+    "converted_at": "2025-12-29T16:31:28.925099",
+    "original_collected_at": "2025-12-29T15:23:15.514376"
+  }
+}

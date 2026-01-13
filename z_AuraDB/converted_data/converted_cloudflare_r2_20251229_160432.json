@@ -1,0 +1,119 @@
+{
+  "solution": {
+    "id": "sol_cloudflare_r2",
+    "name": "Cloudflare R2",
+    "description": "Cloudflare R2는 S3 호환 API를 제공하는 글로벌 클라우드 오브젝트 스토리지 서비스로, 이그레스(egress) 트래픽 요금이 없어 대규모 다운로드·공용 트래픽 워크로드의 비용을 크게 절감한다. Cloudflare의 전역 에지 네트워크와 네이티브 통합되어 서버리스(Workers) 및 CDN과 함께 엣지 기반 애플리케이션의 스토리지 계층으로 활용되며 낮은 지연과 높은 내구성, 강한 일관성을 제공한다. AI/분석용 데이터 레이크, 정적 자산·미디어 배포, 사용자 생성 콘텐츠 저장 등 데이터 전송 비용 부담 없이 자주 읽히는 워크로드에 적합하다.",
+    "features": [
+      {
+        "name": "이그레스 요금 없음",
+        "detail": "대부분의 클라우드 스토리지와 달리 아웃바운드 데이터 전송(egress)에 대한 별도 요금을 부과하지 않아 대규모 공개 다운로드·미디어 배포에 비용 우위가 있음."
+      },
+      {
+        "name": "S3 호환 API",
+        "detail": "Amazon S3와 호환되는 API를 제공해 기존 S3 SDK·도구를 활용한 마이그레이션 및 멀티클라우드 구성이 용이함."
+      },
+      {
+        "name": "글로벌 에지 네트워크 통합",
+        "detail": "Cloudflare의 300개 이상 데이터센터 기반 네트워크와 Tiered Read Cache/에지 캐시를 통해 사용자 근접 서빙으로 지연시간을 단축."
+      },
+      {
+        "name": "강한 일관성 및 높은 내구성",
+        "detail": "메타데이터 서비스와 분산 스토리지 인프라를 통해 업로드 직후의 읽기/리스트에서 최신 상태를 보장하는 strong consistency 제공."
+      },
+      {
+        "name": "Workers·CDN과 네이티브 통합",
+        "detail": "R2 Gateway를 통해 Cloudflare Workers에서 버킷 바인딩 사용, 엣지 이미지 처리·ETL·인증 등 워크플로우 구현 가능."
+      },
+      {
+        "name": "보안 및 접근 제어",
+        "detail": "저장 데이터 AES-256 암호화, 전송 구간 TLS/SSL 보호 및 버킷 스코프 토큰 등 세밀한 접근 제어 기능 제공."
+      },
+      {
+        "name": "이벤트 기반 트리거 및 퍼블릭 버킷",
+        "detail": "객체 생성/변경 이벤트로 Workers·큐 등 워크플로우 트리거 가능하며, 퍼블릭 버킷으로 정적 호스팅·파일 배포 지원."
+      }
+    ],
+    "strengths": [
+      "이그레스 무료에 따른 비용 경쟁력 - 대용량 공개 트래픽 워크로드에서 S3/GCS 대비 총소유비용(TCO) 절감 효과 큼",
+      "Cloudflare 에지 네트워크와의 밀접한 통합 - CDN, Workers, DNS 등과 결합해 엣지 기반 플랫폼 구성 가능",
+      "S3 호환성으로 마이그레이션 용이 - 기존 S3 기반 툴체인·SDK를 거의 변경 없이 사용 가능",
+      "글로벌 가용성·지오 리던던시 제공 - 별도 리전 복제 설계 없이도 전 세계 사용자 대상 빠른 응답 제공"
+    ],
+    "weaknesses": [
+      "리전/세부 인프라 제어권 제한 - 특정 리전 고정이나 규제 요건에 따른 세밀한 리전 선택이 필요한 워크로드에는 제약",
+      "AWS/GCP 생태계와의 심층 통합 부족 - Lambda, Athena 등 AWS 전용 서비스와의 네이티브 통합은 제한적",
+      "상대적으로 신생 서비스 - S3 등 대비 운영 경험·레퍼런스·특수 엔터프라이즈 검증이 제한적일 수 있음"
+    ],
+    "use_cases": [
+      "정적 웹 자산(이미지, JS, CSS) 및 미디어 파일의 글로벌 저장·배포",
+      "사용자 업로드 콘텐츠(이미지·동영상·문서) 저장 및 배포",
+      "AI/ML 및 분석용 데이터 레이크, 모델 아티팩트 저장소",
+      "백업·로그·배치 결과물 저장 (자주 읽히는 경우에도 이그레스 비용 부담 적음)",
+      "Edge-first 아키텍처(Cloudflare Workers 기반)의 메인 오브젝트 스토리지"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "$0.015/GB/월 + 요청요금 (예: Class A $4.50/100만, Class B $0.36/100만)",
+      "pricing_model": "사용량"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Infrastructure",
+    "functional_role": "데이터레이크",
+    "mad_category": "Infrastructure - Store & Stream",
+    "mad_subcategory": "Storage",
+    "support_korean": "확인필요",
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_cloudflare",
+    "name": "Cloudflare",
+    "description": "Cloudflare는 전세계 엣지 네트워크, CDN, 보안 및 서버리스 플랫폼을 제공하는 인터넷 인프라 기업이다."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Amazon S3",
+        "comparison": "서비스 성숙도와 AWS 생태계 통합은 S3가 우세하나, R2는 이그레스 무료와 에지 통합을 통해 대규모 공개 트래픽 워크로드에서 비용 및 성능 측면 경쟁 우위."
+      },
+      {
+        "name": "Google Cloud Storage",
+        "comparison": "GCS는 GCP 분석·AI 플랫폼과의 연계가 강점이나, R2는 단순한 가격 구조와 이그레스 무료로 대규모 공용 트래픽에 유리."
+      },
+      {
+        "name": "Backblaze B2",
+        "comparison": "Backblaze B2는 저비용 스토리지를 제공하나 이그레스 요금이 존재하며 글로벌 에지 네트워크/서버리스 통합은 Cloudflare R2가 우위."
+      }
+    ],
+    "complements": [
+      {
+        "name": "Cloudflare Workers",
+        "direction": "downstream",
+        "use_case": "R2에 저장된 객체에 대한 엣지 기반 처리(이미지 리사이징, 서명 URL 발급, ETL 등)를 수행"
+      },
+      {
+        "name": "Cloudflare CDN",
+        "direction": "downstream",
+        "use_case": "R2에 저장된 정적 자산을 전 세계 엣지에 캐시하여 지연시간 감소 및 트래픽 보호 제공"
+      },
+      {
+        "name": "Snowflake",
+        "direction": "downstream",
+        "use_case": "R2를 데이터 레이크로 사용하고 ETL/파이프라인을 통해 분석 플랫폼으로 데이터 적재 및 처리"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_cloudflare_r2_20251229_154302.json",
+    "converted_at": "2025-12-29T16:04:32.058722",
+    "original_collected_at": "2025-12-29T15:43:02.190541"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "solution": {
+    "id": "sol_singlestore",
+    "name": "SingleStore",
+    "description": "SingleStore(구 MemSQL)은 분산형 HTAP 데이터베이스로 실시간 OLTP와 OLAP를 단일 시스템에서 지원해 별도의 ETL 없이 신선한 데이터로 낮은 지연의 분석을 제공합니다. 메모리 최적화 및 분산 클러스터로 대규모 데이터를 저지연으로 처리하여 실시간 인사이트 기반의 즉각적 의사결정을 가능하게 합니다. 금융, 이커머스, IoT 등에서 실시간 분석과 트랜잭션 워크로드를 통합해 데이터 아키텍처를 단순화하는 것이 핵심 가치입니다.",
+    "features": [
+      {
+        "name": "실시간 분석",
+        "detail": "신선한 데이터에 대해 복잡한 분석 쿼리를 밀리초 단위 지연으로 실행하여 실시간 대시보드 및 경보에 적합"
+      },
+      {
+        "name": "HTAP 지원",
+        "detail": "단일 DB에서 로우스토어(트랜잭션)와 컬럼스토어(분석)를 동시에 처리해 데이터 복제/이동 없이 OLTP와 OLAP 동시 처리"
+      },
+      {
+        "name": "인메모리 처리",
+        "detail": "핫 데이터를 메모리에 저장해 읽기/쓰기 저지연을 제공함으로써 쿼리 성능 극대화"
+      },
+      {
+        "name": "유니버설 스토리지",
+        "detail": "로우/컬럼 지향 데이터와 JSON, 시계열, 지리공간, 벡터 데이터 등을 통합 저장 및 처리 지원"
+      },
+      {
+        "name": "분산 SQL 엔진",
+        "detail": "클러스터 노드 간 병렬 쿼리 처리를 통해 대규모 데이터셋을 효율적으로 관리"
+      },
+      {
+        "name": "고가용성 및 장애 복구",
+        "detail": "데이터 복제와 자동 페일오버로 서비스 중단을 최소화"
+      },
+      {
+        "name": "AI 함수",
+        "detail": "SQL 내 Python UDF로 실시간 운영 데이터에서 GenAI 실행(주로 Aura 클라우드 전용 기능)"
+      }
+    ],
+    "strengths": [
+      "저비용 대규모 스토리지 - 클라우드 블롭 스토리지(S3 등)를 활용해 콜드 데이터를 저비용 저장하고 확장 가능",
+      "수평 확장성 - 노드 추가로 선형 성능/스토리지 스케일아웃이 가능하며 공유 없음 아키텍처로 일반 하드웨어 활용",
+      "통합 아키텍처 단순화 - OLTP와 OLAP 분리 불필요, Kafka/S3 등 스트리밍과 결합해 ETL을 대체 가능",
+      "MySQL 호환성 - 표준 SQL 드라이버 지원으로 기존 BI/미들웨어와 쉬운 통합"
+    ],
+    "weaknesses": [
+      "인덱스 오버헤드 - 트랜잭션 효율을 위해 다중 세컨더리 인덱스가 필요해 스토리지 효율 저하 가능",
+      "메모리 의존성 - 핫 데이터를 메모리에 저장하므로 대규모 핫 데이터 운영 시 비용 증가 가능",
+      "복잡 쿼리 최적화 - 로우/컬럼 혼합 테이블에서 쿼리 옵티마이저 부하가 발생할 수 있음"
+    ],
+    "use_cases": [
+      "금융의 실시간 사기 탐지 및 거래 분석",
+      "이커머스의 실시간 개인화 마케팅 및 재고/주문 처리",
+      "IoT 시계열 데이터의 실시간 집계 및 이상 탐지",
+      "디지털 마케팅 플랫폼의 실시간 캠페인 성과 분석"
+    ],
+    "deployment_type": [
+      "On-premise",
+      "Cloud",
+      "SaaS",
+      "Hybrid"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "확인필요",
+      "pricing_model": "클라우드 사용량 기반(확인필요)"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Infrastructure",
+    "functional_role": "데이터웨어하우스",
+    "mad_category": "Infrastructure - Store & Stream",
+    "mad_subcategory": "Real-Time Analytics / HTAP",
+    "support_korean": "확인필요",
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_singlestore",
+    "name": "SingleStore",
+    "description": "분산형 HTAP 데이터베이스 솔루션을 제공하는 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "TiDB",
+        "comparison": "MySQL 호환 HTAP 솔루션이나 SingleStore와 달리 로우/컬럼 동시 저장 아키텍처 차이로 스토리지 효율 및 동시 처리 방식에서 차별점"
+      },
+      {
+        "name": "Snowflake",
+        "comparison": "분석 중심의 OLAP 강점을 가지나 HTAP을 지원하지 않아 실시간 트랜잭션/분석 통합성에서 SingleStore에 비해 제약이 있음"
+      },
+      {
+        "name": "MySQL",
+        "comparison": "전통적 OLTP에 강하지만 분석 성능과 대규모 실시간 분석 통합 측면에서 SingleStore가 우위"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Apache Kafka",
+        "direction": "upstream",
+        "use_case": "고속 스트리밍 데이터 수집 및 실시간 이벤트 파이프라인"
+      },
+      {
+        "name": "Tableau",
+        "direction": "downstream",
+        "use_case": "표준 SQL 기반 실시간 대시보드 및 BI 시각화 연동"
+      },
+      {
+        "name": "SAP CDC",
+        "direction": "upstream",
+        "use_case": "실시간 데이터 복제 및 마이그레이션을 통한 소스 시스템 동기화"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_singlestore_20251229_153657.json",
+    "converted_at": "2025-12-29T16:55:18.061953",
+    "original_collected_at": "2025-12-29T15:36:57.571486"
+  }
+}

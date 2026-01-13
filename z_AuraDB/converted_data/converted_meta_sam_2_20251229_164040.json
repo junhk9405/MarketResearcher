@@ -1,0 +1,120 @@
+{
+  "solution": {
+    "id": "sol_meta_sam_2",
+    "name": "Meta SAM 2",
+    "description": "Meta SAM 2는 Meta AI가 개발한 이미지 및 비디오용 오픈소스 세그멘테이션 모델로, 단일 통합 아키텍처로 이미지와 비디오를 동시에 처리하여 실시간 객체 분할을 제공합니다. 비디오 프레임 간 추적, 은폐 처리, 모호성 해결 등을 통해 비디오 편집, 데이터 어노테이션, AR/VR 등 실시간 및 대규모 워크플로 문제를 해결합니다. 핵심 가치는 높은 정확도와 낮은 사용자 상호작용으로 어노테이션 효율을 크게 향상시키고(실시간 44fps 수준), 다양한 도메인에서 zero-shot 일반화를 제공하는 점입니다.",
+    "features": [
+      {
+        "name": "통합 이미지/비디오 세그멘테이션",
+        "detail": "단일 아키텍처로 이미지(단일 프레임)와 비디오를 동시에 처리하여 일관된 성능과 워크플로 단순화를 제공"
+      },
+      {
+        "name": "실시간 프롬프트 기반 객체 선택",
+        "detail": "클릭·박스 등 사용자 프롬프트로 객체를 지정하고 프레임 간 추적하여 웹 브라우저 상에서 약 50ms 내 상호작용 가능"
+      },
+      {
+        "name": "Zero-shot 일반화",
+        "detail": "훈련되지 않은 객체나 새로운 도메인에서도 정확한 세그멘테이션 성능을 발휘"
+      },
+      {
+        "name": "스트리밍 메모리 아키텍처",
+        "detail": "프레임별 메모리 은행으로 과거 프레임 정보를 유지해 장기 추적을 지원"
+      },
+      {
+        "name": "은폐 처리(Occlusion Handling)",
+        "detail": "occlusion head로 객체 가시성 예측 및 숨겨진 객체 관리 기능 제공"
+      },
+      {
+        "name": "모호성 해결 및 다중 마스크 출력",
+        "detail": "모호한 프롬프트 시 여러 마스크를 생성하고 신뢰도 기반으로 선택·전파"
+      },
+      {
+        "name": "메모리 어텐션 메커니즘",
+        "detail": "트랜스포머 블록으로 현재 프레임에 과거 특징과 프롬프트를 통합해 장기 추적 및 일관성 유지"
+      }
+    ],
+    "strengths": [
+      "성능 우위 - 이전 SAM 대비 이미지 세그멘테이션이 더 빠르고 정확하며 비디오에서 어노테이션 효율 대폭 향상",
+      "실시간 처리 - 약 44fps 수준의 스트리밍 추론으로 실시간 애플리케이션에 적합",
+      "Zero-shot 및 통합성 - 별도 훈련 없이 다양한 도메인 적용 가능하고 이미지/비디오를 단일 모델로 처리",
+      "오픈소스 접근성 - Apache 2.0으로 커뮤니티 활용 및 커스터마이징 용이"
+    ],
+    "weaknesses": [
+      "극단적 시점 변화 및 장기 은폐에서 추적 어려움 - 급격한 뷰 변화나 길게 숨겨진 객체에 취약",
+      "얇거나 빠른 객체·저대비 환경에서 성능 저하 - 세밀하거나 고속 이동 객체, 저조도 시나리오에서 약점",
+      "다중 객체 처리 비효율 - 여러 객체를 개별 처리할 경우 복잡 장면에서 속도 저하 가능"
+    ],
+    "use_cases": [
+      "비디오 편집: 객체 추적 및 효과 적용",
+      "데이터 어노테이션: 컴퓨터 비전 훈련 데이터 자동화",
+      "자율주행/로보틱스: 실시간 객체 인식 및 추적",
+      "의료/과학 이미징: 세포나 병변 등 정밀 세그멘테이션",
+      "AR/VR 및 지리공간 AI: 실시간 증강/위성 영상 분석"
+    ],
+    "deployment_type": [
+      "On-premise",
+      "Cloud",
+      "Hybrid"
+    ],
+    "license_type": "오픈소스",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "",
+      "pricing_model": ""
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "이미지AI",
+    "mad_category": "Machine Learning & Artificial Intelligence - Modalities & Research",
+    "mad_subcategory": "Computer Vision",
+    "support_korean": false,
+    "has_api": false
+  },
+  "company": {
+    "id": "comp_meta",
+    "name": "Meta",
+    "description": "Meta는 다양한 AI 연구 및 제품을 개발하는 기술 기업으로, 오픈소스 및 상용 AI 모델을 공개·배포합니다."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "sam",
+        "comparison": "원래 SAM(이미지 전용)은 이미지 세그멘테이션에 초점이 있으나 비디오를 지원하지 않으며 SAM 2에 비해 처리 속도와 정확도가 낮음"
+      },
+      {
+        "name": "xmem",
+        "comparison": "XMem 등 VOS 모델은 비디오 세그멘테이션에 특화되었지만 SAM 2만큼 통합적·zero-shot·실시간 상호작용 역량은 부족"
+      },
+      {
+        "name": "grounding_dino_plus_sam",
+        "comparison": "Grounding DINO + SAM 조합은 객체 탐지와 세그멘테이션을 결합해야 하므로 SAM 2의 단일 모델 접근보다 복잡함"
+      }
+    ],
+    "complements": [
+      {
+        "name": "nvidia_h100",
+        "direction": "upstream",
+        "use_case": "고속 추론 및 실시간 처리 가속을 위한 GPU 하드웨어"
+      },
+      {
+        "name": "kubernetes",
+        "direction": "downstream",
+        "use_case": "모델 배포·스케일링을 위한 컨테이너 오케스트레이션"
+      },
+      {
+        "name": "gpt_4o",
+        "direction": "parallel",
+        "use_case": "시각 프롬프팅 후 고급 분석·후처리·캐스캐이딩 워크플로에 활용"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_meta_sam_2_20251229_150740.json",
+    "converted_at": "2025-12-29T16:40:40.688096",
+    "original_collected_at": "2025-12-29T15:07:40.953549"
+  }
+}

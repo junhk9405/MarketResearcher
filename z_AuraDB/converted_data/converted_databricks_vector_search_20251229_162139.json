@@ -1,0 +1,116 @@
+{
+  "solution": {
+    "id": "sol_databricks_vector_search",
+    "name": "Databricks Vector Search",
+    "description": "Databricks Vector Search는 Databricks Data Intelligence Platform에 통합된 서버리스 벡터 검색 솔루션으로, 레이크하우스에 저장된 비정형 데이터를 벡터 임베딩으로 변환해 실시간 유사성 검색을 제공합니다. RAG 기반 애플리케이션의 컨텍스트를 강화해 LLM 응답의 정확성과 관련성을 높이는 것을 목표로 합니다. 자동 데이터-인덱스 동기화, 거버넌스 통합, 서버리스 자동 스케일링을 통해 복잡한 파이프라인 없이 엔터프라이즈급 운영을 지원하는 것이 핵심 가치입니다.",
+    "features": [
+      {
+        "name": "자동 데이터 동기화 (Delta Sync API)",
+        "detail": "소스 데이터의 추가/수정/삭제에 따라 벡터 인덱스를 실시간으로 자동 업데이트하고 임베딩 생성, 오류 처리, 배치 최적화를 내부적으로 수행."
+      },
+      {
+        "name": "서버리스 자동 스케일링",
+        "detail": "초당 수십억 임베딩 및 수천 쿼리 수준의 처리량을 지원하며 인스턴스 관리 없이 지연을 최소화하도록 자동 확장."
+      },
+      {
+        "name": "하이브리드 키워드 유사성 검색",
+        "detail": "벡터 유사성 검색과 키워드 매칭을 결합해 의미적 정확성과 키워드 기반 필터링을 동시에 제공."
+      },
+      {
+        "name": "필터링 및 ACL 지원",
+        "detail": "메타데이터 기반 필터링과 액세스 제어 목록(ACL)으로 보안 및 거버넌스 정책을 적용한 검색 제어 제공."
+      },
+      {
+        "name": "스토리지 최적화 엔드포인트",
+        "detail": "십억 개 이상의 벡터 저장을 지원하고 인덱싱을 최적화하여 대규모 데이터셋에서 빠른 검색 성능 제공."
+      },
+      {
+        "name": "RAG 최적화 및 재랭킹",
+        "detail": "LLM 쿼리 강화를 위해 유사성 높은 컨텍스트를 검색하고 재랭킹 기능을 통해 고품질 후보를 제공."
+      },
+      {
+        "name": "임베딩 모델 통합",
+        "detail": "생성된 임베딩의 저장 및 동기화를 지원하며 OpenAI 등 외부 임베딩 모델과의 호환성 제공."
+      }
+    ],
+    "strengths": [
+      "최대 5배 빠른 성능 - 자동 최적화로 대규모 OpenAI 임베딩 데이터셋에서 주요 벡터 DB 대비 우수한 성능 제공(수동 튜닝 최소화).",
+      "레이크하우스 네이티브 통합 - Unity Catalog와의 연동으로 기존 보안·거버넌스를 재사용해 별도 파이프라인 없이 엔터프라이즈 데이터 활용 가능.",
+      "자동화된 운영 - 데이터 수집, 스케일링, 장애 처리 등이 자동화되어 운영 부담과 총소유비용(TCO) 절감.",
+      "프로덕션급 RAG 지원 - 높은 품질의 검색과 필터링 기능으로 GenAI 애플리케이션의 정확도 극대화."
+    ],
+    "weaknesses": [
+      "플랫폼 종속성 - Databricks Lakehouse 환경 외에서는 독립 사용이 어렵고 온프레미스 배포를 지원하지 않음.",
+      "스토리지 최적화 시 지연 증가 - 대용량 모드에서 쿼리 대기시간이 약 250ms 수준으로 약간 증가할 수 있음.",
+      "가격 투명성 부족 - 세부 과금 정보가 공개되지 않아 대규모 워크로드의 비용 예측이 어려움 (확인필요)."
+    ],
+    "use_cases": [
+      "엔터프라이즈 수준의 GenAI/RAG 애플리케이션 구축 (예: 상담원 지원, 문서 검색, 멀티 AI 에이전트)",
+      "비정형 데이터(PDF, 오피스 문서 등)를 기반으로 하는 의미론적 검색 및 실시간 LLM 컨텍스트 강화"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": "확인필요",
+      "price_range": "확인필요",
+      "pricing_model": "사용량 기반"
+    },
+    "target_company_size": [
+      "Enterprise",
+      "SMB",
+      "Startup"
+    ],
+    "tech_layer": "Infrastructure",
+    "functional_role": "벡터DB",
+    "mad_category": "Infrastructure - Store & Stream",
+    "mad_subcategory": "Vector Databases",
+    "support_korean": true,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_databricks",
+    "name": "Databricks",
+    "description": "데이터 엔지니어링, 데이터 분석 및 머신러닝을 위한 통합 데이터 플랫폼을 제공하는 기업."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Pinecone",
+        "comparison": "독립적인 서버리스 벡터 DB로서 유연성은 높지만 Databricks만큼 레이크하우스 통합 및 자동 동기화 기능은 약함."
+      },
+      {
+        "name": "Weaviate",
+        "comparison": "오픈소스 기반으로 유연성은 있으나 자동 스케일링 및 엔터프라이즈 거버넌스 측면에서 Databricks보다 열위."
+      },
+      {
+        "name": "Milvus",
+        "comparison": "대규모 처리 성능이 우수한 오픈소스 솔루션이나 엔터프라이즈 거버넌스와 자동화 기능은 제한적임."
+      }
+    ],
+    "complements": [
+      {
+        "name": "Unity Catalog",
+        "direction": "upstream",
+        "use_case": "데이터 거버넌스 및 보안 정책 연동을 통해 검색 데이터의 접근 제어 및 카탈로그 관리에 사용"
+      },
+      {
+        "name": "MLflow",
+        "direction": "parallel",
+        "use_case": "임베딩 모델의 실험 관리 및 배포 워크플로우와 연동하여 모델 관리에 활용"
+      },
+      {
+        "name": "Genie",
+        "direction": "downstream",
+        "use_case": "멀티 AI 에이전트 기반 RAG 워크플로우에서 검색 결과를 활용한 자연어 분석 및 에이전트 응답 개선"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_databricks_vector_search_20251229_154631.json",
+    "converted_at": "2025-12-29T16:21:39.962492",
+    "original_collected_at": "2025-12-29T15:46:31.041802"
+  }
+}

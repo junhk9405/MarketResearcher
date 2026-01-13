@@ -1,0 +1,118 @@
+{
+  "solution": {
+    "id": "sol_databricks_marketplace",
+    "name": "Databricks Marketplace",
+    "description": "Databricks Marketplace는 데이터, ML 모델, 노트북 등 다양한 데이터 제품을 거래·공유하는 오픈 데이터 마켓플레이스입니다. Delta Sharing 기반의 라이브 데이터 공유로 복제와 복잡한 ETL을 줄여 최신 데이터를 실시간에 가깝게 소비할 수 있게 해줍니다. 공급자는 데이터 제품을 상용화해 수익화할 수 있고, 소비자는 검증된 데이터와 샘플 자산을 통해 분석·AI 프로젝트의 초기 셋업과 검증 시간을 단축할 수 있습니다.",
+    "features": [
+      {
+        "name": "오픈 데이터·AI 마켓플레이스",
+        "detail": "데이터셋, ML 모델, 노트북, 대시보드, 애플리케이션, 솔루션 액셀러레이터 등 다양한 데이터 제품을 등록·거래·공유할 수 있는 중앙 허브를 제공."
+      },
+      {
+        "name": "Delta Sharing 기반 라이브 데이터 공유",
+        "detail": "Delta Sharing 프로토콜로 데이터 복제 없이 공급자의 저장소에서 직접 최신 데이터를 소비자가 조회·분석할 수 있도록 지원."
+      },
+      {
+        "name": "다양한 자산 유형 지원",
+        "detail": "탭형 테이블 데이터뿐 아니라 이미지/비디오/오디오 등 비정형 데이터, ML 모델, Databricks 노트북 및 솔루션 액셀러레이터 등을 지원."
+      },
+      {
+        "name": "Unity Catalog 연동 거버넌스",
+        "detail": "Unity Catalog와 통합되어 카탈로그화, 권한 관리, 감사 로깅 등 거버넌스 기능을 제공하며 프라이빗 익스체인지 등 세분화된 공유 정책 설정 가능."
+      },
+      {
+        "name": "고급 검색·필터링 및 평가용 샘플",
+        "detail": "산업군·제품유형 등 기준의 고급 검색·필터링을 제공하고 샘플 데이터·노트북으로 사전 검증이 가능."
+      },
+      {
+        "name": "공급자용 수익화 기능",
+        "detail": "공급자는 무료/공개 샘플과 상용 상품을 등록해 구독·사용량 기반 등 다양한 과금 모델로 데이터 제품을 상품화할 수 있음."
+      },
+      {
+        "name": "멀티클라우드·파트너 통합",
+        "detail": "D2O 및 Partner Connect를 통해 다른 클라우드·플랫폼·서드파티 툴에서도 자산 활용을 지원."
+      }
+    ],
+    "strengths": [
+      "벤더 락인 최소화된 오픈 마켓 구조 - Delta Sharing 및 D2O로 비‑Databricks 환경에서도 데이터 활용 가능하여 플랫폼 종속성 감소.",
+      "라이브 데이터 공유로 ETL·복제 부담 감소 - 복제 없이 최신 데이터 조회로 운영 비용과 복잡성 절감.",
+      "Lakehouse·Unity Catalog와의 깊은 통합 - 데이터 관리·거버넌스·보안 측면에서 일관된 통합 경험 제공.",
+      "데이터·모델·솔루션까지 포함하는 폭넓은 자산 - 분석·AI 파이프라인 전체를 빠르게 구성할 수 있는 리소스 제공."
+    ],
+    "weaknesses": [
+      "Databricks 생태계 의존성 - 최적의 경험은 Databricks + Unity Catalog 환경에서 제공되며 타 플랫폼에서는 기능·편의성 제한 가능.",
+      "가격 구조·상용 상품 비용의 불투명성 - 상품별 과금 정책이 공급자별로 상이하고 공개 정보가 제한적이어서 비용 예측이 어려움.",
+      "국내(한국) 로컬 공급자 생태계 제한 가능성 - 한국 지역의 로컬 데이터·공급자 콘텐츠는 상대적으로 적을 가능성 (확인필요)."
+    ],
+    "use_cases": [
+      "상용·공개 데이터셋을 활용한 고급 분석·데이터 사이언스·포캐스팅 모델 개발",
+      "외부 도메인 특화 데이터 결합을 통한 머신러닝/생성형 AI 모델 학습 및 튜닝",
+      "사전 구축된 노트북·솔루션 액셀러레이터를 이용한 PoC, 벤치마크, 빠른 MVP 구축",
+      "데이터 공급자가 자체 데이터와 모델을 외부 고객에게 판매하는 Data as a Product / Data Monetization 플랫폼 구축"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "확인필요",
+      "pricing_model": "별도문의"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "데이터레이크",
+    "mad_category": "Data Sources & APIs",
+    "mad_subcategory": "Data Marketplaces & Discovery",
+    "support_korean": false,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_databricks",
+    "name": "Databricks",
+    "description": "데이터 분석과 AI 워크로드를 위한 Lakehouse 플랫폼을 제공하는 기업."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Snowflake Marketplace",
+        "comparison": "Snowflake 기반 사용자 간 데이터 공유에 강점이 있으며, Databricks는 Delta Sharing을 통한 멀티플랫폼 오픈 공유에 초점을 둠."
+      },
+      {
+        "name": "AWS Data Exchange",
+        "comparison": "AWS 서비스와의 긴밀한 통합이 장점인 반면, Databricks Marketplace는 Lakehouse 및 Delta Sharing 표준 기반의 오픈 생태계와 Unity Catalog 통합에 강점이 있음."
+      },
+      {
+        "name": "Google Cloud Analytics Hub",
+        "comparison": "GCP 내 통합성과 데이터셋 공유에 최적화되어 있으며, Databricks는 멀티클라우드·멀티플랫폼 호환성과 Delta Sharing 표준 기반 개방성을 강조."
+      }
+    ],
+    "complements": [
+      {
+        "name": "Databricks Data Intelligence Platform",
+        "direction": "downstream",
+        "use_case": "Marketplace에서 가져온 데이터·모델·노트북을 실행·학습·배포하는 주 실행 환경으로 연동."
+      },
+      {
+        "name": "Unity Catalog",
+        "direction": "parallel",
+        "use_case": "Marketplace 자산의 카탈로그화, 권한 관리, 감사 로깅 등 거버넌스 통합에 활용."
+      },
+      {
+        "name": "Power BI",
+        "direction": "downstream",
+        "use_case": "Delta Sharing을 통해 공유된 데이터를 BI 도구에서 연결해 대시보드·리포트 작성에 활용."
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_databricks_marketplace_20251229_151256.json",
+    "converted_at": "2025-12-29T16:18:22.709891",
+    "original_collected_at": "2025-12-29T15:12:56.675995"
+  }
+}

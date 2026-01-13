@@ -1,0 +1,110 @@
+{
+  "solution": {
+    "id": "sol_unity_muse",
+    "name": "Unity Muse",
+    "description": "Unity Muse는 Unity 에디터 내에서 텍스트/스케치 기반 입력으로 에셋, 애니메이션, 캐릭터 행동 등을 생성·편집해 실시간 3D/게임 제작 프로토타이핑과 반복 작업을 대폭 단축하는 AI 플랫폼이다. Muse Chat, Muse Texture, Muse Sprite, Muse Animate, Muse Behavior 등 여러 AI 도구를 통합해 기획부터 구현·튜닝까지의 반복 시간을 단축하는 것이 핵심 가치다. 숙련 개발자는 생산성을 높이고 초보자는 3D/게임 개발 진입 장벽을 낮출 수 있도록 설계되었다.",
+    "features": [
+      {
+        "name": "Muse Chat",
+        "detail": "Unity 매뉴얼·포럼·교육 리소스를 기반으로 에디터 컨텍스트를 반영한 Q&A 및 개발 어시스턴트를 제공해 API 사용법·샘플 코드·문제 해결을 지원한다."
+      },
+      {
+        "name": "Muse Texture",
+        "detail": "텍스트 프롬프트 및 이미지 입력으로 3D 오브젝트용 텍스처를 자동 생성하고 배경 제거, 시드/강도 조절 등 파라미터로 스타일과 반복성 제어가 가능하다."
+      },
+      {
+        "name": "Muse Sprite",
+        "detail": "프롬프트 또는 입력 이미지만으로 2D 게임용 스프라이트를 자동 생성하고 즉시 씬에 배치해 프로토타입 제작 속도를 높인다."
+      },
+      {
+        "name": "Muse Animate",
+        "detail": "에디터 내에서 휴머노이드 리그용 애니메이션 클립을 생성·편집하고 포즈 분해 및 관절 이펙터 드래그로 미세 조정하면 수정 반영된 애니메이션을 재생성한다."
+      },
+      {
+        "name": "Muse Behavior",
+        "detail": "LLM 기반으로 캐릭터 상호작용·행동 트리를 노드·브랜치 구조로 자동 생성·편집하며 그래프 에디터를 통한 직관적 설계를 지원한다."
+      },
+      {
+        "name": "에디터 통합 워크플로우",
+        "detail": "모든 Muse 기능을 Unity 에디터 안에서 사용해 외부 툴 전환 없이 프로토타이핑과 반복 작업을 수행할 수 있다."
+      }
+    ],
+    "strengths": [
+      "Unity 에디터와의 깊은 통합 - 에디터 내 패키지/창 형태로 제공되어 프로젝트 컨텍스트를 공유하며 즉시 생성된 자산을 적용 가능",
+      "Unity 공식 지식 베이스 기반 Muse Chat - Unity 특화 자료로 정합성 높은 답변을 제공해 문제 해결 효율을 높임",
+      "올인원 AI 크리에이티브 툴셋 - 2D·3D·애니메이션·행동·Q&A를 하나의 플랫폼에서 제공해 다양한 직군이 공용으로 사용 가능",
+      "빠른 프로토타이핑 지원 - 텍스트/스케치 기반 생성과 반복 수정으로 컨셉 검증 및 여러 버전 실험이 용이"
+    ],
+    "weaknesses": [
+      "Unity 에코시스템 종속 - Unity 에디터 전용 도구로 다른 엔진/DCC 툴과의 직접 연동이 제한되어 Unity 프로젝트에서만 실질적 가치 발휘",
+      "상용·크레딧 기반 과금 구조 - Muse 포인트 등 사용량에 따른 비용 발생으로 대량 생성 시 비용 부담 및 단가 불명확성",
+      "생성 품질·저작권 이슈 - 생성된 에셋의 상용 활용 시 저작권·데이터 출처에 대한 세부 가이드·정책 검토 필요"
+    ],
+    "use_cases": [
+      "2D/3D 게임의 빠른 프로토타입 및 레벨/콘셉트 검증",
+      "UI 아이콘·배경·환경 텍스처 등 반복적인 그래픽 에셋 제작 자동화",
+      "휴머노이드 캐릭터의 애니메이션 클립 초안 생성 및 수정",
+      "NPC/캐릭터 행동 트리 설계 및 대화/상호작용 로직 초안 생성",
+      "Unity 입문자·중급 개발자를 위한 학습·문제 해결용 AI 튜터"
+    ],
+    "deployment_type": [
+      "SaaS",
+      "Cloud"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": "확인필요",
+      "price_range": "확인필요",
+      "pricing_model": "구독 + 사용량(포인트) 혼합 모델(세부 플랜·단가 확인필요)"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "이미지AI",
+    "mad_category": "Applications - Horizontal",
+    "mad_subcategory": "3D / Animation / Gaming",
+    "support_korean": "확인필요",
+    "has_api": "확인필요"
+  },
+  "company": {
+    "id": "comp_unity",
+    "name": "Unity",
+    "description": "실시간 3D 콘텐츠 제작을 위한 엔진과 도구를 제공하는 소프트웨어 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Unreal Engine",
+        "comparison": "Unreal은 고급 렌더링과 UEFN 생태 중심의 제작 워크플로우에 강점이 있으며, Muse는 Unity 에디터 내에서 직접 생성형 에셋·애니메이션·행동 트리를 제공한다는 점에서 차별화됨"
+      },
+      {
+        "name": "Adobe Firefly",
+        "comparison": "Firefly/Substance는 고해상도 텍스처·이미지 제작에 강점이지만 DCC 툴 중심의 파일 기반 연동인 반면, Muse는 에디터 내부에서 즉시 생성·적용 가능한 통합 경험을 제공"
+      },
+      {
+        "name": "Inworld AI",
+        "comparison": "Inworld은 대화형 NPC와 퍼스나리티 중심에 특화되어 있고 SDK 통합이 필요하지만, Muse Behavior는 Unity 에디터 네이티브 행동 트리·LLM 통합으로 Unity 중심 워크플로우에 자연스럽게 통합됨"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Unity Sentis",
+        "direction": "downstream",
+        "use_case": "Muse로 설계한 행동·상호작용을 온디바이스 추론으로 실행해 클라우드 의존도 없이 런타임에서 활용"
+      },
+      {
+        "name": "Unity Cloud",
+        "direction": "parallel",
+        "use_case": "Muse로 생성한 에셋·스크립트·설정을 클라우드 기반 버전 관리와 CI/CD에 연결해 팀 협업 및 자동 빌드에 활용"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_unity_muse_20251229_145319.json",
+    "converted_at": "2025-12-29T17:01:39.279984",
+    "original_collected_at": "2025-12-29T14:53:19.461749"
+  }
+}

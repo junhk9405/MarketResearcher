@@ -1,0 +1,23 @@
+# Track only selected module folders (repo root)
+/*
+!.gitignore
+!/mad-crawler/
+!/mad-normalizer/
+!/mad-organizer/
+!/z_advisor/
+!/z_AuraDB/
+
+# Secrets / env (keep *.example tracked)
+**/.env
+**/.env.*
+!**/.env.example
+
+# Python / Node caches
+**/.venv/
+**/venv/
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+**/node_modules/
+**/*.log
+

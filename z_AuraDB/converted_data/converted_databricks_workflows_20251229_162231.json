@@ -1,0 +1,118 @@
+{
+  "solution": {
+    "id": "sol_databricks_workflows",
+    "name": "Databricks Workflows (Lakeflow Jobs)",
+    "description": "Databricks Workflows(최근 명칭 Lakeflow Jobs)는 Databricks Lakehouse 위에서 노트북, SQL, 파이프라인, Python 스크립트 등을 잡(Job) 단위로 묶어 스케줄링·오케스트레이션하는 관리형 워크플로우 서비스이다. 태스크를 DAG로 정의해 의존성·조건 분기·병렬 실행을 설정하고, 트리거·재시도·알림·모니터링을 통합해 운영 자동화를 제공한다. 서버리스 컴퓨트와의 통합으로 인프라 관리 부담을 줄이고 대규모 병렬 처리 및 비용 최적화를 지원한다. Lakehouse 내 데이터 처리·저장·ML 기능과 긴밀히 통합되어 엔드투엔드 데이터·ML 파이프라인 오케스트레이션을 단순화한다.",
+    "features": [
+      {
+        "name": "잡·태스크 기반 DAG 오케스트레이션",
+        "detail": "여러 태스크(Task)를 하나의 잡(Job) 안에 정의하고 태스크 간 의존성, 조건 분기, 병렬 실행을 설정해 DAG로 시각화·실행할 수 있으며 노트북·Python·Spark·파이프라인·DBSQL 등 다양한 태스크 타입을 지원한다."
+      },
+      {
+        "name": "유연한 트리거",
+        "detail": "크론/캘린더 기반 스케줄뿐 아니라 데이터 기반(테이블 변경, 스트리밍 상태)·이벤트 기반 트리거와 연속 실행, 수동 실행 등 다양한 실행 모드를 제공한다."
+      },
+      {
+        "name": "서버리스 컴퓨트 통합",
+        "detail": "Databricks 서버리스 컴퓨트와 통합되어 자동 스케일링, 빠른 스타트/종료를 제공하고 인프라 관리 없이 잡을 실행하도록 지원한다."
+      },
+      {
+        "name": "에러 처리·재시도·알림·모니터링",
+        "detail": "태스크 단위 재시도 정책, 시간초과, 실패 시 후속 액션 설정, 이메일/Slack/웹훅 알림 및 실행 로그·메트릭 조회 기능을 제공한다."
+      },
+      {
+        "name": "시스템 테이블 기반 관측·비용 분석",
+        "detail": "잡·태스크 실행 정보를 시스템 테이블에 기록하여 SQL로 질의해 성능·실패율·비용 분석이 가능하고 대시보드로 워크플로우 상태를 모니터링할 수 있다."
+      },
+      {
+        "name": "AI Assistant·템플릿 기반 워크플로우 작성",
+        "detail": "Databricks AI Assistant로 자연어 기반 워크플로우 설계와 코드 제안이 가능하며 PyDABs, Terraform 등 IaC 도구로 워크플로우를 코드화할 수 있다."
+      },
+      {
+        "name": "대규모 병렬 실행 및 확장성 개선",
+        "detail": "Run job/For each 태스크 등의 병렬 실행 한도 개선으로 복잡한 병렬 워크플로우에서 동시 실행을 늘려 처리량을 향상시킨다."
+      }
+    ],
+    "strengths": [
+      "Lakehouse와의 완전한 통합 - Delta Lake, Lakeflow Pipelines, MLflow 등 Databricks 생태계와 긴밀히 연계되어 E2E 파이프라인 오케스트레이션이 가능",
+      "서버리스·대규모 병렬 처리에 최적화 - 서버리스 컴퓨트 및 병렬 실행 한도 개선으로 엔터프라이즈급 워크플로우 확장성 제공",
+      "고급 관측·코스트 가시성 - 시스템 테이블과 대시보드를 통해 잡/태스크 성능·실패·비용을 분석 가능",
+      "AI 기반 생산성 향상 - Databricks Assistant와 템플릿/IaC 통합으로 워크플로우 설계·자동화 생산성 향상"
+    ],
+    "weaknesses": [
+      "Databricks 종속성 - 플랫폼 내부 기능이므로 Databricks 외부 중심의 환경을 메인 오케스트레이션 용도로 쓰기에는 한계가 있음",
+      "범용 오케스트레이션 기능 제한 가능성 - Airflow·Prefect 등 범용 엔진에 비해 OS 레벨 작업·특수 서드파티 연동 등 일부 고급 기능이 부족할 수 있음",
+      "비용 예측의 복잡성 - 워크플로우 자체 과금은 없더라도 잡이 사용하는 클러스터/서버리스 리소스에 따라 비용이 크게 변동하여 별도 비용 제어 체계가 필요"
+    ],
+    "use_cases": [
+      "대규모 배치 ETL/ELT 파이프라인 오케스트레이션 (데이터 레이크 → 웨어하우스/마트)",
+      "스트리밍+배치 혼합 파이프라인 운영 (실시간 모드와 스케줄 잡 혼합)",
+      "ML 모델 학습·평가·배포 파이프라인 자동화(MLflow 연계)",
+      "BI/데이터 마트 갱신, 품질 검사, SLA 기반 리포트 생성 등 데이터/분석 워크플로우 전반"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": false,
+      "price_range": "별도문의",
+      "pricing_model": "사용량 기반(컴퓨트/스토리지 사용량에 따른 과금, 세부 단가 확인필요)"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "오케스트레이션",
+    "mad_category": "Infrastructure - Integrate & Operate",
+    "mad_subcategory": "Orchestration",
+    "support_korean": false,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_databricks",
+    "name": "Databricks",
+    "description": "클라우드 기반의 데이터·AI 플랫폼을 제공하여 데이터 엔지니어링, 데이터 사이언스, 머신러닝 워크플로우를 통합 관리하는 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Apache Airflow",
+        "comparison": "범용 오케스트레이션 엔진으로 다양한 환경에서 동작하지만 Databricks와의 네이티브 통합(서버리스, 시스템 테이블 등)과 관리형 경험은 제한적임"
+      },
+      {
+        "name": "Prefect",
+        "comparison": "Python 중심의 현대적 오케스트레이터로 유연성과 관찰성에 강점이 있으나 Databricks 워크로드에 특화된 서버리스 통합 및 Lakehouse 네이티브 통합은 Databricks Workflows가 유리함"
+      },
+      {
+        "name": "Azure Data Factory",
+        "comparison": "Azure 내 광범위한 데이터 소스 오케스트레이션을 제공하지만 Databricks 내부 운영(서버리스, Lakeflow Pipelines, 시스템 테이블 기반 분석 등)에 대해서는 Workflows가 더 깊은 통합을 제공"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Delta Lake",
+        "direction": "upstream",
+        "use_case": "데이터 저장 및 트랜잭션 레이어로서 Workflows가 Delta Lake의 테이블 변화를 트리거하여 ETL/파이프라인을 실행"
+      },
+      {
+        "name": "MLflow",
+        "direction": "parallel",
+        "use_case": "모델 실험·등록·배포를 관리하며 Workflows는 학습→평가→등록→배포 파이프라인을 자동화"
+      },
+      {
+        "name": "Power BI",
+        "direction": "downstream",
+        "use_case": "Workflows로 데이터 마트/뷰를 갱신하고 Power BI가 이를 시각화·리포팅에 활용"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_databricks_workflows_20251229_153402.json",
+    "converted_at": "2025-12-29T16:22:31.594174",
+    "original_collected_at": "2025-12-29T15:34:02.876851"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "solution": {
+    "id": "sol_harvey",
+    "name": "Harvey",
+    "description": "Harvey는 법률 전문가를 위한 도메인 특화 AI 플랫폼으로, OpenAI 기반 모델을 법률 문서·판례 등으로 파인튜닝해 맞춤형 LLM과 RAG 기능을 제공한다. 계약 분석, 법률 연구, 문서 검토 등 반복적이고 복잡한 법률 작업을 자동화해 변호사의 생산성을 높이고 정확한 인용 기반 답변을 제공한다. 핵심 가치는 법률 맥락에 최적화된 응답으로 환각을 최소화하고 기업급 보안과 워크플로 자동화를 지원하는 것이다.",
+    "features": [
+      {
+        "name": "도메인 특화 AI 어시스턴트",
+        "detail": "법률 질문에 대해 판례·계약 등 구체적 소스를 인용해 사실 왜곡을 최소화한 답변 제공"
+      },
+      {
+        "name": "Vault 문서 분석",
+        "detail": "수천 건의 문서를 안전하게 업로드·벌크 분석하며 Review Table로 날짜·조항·위험 추출·정렬·필터링 지원"
+      },
+      {
+        "name": "Workflows 자동화",
+        "detail": "노코드로 반복 작업(조항 추출·위험 점수화 등)을 체인화하고 각 단계 추적 및 검증 가능"
+      },
+      {
+        "name": "Knowledge 및 Library (RAG)",
+        "detail": "공개 법률 DB 및 사용자 문서로 RAG 기반 연구 지원; Microsoft Word 플러그인 연동"
+      },
+      {
+        "name": "History 추적",
+        "detail": "과거 작업 기록 보존으로 일관성 유지 및 재사용 가능"
+      },
+      {
+        "name": "기업급 보안 기능",
+        "detail": "데이터로 모델 훈련 금지(zero-data-training), SAML SSO, 감사 로그, 데이터 지역성 제어 등 지원"
+      }
+    ],
+    "strengths": [
+      "법률 특화 RAG 우위 - 판례·계약의 맥락과 복잡성을 처리해 높은 정확성 제공; 전문가 협업으로 모델 정제",
+      "모듈러 워크플로 - 작업 분해·합성으로 법률 실무 표준을 준수하며 프롬프트 없이도 전문 품질 출력",
+      "기업급 보안 및 지원 - zero-data-training 및 화이트글러브 구현 제공, 700+ 조직·74,000+ 변호사 신뢰",
+      "통합성 - Microsoft Word 등 실무 도구와의 연동으로 사용성 향상"
+    ],
+    "weaknesses": [
+      "구현 지연 - 화이트글러브 데모 및 설정에 주~개월 소요되어 즉시 사용 어려움",
+      "대형 법률 회사 중심 접근성 - 스타트업·소규모 팀에는 비용·복잡성이 높고 가격 비공개로 접근성 낮음",
+      "커스터마이징 의존 - 고객 문서로 추가 훈련이 필요해 초기 학습 곡선 존재"
+    ],
+    "use_cases": [
+      "대기업 및 대형 로펌의 M&A 실사(대량 계약 위험 분석)",
+      "소송 연구(판례 비교 및 근거 추출)",
+      "계약 초안 자동화 및 컴플라이언스 문서 검토"
+    ],
+    "deployment_type": [
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": false,
+      "price_range": "별도문의",
+      "pricing_model": "시트 또는 사용량 기반 | 별도문의"
+    },
+    "target_company_size": [
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "문서AI",
+    "mad_category": "Applications - Enterprise",
+    "mad_subcategory": "Legal AI",
+    "support_korean": false,
+    "has_api": false
+  },
+  "company": {
+    "id": "comp_harvey",
+    "name": "Harvey",
+    "description": "법률 전문가를 위한 도메인 특화 AI 플랫폼을 제공하는 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Clio Vincent",
+        "comparison": "Clio 워크플로 통합 및 검증 가능한 인용 기능이 강점이나 법률 특화 RAG 깊이에서는 유사하거나 차이가 있음"
+      },
+      {
+        "name": "Filevine",
+        "comparison": "문서 생성·데이터 추출에 강점이 있으나 Harvey만큼 맞춤형 법률 LLM과 RAG 깊이는 부족"
+      },
+      {
+        "name": "Gavel.io",
+        "comparison": "법률 워크플로 지원에 강점이 있으나 Harvey의 맞춤 LLM 깊이에는 미치지 못함"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Microsoft Word",
+        "direction": "downstream",
+        "use_case": "문서 초안 작성 및 편집 연동"
+      },
+      {
+        "name": "OpenAI GPT",
+        "direction": "upstream",
+        "use_case": "기반 모델 확장 및 커스텀 파인튜닝"
+      },
+      {
+        "name": "Kubernetes",
+        "direction": "infrastructure",
+        "use_case": "플랫폼 계층에서 워크플로 오케스트레이션 및 스케일링"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_harvey_20251229_152739.json",
+    "converted_at": "2025-12-29T16:31:05.071564",
+    "original_collected_at": "2025-12-29T15:27:39.719393"
+  }
+}

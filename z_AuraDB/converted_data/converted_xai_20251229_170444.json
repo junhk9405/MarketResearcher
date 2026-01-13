@@ -1,0 +1,112 @@
+{
+  "solution": {
+    "id": "sol_xai",
+    "name": "설명 가능한 인공지능 (Explainable AI, XAI)",
+    "description": "XAI는 머신러닝·딥러닝 모델의 예측·결정에 대해 인간이 이해할 수 있는 근거를 제공하는 기술·방법론이다. 복잡한 블랙박스 모델의 내부 의사결정 과정을 특징 중요도, 규칙, 시각화 등으로 드러내어 투명성·해석 가능성·신뢰성을 높인다. 이를 통해 의료·금융·공공 등 규제·감사 요구가 강한 분야에서 AI를 안전하게 도입하고 편향·오류를 조기에 탐지·완화할 수 있다.",
+    "features": [
+      {
+        "name": "특징 중요도(Feature Importance) 산출",
+        "detail": "각 입력 변수(피처)가 예측 결과에 기여한 정도를 정량화하여 어떤 요인이 결과에 영향을 미쳤는지 보여준다."
+      },
+      {
+        "name": "국소/전역 설명(Local & Global Explanation)",
+        "detail": "개별 샘플 수준의 사례별 설명과 모델 전체 수준의 전반적 의사결정 패턴을 모두 제공한다."
+      },
+      {
+        "name": "시각적 설명(Heatmap, CAM/Grad-CAM 등)",
+        "detail": "이미지에서는 CAM/Grad-CAM, 테이블·텍스트에서는 바 차트·결정 경로 다이어그램 등으로 설명을 시각화한다."
+      },
+      {
+        "name": "모델 리스크·편향 탐지 및 완화 지원",
+        "detail": "인구집단별 분석으로 불공정 편향을 탐지하고 규제·윤리 기준에 맞춰 모델을 조정하도록 지원한다."
+      },
+      {
+        "name": "규제·감사용 설명 리포트 생성",
+        "detail": "모델 구조, 학습 데이터 특성, 피처 중요도, 예측 근거 등을 요약한 설명·감사 보고서를 자동/반자동으로 생성한다."
+      },
+      {
+        "name": "모델 드리프트/성능 저하 진단",
+        "detail": "시간에 따른 데이터 분포와 피처 영향 변화 모니터링으로 드리프트 및 성능 저하 원인을 파악한다."
+      },
+      {
+        "name": "모델-무관/의존 혼합 지원",
+        "detail": "모델 불가지론적(post-hoc) 기법(LIME, SHAP)과 모델 종속적 기법(트리 해석, CAM 등)을 혼합 제공한다."
+      }
+    ],
+    "strengths": [
+      "신뢰·수용성 제고 - AI 판단 근거를 제공하여 내부 사용자·고객·규제기관의 신뢰와 채택률을 높임",
+      "규제·컴플라이언스 대응력 강화 - 설명 의무·감사 가능성 충족으로 고위험 분야의 AI 도입을 지원",
+      "모델 개선·디버깅 가속화 - 설명을 통해 오류 원인과 문제 피처 조합을 빠르게 식별하여 개선을 촉진",
+      "도메인 지식과의 결합 용이 - 전문가의 지식과 설명을 비교·검증하여 비정상적 규칙을 조기에 발견"
+    ],
+    "weaknesses": [
+      "설명이 항상 내부 논리와 동일하지 않음 - 많은 기법이 사후 근사(post-hoc)이므로 실제 내부 메커니즘과 차이가 있을 수 있음",
+      "계산 비용·복잡도 증가 - SHAP/LIME 등은 반복적 모델 호출로 대규모 데이터나 복잡 모델에서 비용이 큼",
+      "비전문가에게는 해석이 어려움 및 과신 위험 - 설명을 잘못 해석하면 오해 또는 편향 정당화로 이어질 수 있음"
+    ],
+    "use_cases": [
+      "금융: 신용평가·대출 심사·사기 탐지 등 결정 근거 설명 및 규제 준수",
+      "의료: 영상 진단 보조·치료 추천·위험도 예측에서 시각적·정량적 근거 제공",
+      "제조/품질: 불량 예측·설비 이상 탐지에서 문제 유발 공정 변수 식별",
+      "공공/정책: 복지 수급·치안 배치 등 사회적 영향이 큰 의사결정의 투명성 확보"
+    ],
+    "deployment_type": [
+      "On-premise",
+      "Cloud",
+      "SaaS",
+      "Hybrid"
+    ],
+    "license_type": "확인필요",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "벤더·플랫폼별 상이 (확인필요)",
+      "pricing_model": "사용량 기반 또는 시트(워크스페이스) 기반 (벤더별 상이)"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "ML플랫폼",
+    "mad_category": "Machine Learning & Artificial Intelligence - Modalities & Research",
+    "mad_subcategory": "AI R&D - Commercial",
+    "support_korean": true,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_xai",
+    "name": "xAI",
+    "description": "설명 가능한 인공지능(Explainable AI) 기술·연구 분야를 지칭하는 일반 명칭"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "MLOps/Model Monitoring 플랫폼",
+        "comparison": "모델 모니터링·드리프트 탐지·피처 중요도 등 일부 기능이 겹치나, XAI는 예측 근거의 해석·설명에 더 초점을 둠"
+      }
+    ],
+    "complements": [
+      {
+        "name": "MLflow",
+        "direction": "parallel",
+        "use_case": "모델 수명주기·실험·버전 관리를 맡고 XAI는 모델 해석·검증을 보완"
+      },
+      {
+        "name": "데이터 카탈로그",
+        "direction": "upstream",
+        "use_case": "데이터 계보 및 품질 정보를 제공하여 XAI가 발견한 편향의 근원 추적에 활용"
+      },
+      {
+        "name": "AIOps/Observability",
+        "direction": "parallel",
+        "use_case": "운영 이상 탐지를 제공하고 XAI는 이상 발생 원인에 대한 설명을 제공"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_xai_20251229_145710.json",
+    "converted_at": "2025-12-29T17:04:44.813998",
+    "original_collected_at": "2025-12-29T14:57:10.463233"
+  }
+}

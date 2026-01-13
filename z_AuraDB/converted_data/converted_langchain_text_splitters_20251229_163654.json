@@ -1,0 +1,113 @@
+{
+  "solution": {
+    "id": "sol_langchain_text_splitters",
+    "name": "LangChain Text Splitters",
+    "description": "LangChain 오픈소스 라이브러리 내 모듈로 긴 텍스트/문서를 LLM 입력 토큰 제한에 맞춰 작은 청크로 분할하는 도구입니다. RAG 파이프라인에서 문서 전처리의 핵심 역할을 하며 문맥 손실을 최소화하고 토큰 사용을 최적화합니다. 다양한 분할 전략(문자/토큰/의미 기반)과 외부 토크나이저 통합을 통해 검색·요약·분석 성능을 향상시키는 것이 핵심 가치입니다.",
+    "features": [
+      {
+        "name": "CharacterTextSplitter",
+        "detail": "지정된 문자 수(chunk_size)와 겹침(chunk_overlap) 기준으로 텍스트를 단순 분할하며 기본 구분자(\\n\\n)로 직관적 처리 지원."
+      },
+      {
+        "name": "RecursiveCharacterTextSplitter",
+        "detail": "다중 구분자(\\n\\n → \\n → 공백 → '')를 재귀적으로 적용해 단락/문장/단어 단위로 분할하여 문맥 보존을 극대화."
+      },
+      {
+        "name": "토큰 기반 분할",
+        "detail": "tiktoken(OpenAI) 또는 HuggingFace Tokenizer 등으로 실제 LLM 토큰 수를 기준으로 청크 크기 조절."
+      },
+      {
+        "name": "SemanticChunker",
+        "detail": "의미적 유사성 기반으로 텍스트를 분할해 독립적 의미 단위를 생성, 검색 및 요약 성능 향상."
+      },
+      {
+        "name": "분할 API 메소드",
+        "detail": "split_text, split_documents, create_documents 등 문자열 또는 문서 배열 입력에 따라 유연한 분할 및 Document 객체 반환."
+      },
+      {
+        "name": "chunk_overlap 지원",
+        "detail": "인접 청크 간 겹침 설정으로 문맥 연속성 보장."
+      }
+    ],
+    "strengths": [
+      "문맥 보존 우수 - RecursiveCharacterTextSplitter의 재귀 분할로 의미 유지율이 높아 RAG 문서 처리에 적합.",
+      "다양한 분할 옵션 - 문자/토큰/의미 기반 선택 가능하며 외부 토크나이저(HuggingFace 등) 통합 유연성 보유.",
+      "RAG 최적화 - 벡터 임베딩 전처리에 특화되어 검색 정확도 향상.",
+      "쉬운 통합 - LangChain 생태계 내에서 코드 몇 줄로 즉시 사용 가능."
+    ],
+    "weaknesses": [
+      "청크 크기 초과 가능 - CharacterTextSplitter에서 지정 크기보다 큰 청크가 발생할 수 있어 세밀한 제어에 한계가 있음.",
+      "복잡한 구조 문서 미지원 - 코드·표 등 비텍스트 요소에는 최적화되어 있지 않아 별도 Loader 필요.",
+      "의미 기반 분할 의존성 - SemanticChunker는 임베딩 모델을 필요로 해 추가 컴퓨팅 비용이 발생."
+    ],
+    "use_cases": [
+      "오픈소스 기반 저비용 RAG 구현을 원하는 스타트업/중소기업",
+      "RAG 기반 챗봇의 문서 전처리 및 검색 최적화",
+      "긴 텍스트의 요약·검색·분석 전처리"
+    ],
+    "deployment_type": [
+      "On-premise",
+      "Cloud",
+      "Hybrid"
+    ],
+    "license_type": "오픈소스",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "",
+      "pricing_model": ""
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB"
+    ],
+    "tech_layer": "Infrastructure",
+    "functional_role": "문서AI",
+    "mad_category": "Infrastructure - Integrate & Operate",
+    "mad_subcategory": "Unstructured & Vector ETL",
+    "support_korean": true,
+    "has_api": false
+  },
+  "company": {
+    "id": "comp_langchain",
+    "name": "LangChain",
+    "description": "LLM 애플리케이션 개발을 위한 오픈소스 프레임워크 및 라이브러리 집합."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "llamaindex_text_splitters",
+        "comparison": "그래프 기반 문서 관리 및 노드 중심 분할을 강조하며 LangChain 대비 그래프 구조 관리에서 장점이 있으나 학습 곡선이 가파름(확인필요)."
+      },
+      {
+        "name": "haystack_document_splitters",
+        "comparison": "엔드투엔드 검색 파이프라인 통합 강점으로 도메인 특화(예: 법률 문서)에 유리하지만 범용성은 LangChain보다 약할 수 있음(확인필요)."
+      },
+      {
+        "name": "unstructured_io",
+        "comparison": "이미지/PDF 등 비정형 문서 분할에 특화되어 비텍스트 문서 처리에서 강점, 텍스트 전용일 경우 LangChain보다 과도할 수 있음(확인필요)."
+      }
+    ],
+    "complements": [
+      {
+        "name": "langchain_document_loaders",
+        "direction": "upstream",
+        "use_case": "다양한 파일(PDF, 웹 등)을 로드한 후 Text Splitters로 전처리하여 분할에 활용"
+      },
+      {
+        "name": "faiss",
+        "direction": "downstream",
+        "use_case": "분할된 청크의 벡터 임베딩을 저장·검색하는 벡터DB로 연동"
+      },
+      {
+        "name": "openai_embeddings",
+        "direction": "parallel",
+        "use_case": "토큰/의미 기반 분할과 연동해 임베딩을 생성하여 의미 기반 검색 성능 향상"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_langchain_text_splitters_20251229_154555.json",
+    "converted_at": "2025-12-29T16:36:54.789335",
+    "original_collected_at": "2025-12-29T15:45:55.213755"
+  }
+}

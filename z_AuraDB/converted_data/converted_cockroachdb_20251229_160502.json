@@ -1,0 +1,118 @@
+{
+  "solution": {
+    "id": "sol_cockroachdb",
+    "name": "CockroachDB",
+    "description": "CockroachDB는 Google Spanner에서 영감을 받은 분산 SQL 데이터베이스로, 대규모 분산 환경에서 ACID 트랜잭션을 보장하고 자동 샤딩과 수평 확장을 통해 고가용성 운영을 지원합니다. Raft 합의 알고리즘으로 데이터 일관성과 자동 복구를 제공하며 PostgreSQL 호환성을 통해 기존 SQL 애플리케이션의 마이그레이션을 용이하게 합니다. 핵심 가치는 단일 장애 지점 제거와 지리적 다중 리전 운영을 통한 글로벌 서비스 최적화입니다.",
+    "features": [
+      {
+        "name": "ACID 트랜잭션 지원",
+        "detail": "분산 환경에서 직렬화 가능한 ACID 트랜잭션을 제공해 강한 일관성과 데이터 무결성을 보장합니다."
+      },
+      {
+        "name": "자동 샤딩 및 수평 확장",
+        "detail": "데이터를 범위(Range) 단위로 자동 분할하고 노드 추가로 용량과 성능을 손쉽게 확장합니다."
+      },
+      {
+        "name": "고가용성 및 자동 복구",
+        "detail": "Raft 합의 알고리즘 기반 복제와 장애 시 자동 재배치를 통해 무중단 운영을 지원합니다."
+      },
+      {
+        "name": "PostgreSQL 호환성",
+        "detail": "표준 SQL 및 PostgreSQL 프로토콜 호환으로 기존 라이브러리와 ORM을 그대로 사용할 수 있습니다."
+      },
+      {
+        "name": "지리적/멀티 리전 분산",
+        "detail": "여러 데이터센터/클라우드 리전 간 클러스터 운영으로 지연을 최소화하고 글로벌 트래픽을 최적화합니다."
+      },
+      {
+        "name": "무중단 스키마 변경 및 쿼리 최적화",
+        "detail": "다이나믹한 스키마 변경과 자동 쿼리 최적화를 통해 다운타임 없이 운영 편의성을 제공합니다."
+      },
+      {
+        "name": "공간 데이터 지원",
+        "detail": "PostGIS 호환 SQL을 통해 공간 데이터 타입 저장 및 인덱싱을 지원합니다."
+      }
+    ],
+    "strengths": [
+      "분산 환경 ACID 보장 - NoSQL 수준의 확장성과 RDBMS의 강한 일관성을 결합해 내결함성이 우수합니다.",
+      "PostgreSQL 생태계 활용 - 호환성으로 마이그레이션 비용을 낮추고 개발 생산성을 향상시킵니다.",
+      "클라우드 네이티브 설계 - Kubernetes 통합 및 멀티 리전 지원으로 글로벌 대규모 서비스에 적합합니다.",
+      "자동화된 운영 - 샤딩, 복구, 부하 분산 등이 자동화되어 운영 복잡성을 줄입니다."
+    ],
+    "weaknesses": [
+      "복잡성 - 분산 시스템 특성상 초기 설정과 운영의 학습 곡선이 가파릅니다.",
+      "성능 오버헤드 - Raft 합의 등으로 일부 쓰기 지연이 발생해 단일 노드 RDBMS보다 쓰기 지연이 클 수 있습니다.",
+      "비용 부담 - 대규모 클러스터 운영 시 하드웨어/클라우드 비용이 커 소규모 환경에는 부적합할 수 있습니다."
+    ],
+    "use_cases": [
+      "OLTP 워크로드 및 대규모 트랜잭션 처리",
+      "다중 리전 글로벌 애플리케이션",
+      "클라우드 마이그레이션 및 고가용성 요구 시스템"
+    ],
+    "deployment_type": [
+      "On-premise",
+      "Cloud",
+      "SaaS",
+      "Hybrid"
+    ],
+    "license_type": "오픈소스",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "확인필요 ($100~수천달러/월 기준 정보 존재)",
+      "pricing_model": "사용량 기반 (스토리지/컴퓨트/노드 등) - 확인필요"
+    },
+    "target_company_size": [
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "데이터웨어하우스",
+    "mad_category": "Infrastructure - Store & Stream",
+    "mad_subcategory": "Relational & Distributed SQL",
+    "support_korean": false,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_cockroachlabs",
+    "name": "Cockroach Labs",
+    "description": "CockroachDB를 개발한 기업으로 분산 SQL 데이터베이스와 Cockroach Cloud를 제공한다."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Google Cloud Spanner",
+        "comparison": "글로벌 일관성 제공은 우수하나 비용이 높고 GCP 종속성이 있는 반면 CockroachDB는 멀티클라우드 호환성을 강조합니다."
+      },
+      {
+        "name": "YugabyteDB",
+        "comparison": "유사한 분산 SQL 기능을 제공하나 PostgreSQL 호환성과 성숙도 측면에서 차별점이 존재합니다 (확인필요)."
+      },
+      {
+        "name": "TiDB",
+        "comparison": "오픈소스 분산 SQL 대안으로 기능이 유사하지만 Raft 기반 일관성 및 안정성에서의 차이가 있습니다 (확인필요)."
+      }
+    ],
+    "complements": [
+      {
+        "name": "Kubernetes",
+        "direction": "downstream",
+        "use_case": "클러스터 오케스트레이션 및 자동 스케일링을 통한 배포/운영"
+      },
+      {
+        "name": "New Relic",
+        "direction": "parallel",
+        "use_case": "모니터링 및 성능 추적"
+      },
+      {
+        "name": "PostgreSQL 클라이언트 라이브러리",
+        "direction": "downstream",
+        "use_case": "기존 애플리케이션과의 호환 연결"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_cockroachdb_20251229_153709.json",
+    "converted_at": "2025-12-29T16:05:02.654992",
+    "original_collected_at": "2025-12-29T15:37:09.851705"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "solution": {
+    "id": "sol_databricks_lakehouse",
+    "name": "Databricks Lakehouse (Delta Lake)",
+    "description": "Databricks Lakehouse는 데이터 레이크의 유연성과 데이터 웨어하우스의 신뢰성을 결합한 레이크하우스 아키텍처를 구현하는 클라우드 데이터·AI 플랫폼이다. 핵심 스토리지 레이어인 Delta Lake는 Parquet 위에 트랜잭션 로그를 추가해 ACID 트랜잭션, 스키마 관리, 버전 관리(타임 트래블)를 제공한다. 이를 통해 배치와 스트리밍 데이터를 단일 테이블에서 처리하고, 대규모 ETL·BI·ML/AI 워크로드를 안정적으로 수행할 수 있다. 핵심 가치는 데이터 신뢰성(ACID), 통합 처리(배치+스트리밍), 성능 최적화 및 오픈 포맷 기반 확장성이다.",
+    "features": [
+      {
+        "name": "ACID 트랜잭션 및 신뢰성 보장",
+        "detail": "Delta Log 기반 파일 트랜잭션으로 동시 읽기/쓰기 시에도 일관성 유지 및 장애 복구 지원"
+      },
+      {
+        "name": "배치·스트리밍 통합 처리",
+        "detail": "동일한 Delta 테이블을 배치와 스트리밍의 소스/싱크로 동시에 사용 가능"
+      },
+      {
+        "name": "스키마 강제 및 진화",
+        "detail": "스키마 검증으로 잘못된 데이터 차단 및 스키마 진화로 기존 파이프라인 중단 없이 변경 수용"
+      },
+      {
+        "name": "타임 트래블 및 버전 관리",
+        "detail": "각 쓰기 작업이 테이블 버전을 생성하여 특정 버전 조회 및 롤백 가능"
+      },
+      {
+        "name": "성능 최적화 기능",
+        "detail": "데이터 스키핑, 파일 컴팩션(OPTIMIZE), 클러스터링 등으로 쿼리 성능 향상"
+      },
+      {
+        "name": "오픈 포맷 기반 호환성",
+        "detail": "Parquet + 트랜잭션 로그 구조로 다양한 엔진에서 접근 가능해 벤더 종속성 감소"
+      },
+      {
+        "name": "Databricks 플랫폼과의 통합",
+        "detail": "Unity Catalog, Lakeflow, Databricks SQL 등과 네이티브 통합으로 엔드투엔드 데이터·AI 플랫폼 제공"
+      }
+    ],
+    "strengths": [
+      "데이터 레이크의 유연성과 웨어하우스 수준의 ACID·데이터 품질 기능을 결합해 레이크하우스 패턴을 대표적으로 구현",
+      "배치와 스트리밍을 단일 아키텍처에서 처리해 파이프라인 복잡도 및 운영 비용 절감",
+      "Apache Spark와의 성숙한 통합으로 페타바이트급 대규모 데이터 엔지니어링·분석·ML 워크로드 처리에 적합",
+      "오픈소스 기반으로 광범위한 생태계 지원과 엔진 간 상호운용성 확보"
+    ],
+    "weaknesses": [
+      "Databricks 플랫폼에 최적화된 고급 기능은 상용 Databricks 서비스에 의존하여 벤더 종속 우려 (확인필요)",
+      "소규모·단순 워크로드에는 ACID·타임 트래블 등 기능이 과도해 구성·운영 부담이 클 수 있음 (확인필요)",
+      "Iceberg, Hudi 등 다른 오픈 테이블 포맷과의 선택 및 공존 전략 수립 필요(표준화 복잡성) (확인필요)"
+    ],
+    "use_cases": [
+      "대규모 ETL/ELT 파이프라인 및 데이터 레이크 현대화(warehouse offload)",
+      "실시간 분석/스트리밍 처리(예: IoT, 로그·이벤트 분석)",
+      "머신러닝/생성형 AI 학습용 피처 스토어 및 학습 데이터 관리",
+      "규제·감사 대응을 위한 데이터 버전 관리 및 계보 추적"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS",
+      "Hybrid"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "확인필요",
+      "pricing_model": "사용량"
+    },
+    "target_company_size": [
+      "Startup",
+      "Enterprise"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "데이터레이크",
+    "mad_category": "Infrastructure - Store & Stream",
+    "mad_subcategory": "Data Lakes/Lakehouses",
+    "support_korean": false,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_databricks",
+    "name": "Databricks",
+    "description": "클라우드 기반 데이터·AI 플랫폼을 제공하는 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Snowflake",
+        "comparison": "완전관리형 클라우드 데이터 웨어하우스로, 내부 엔진/포맷 중심 아키텍처를 사용한다는 점에서 Databricks의 Delta Lake 기반 레이크하우스와 차별화"
+      },
+      {
+        "name": "Amazon Redshift",
+        "comparison": "AWS 네이티브 데이터 웨어하우스 및 레이크 통합 기능으로 AWS 생태계에 최적화된 운영 모델과 통합을 제공"
+      },
+      {
+        "name": "Apache Iceberg",
+        "comparison": "Delta Lake와 유사한 오픈 테이블 포맷으로 메타데이터 설계·버전 관리 방식에서 설계 철학 및 엔진 호환성 차이가 있음"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Databricks Unity Catalog",
+        "direction": "parallel",
+        "use_case": "메타데이터 관리·데이터 거버넌스·데이터 계보 추적"
+      },
+      {
+        "name": "Apache Kafka",
+        "direction": "upstream",
+        "use_case": "스트리밍 데이터 소스로 실시간 이벤트를 Delta Lake 테이블로 수집"
+      },
+      {
+        "name": "Power BI",
+        "direction": "downstream",
+        "use_case": "Databricks SQL/Delta Lake 테이블을 대상으로 대시보드·리포팅 수행"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_databricks_lakehouse_(delta_lake)_20251229_151145.json",
+    "converted_at": "2025-12-29T16:17:56.061013",
+    "original_collected_at": "2025-12-29T15:11:45.666468"
+  }
+}

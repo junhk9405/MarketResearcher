@@ -1,0 +1,115 @@
+{
+  "solution": {
+    "id": "sol_snowflake_horizon_catalog",
+    "name": "Snowflake Horizon Catalog",
+    "description": "Snowflake Horizon Catalog은 Snowflake AI Data Cloud에 통합된 거버넌스 및 디스커버리 레이어로, 데이터·애플리케이션·AI 모델 관리를 통해 보안·컴플라이언스·프라이버시 문제를 해결한다. AI/ML 워크로드에서 세밀한 접근 제어, 감사 로깅, 데이터 마스킹 등을 제공해 민감 데이터 노출 위험을 최소화한다. 핵심 가치는 역할 기반 접근제어(RBAC), 자동 데이터 품질·리니지 추적, AI 상호작용 로깅을 통한 감사 준비성 및 정책 기반 협업 지원이다.",
+    "features": [
+      {
+        "name": "역할 기반 접근 제어 (RBAC)",
+        "detail": "사용자와 AI 모델에 대해 최소 권한 원칙 적용, 모델 화이트/블랙리스트로 LLM 사용 제어"
+      },
+      {
+        "name": "데이터 마스킹 및 행 수준 정책",
+        "detail": "민감 데이터(PII 등)를 자동 분류·태깅 후 접근 제한하고 투영 제약으로 노출 최소화"
+      },
+      {
+        "name": "접근 감사 및 모니터링",
+        "detail": "Access History 및 QUERY_HISTORY 뷰로 AI 프롬프트와 모델 호출을 로깅하고 이상 징후 대시보드 제공"
+      },
+      {
+        "name": "Cortex AI 거버넌스",
+        "detail": "에이전트 범위 제한, 프롬프트 로깅·편집, 토큰 소비 모니터링 등 비용·접근 가드레일 제공"
+      },
+      {
+        "name": "데이터 품질 및 리니지 추적",
+        "detail": "자동 데이터 라인리지 생성, 품질 메트릭 모니터링과 드리프트 감지로 신뢰성 확보"
+      },
+      {
+        "name": "AI/ML 실험 추적 및 배포",
+        "detail": "Snowflake ML로 모델 훈련 재현성 지원하고 외부 모델(Hugging Face 등) 통합 허용"
+      },
+      {
+        "name": "데이터 클린 룸 및 안전한 공유",
+        "detail": "외부 협업 시 단일 데이터 복사본에 정책을 적용해 민감 데이터 보호"
+      }
+    ],
+    "strengths": [
+      "통합 거버넌스 - 데이터, AI 모델, 애플리케이션을 하나의 카탈로그로 관리해 데이터 이동 없이 보안·감사 구현",
+      "책임 있는 AI 지원 - Cortex Agents 및 Intelligence로 자연어 쿼리 처리와 내장 접근/비용 제어 제공",
+      "감사 준비성 - GDPR/HIPAA 매핑 쿼리 라이브러리와 자동 드리프트 감지로 실시간 증거 및 분기별 스코어카드 생성",
+      "확장성 - 분리된 스토리지/컴퓨트 아키텍처로 대규모 AI 워크로드 및 멀티모달 파이프라인 가속"
+    ],
+    "weaknesses": [
+      "클라우드 종속성 - 온프레미스 미지원으로 하이브리드 환경에서 데이터 이그레스 발생 가능",
+      "복잡한 초기 설정 - RBAC 계층 및 정책 바인딩 등 고급 설정으로 소규모 팀에 높은 학습 곡선",
+      "비용 관리 부담 - AI 토큰 및 컴퓨트 기반 과금으로 대규모 AI 사용 시 TCO 증가"
+    ],
+    "use_cases": [
+      "엔터프라이즈급 AI 거버넌스 및 모델 접근 제어(금융·헬스케어 규제 준수 포함)",
+      "대규모 AI/ML 프로덕션 배포 및 실험 재현성 확보",
+      "외부 파트너와의 안전한 데이터 협업(데이터 클린 룸)"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "확인필요",
+      "pricing_model": "사용량"
+    },
+    "target_company_size": [
+      "Enterprise"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "데이터웨어하우스",
+    "mad_category": "Machine Learning & Artificial Intelligence - Validate & Secure",
+    "mad_subcategory": "AI & Agent Governance",
+    "support_korean": true,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_snowflake",
+    "name": "Snowflake",
+    "description": "클라우드 기반 데이터 플랫폼으로 데이터 웨어하우스, 데이터 공유 및 AI/ML 통합 거버넌스를 제공하는 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Databricks Unity Catalog",
+        "comparison": "멀티클라우드 오픈 테이블 포맷 지원으로 유연하지만 Snowflake 대비 AI 네이티브 거버넌스 통합성은 약함"
+      },
+      {
+        "name": "Collibra",
+        "comparison": "데이터 카탈로그 전문성은 높으나 실행 레이어와 실시간 AI 통합 측면에서 Snowflake보다 제한적임"
+      },
+      {
+        "name": "Alation",
+        "comparison": "검색·디스커버리 강점을 가지나 RBAC 및 AI 로깅의 네이티브 통합성에서는 Snowflake에 뒤처짐"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Kubernetes",
+        "direction": "upstream",
+        "use_case": "ML 워크로드 오케스트레이션 및 컨테이너 기반 모델 배포와 확장"
+      },
+      {
+        "name": "OpenAI GPT",
+        "direction": "parallel",
+        "use_case": "Cortex Agents 내 LLM 오케스트레이션 및 고급 언어 모델 추론"
+      },
+      {
+        "name": "Tableau",
+        "direction": "downstream",
+        "use_case": "거버넌스 대시보드 및 감사 리포팅, 시각화 기반 분석"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_snowflake_20251229_145401.json",
+    "converted_at": "2025-12-29T16:56:15.611012",
+    "original_collected_at": "2025-12-29T14:54:01.943826"
+  }
+}

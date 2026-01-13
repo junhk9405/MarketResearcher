@@ -1,0 +1,196 @@
+"""
+AI Solution Advisor - Agent
+LangGraph 스타일 에이전트 (Intent Router 기반)
+"""
+
+from typing import Optional, Callable, Dict, Any, List
+from enum import Enum
+
+from graph.state import GraphState, ConversationPhase, ActionType, IntentType
+from graph.nodes import (
+    greeting_node, response_node
+)
+from graph.tools import SolutionDatabase, SearchTool, RecommendTool, FormTool
+from llm import LLMClient, get_llm_client, PerplexityClient, get_perplexity_client
+from config import settings
+
+
+# ============================================================
+# 그래프 노드 정의
+# ============================================================
+
+class NodeType(str, Enum):
+    """노드 타입"""
+    GREETING = "greeting"
+    INTENT_ROUTER = "intent_router"
+    SLOT_FILLING = "slot_filling"
+    WEB_SEARCH = "web_search"
+    RECOMMENDATION = "recommendation"
+    GENERAL_QA = "general_qa"
+    END = "end"
+
+
+# ============================================================
+# 에이전트 클래스
+# ============================================================
+
+class SolutionAdvisorAgent:
+    """
+    AI Solution Advisor 에이전트
+    
+    Intent Router 기반 구조:
+    1. 사용자 입력 → Intent 분류 (LLM)
+    2. Intent에 따라 분기:
+       - SLOT_FILLING: 솔루션 탐색 대화
+       - WEB_SEARCH: Perplexity 검색
+       - RECOMMENDATION: 솔루션 추천
+       - GENERAL_QA: 일반 대화
+    """
+    
+    def __init__(
+        self,
+        api_key: Optional[str] = None,
+        model: Optional[str] = None,
+        perplexity_api_key: Optional[str] = None,
+        perplexity_model: str = "sonar",
+        db_path: Optional[str] = None
+    ):
+        """
+        에이전트 초기화
+        
+        Args:
+            api_key: OpenAI API 키
+            model: 모델명
+            perplexity_api_key: Perplexity API 키
+            perplexity_model: Perplexity 모델 (sonar, sonar-medium, sonar-huge)
+            db_path: 솔루션 DB 경로
+        """
+        # LLM 클라이언트 (OpenAI)
+        self.llm = get_llm_client(api_key=api_key, model=model)
+        
+        # Perplexity 클라이언트 (웹 검색)
+        pplx_key = perplexity_api_key or settings.llm.perplexity_api_key
+        pplx_model = perplexity_model or settings.llm.perplexity_model
+        self.perplexity = get_perplexity_client(api_key=pplx_key, model=pplx_model)
+        
+        # 솔루션 DB
+        self.db = SolutionDatabase(db_path)
+        
+        # 도구들
+        self.tools = {
+            "search": SearchTool(self.db),
+            "recommend": RecommendTool(self.db),
+            "form": FormTool()
+        }
+        
+        # 상태
+        self.state = GraphState()
+        
+        # 설정
+        self.max_iterations = settings.graph.max_iterations
+        
+        # 로그
+        print(f"[INFO] Agent 초기화 완료")
+        print(f"[INFO] LLM: {self.llm.model if self.llm else 'N/A'} (available: {self.llm.is_available() if self.llm else False})")
+        print(f"[INFO] Perplexity: {self.perplexity.model if self.perplexity else 'N/A'} (available: {self.perplexity.is_available() if self.perplexity else False})")
+    
+    def reset(self):
+        """상태 초기화"""
+        self.state = GraphState()
+    
+    def get_greeting(self) -> GraphState:
+        """초기 인사 메시지 반환"""
+        self.state = greeting_node(self.state)
+        return self.state
+    
+    def process(self, user_input: str) -> GraphState:
+        """
+        사용자 입력 처리 - Intent Router 기반
+        
+        Args:
+            user_input: 사용자 입력
+            
+        Returns:
+            처리 후 상태
+        """
+        # 1. 사용자 메시지 추가
+        self.state.add_message("user", user_input)
+        
+        # 2. Intent Router + 분기 처리
+        self.state = response_node(
+            self.state, 
+            self.db, 
+            self.llm,
+            self.perplexity  # Perplexity 추가!
+        )
+        
+        return self.state
+    
+    def update_slot_from_form(self, slot_name: str, value: str):
+        """폼 선택으로 슬롯 업데이트"""
+        clean_value = self._clean_value(value)
+        self.state.update_slot(slot_name, clean_value, source="form")
+    
+    def _clean_value(self, value: str) -> str:
+        """값 정리 (이모지 제거 등)"""
+        emojis = ["🏭", "📊", "🤖", "☁️", "🔒", "💰", "✅", "🔄", " "]
+        result = value
+        for emoji in emojis:
+            result = result.replace(emoji, "")
+        return result.strip()
+    
+    # ============================================================
+    # 상태 조회 메서드
+    # ============================================================
+    
+    def get_state(self) -> Dict[str, Any]:
+        """현재 상태 반환"""
+        return self.state.to_dict()
+    
+    def get_filled_slots(self) -> Dict[str, Any]:
+        """채워진 슬롯 반환"""
+        return self.state.get_filled_slots()
+    
+    def get_empty_required_slots(self) -> list:
+        """비어있는 필수 슬롯 반환"""
+        return self.state.get_empty_required_slots(settings.slot.required_slots)
+    
+    def get_phase(self) -> ConversationPhase:
+        """현재 대화 단계"""
+        return self.state.phase
+    
+    def get_current_action(self) -> Optional[ActionType]:
+        """현재 액션"""
+        return self.state.current_action
+    
+    def get_current_intent(self) -> Optional[IntentType]:
+        """현재 의도"""
+        return self.state.current_intent
+    
+    def get_form_config(self):
+        """현재 폼 설정"""
+        return self.state.form_config
+    
+    def get_recommendations(self):
+        """추천 결과"""
+        return self.state.recommendations
+    
+    def get_messages(self):
+        """대화 메시지"""
+        return self.state.messages
+    
+    def get_search_results(self) -> List[Dict]:
+        """검색 결과"""
+        return self.state.search_results
+    
+    def is_llm_available(self) -> bool:
+        """LLM 사용 가능 여부"""
+        return self.llm.is_available() if self.llm else False
+    
+    def is_perplexity_available(self) -> bool:
+        """Perplexity 사용 가능 여부"""
+        return self.perplexity.is_available() if self.perplexity else False
+    
+    def get_model_name(self) -> str:
+        """현재 모델명"""
+        return self.llm.model if self.llm else "N/A"

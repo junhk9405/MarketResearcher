@@ -1,0 +1,109 @@
+{
+  "solution": {
+    "id": "sol_freenome",
+    "name": "Freenome Intelligent Screening Platform",
+    "description": "Freenome의 혈액 기반 다중 오믹스 및 AI 결합 암 조기 검진 플랫폼으로, 표준 혈액 채취만으로 암의 초기 미세 신호를 탐지해 기존 스크리닝 한계를 극복합니다. 계산생물학과 머신러닝을 통해 암 이질성을 고려한 고감도 검출을 목표로 하며, 특히 대장암(CRC) 스크리닝에 특화되어 FDA 승인 절차를 진행 중입니다. 핵심 가치는 조기 발견을 통한 생존율 향상과 치료 옵션 확대이며, 임상 검증(PREEMPT, JAMA 게재)으로 신뢰성을 확보하고 있습니다.",
+    "features": [
+      {
+        "name": "혈액 기반 다중 오믹스 분석",
+        "detail": "혈액 샘플에서 유전자·단백질 등 다중 생물학적 데이터를 통합해 초기 암 신호를 탐지"
+      },
+      {
+        "name": "AI/ML 기반 암 신호 튜닝",
+        "detail": "머신러닝 모델로 암의 이질성을 고려해 미세한 초기 단계 신호를 식별"
+      },
+      {
+        "name": "대장암(CRC) 고감도 검출",
+        "detail": "PREEMPT 연구 기준 CRC 81% 감도, 전암 병변(APL) 14% 감도(90% 특이도)"
+      },
+      {
+        "name": "차세대 테스트 개발",
+        "detail": "APL 감도 ≥19%, CRC 감도 ≥83% 목표로 FDA 보완 제출 예정"
+      },
+      {
+        "name": "쉬운 스크리닝 워크플로우",
+        "detail": "표준 혈액 채취 기반으로 접근성·환자 순응도 개선"
+      },
+      {
+        "name": "임상 검증 프로그램",
+        "detail": "PREEMPT 등 엄격한 임상 프로그램 및 JAMA 피어리뷰를 통한 성능 입증"
+      }
+    ],
+    "strengths": [
+      "AI-multiomics 통합 우위 - 다중 데이터 통합으로 초기 암의 미세 신호 포착 능력 우수",
+      "FDA 승인 진행 속도 - PREEMPT 데이터 기반 PMA 모듈 제출 완료 및 Exact Sciences 파트너십으로 상용화 가속",
+      "임상 성능 입증 - JAMA 게재 등 피어리뷰 결과로 신뢰성 확보",
+      "접근성 강조 - 표준 혈액 채취로 환자 순응도 및 스크리닝 접근성 향상"
+    ],
+    "weaknesses": [
+      "상용화 지연 가능성 - FDA 승인 대기 중이며 Exact Sciences와의 독점 라이선스로 독립 상용화에 제약",
+      "APL 감도 제한 - 현재 14%로 개선 필요(차세대 목표 ≥19%), 광범위 스크리닝에 한계",
+      "특정 암 중심성 - 주로 대장암에 초점이 맞춰져 있어 PAN-암 확장 여부 불확실"
+    ],
+    "use_cases": [
+      "대기업/헬스케어 제공자와의 파트너십을 통한 대규모 상용화",
+      "대장암 조기 스크리닝: 고위험군 모니터링 및 인구 기반 대규모 스크리닝 프로그램"
+    ],
+    "deployment_type": [
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": false,
+      "price_range": "별도문의",
+      "pricing_model": "로열티 기반 (테스트 수익성에 따라 0~10%, FDA 승인 및 성능 마일스톤 연동)"
+    },
+    "target_company_size": [
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "ML플랫폼",
+    "mad_category": "Applications - Industry",
+    "mad_subcategory": "Healthcare & Life Sciences",
+    "support_korean": "확인필요",
+    "has_api": "확인필요"
+  },
+  "company": {
+    "id": "comp_freenome",
+    "name": "Freenome",
+    "description": "혈액 기반 다중 오믹스 및 AI를 결합한 암 조기 검진 플랫폼을 개발하는 헬스케어 기술 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Exact Sciences Cologuard",
+        "comparison": "대변 기반 CRC 스크리닝으로 APL 감도는 유사하나 Freenome은 혈액 기반의 편의성 우위"
+      },
+      {
+        "name": "Guardant Health Shield",
+        "comparison": "혈액 기반 CRC 테스트로 상용화가 완료된 경쟁자, 감도 및 상용성 비교 필요"
+      },
+      {
+        "name": "PathAI",
+        "comparison": "AI 기반 병리 지원 솔루션으로 조직 생검 중심이며 Freenome의 multiomics 혈액 분석과 접근 방식이 다름"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Kubernetes",
+        "direction": "upstream",
+        "use_case": "대규모 multiomics 데이터 처리용 ML 워크플로우 오케스트레이션"
+      },
+      {
+        "name": "Illumina",
+        "direction": "upstream",
+        "use_case": "차세대 시퀀싱(NGS) 데이터 입력용 플랫폼"
+      },
+      {
+        "name": "Exact Sciences Oncodetect",
+        "direction": "downstream",
+        "use_case": "잔존 질환 모니터링 연동 및 상용화 파트너십"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_freenome_20251229_152559.json",
+    "converted_at": "2025-12-29T16:28:04.364067",
+    "original_collected_at": "2025-12-29T15:25:59.716872"
+  }
+}

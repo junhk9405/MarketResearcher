@@ -1,0 +1,117 @@
+{
+  "solution": {
+    "id": "sol_clay",
+    "name": "Clay",
+    "description": "Clay는 연락처와 회사 기록을 실시간으로 여러 데이터 소스에서 검증·보강해 완전한 프로필로 만드는 데이터 엔리치먼트 플랫폼입니다. CRM의 누락된 전화번호, 직함, 기업 규모, 기술 스택, 구매 의도 등 세부 정보를 채워 영업·마케팅의 리드 파이프라인 품질을 높입니다. 핵심 가치는 사용자 지정 가능한 워터폴 엔리치먼트를 통해 정확도와 비용 효율을 동시에 최적화하는 데 있습니다.",
+    "features": [
+      {
+        "name": "워터폴 엔리치먼트",
+        "detail": "사용자가 제공자 조회 순서를 지정해 첫 번째 성공 소스에서 중단함으로써 비용을 절감하고 응답의 정확도를 높입니다."
+      },
+      {
+        "name": "Firmographics 보강",
+        "detail": "회사 산업, 직원 수, 매출 규모, 위치 등 기업 속성 데이터를 보강해 세그먼테이션과 타겟팅에 도움을 줍니다."
+      },
+      {
+        "name": "Technographics 식별",
+        "detail": "CRM 도구, 클라우드 서비스, 소프트웨어 스택 등 기술 스택 정보를 제공해 SaaS 영업에 맞춤형 피치를 가능하게 합니다."
+      },
+      {
+        "name": "Demographics 보강",
+        "detail": "직함, 경력 수준, LinkedIn 프로필, 지역 등의 개인 정보 검증 및 보강으로 정확한 의사결정자 타겟팅을 지원합니다."
+      },
+      {
+        "name": "Intent 및 Trigger 이벤트 감지",
+        "detail": "연구 주제, 채용 변화, 펀딩 라운드, 기술 도입 등 신호를 포착해 최적의 아웃리치 타이밍을 제공합니다."
+      },
+      {
+        "name": "CRM 자동 푸시",
+        "detail": "엔리치먼트 결과를 Salesforce 등 CRM으로 직접 업데이트해 영업 워크플로우를 자동화합니다."
+      },
+      {
+        "name": "커스텀 필드 지원",
+        "detail": "비즈니스별 리드 스코어, 산업 태그 등 맞춤형 필드를 지원해 엔리치먼트 결과를 비즈니스 니즈에 맞게 저장합니다."
+      }
+    ],
+    "strengths": [
+      "다양한 소스 통합 - 50개 이상의 데이터 소스로 신선도와 정확도 높은 커버리지를 제공해 단일 제공자 의존도를 낮춥니다.",
+      "비용 효율성 - 워터폴 방식으로 불필요한 쿼리를 줄이고 실패 시 크레딧 환불을 통해 비용을 절감합니다.",
+      "쉬운 워크플로우 - Airtable/Google Sheets 유사 인터페이스와 AI 기반 자동화로 비기술자도 빠르게 사용 가능하며 통합 관리가 쉽습니다.",
+      "실시간 검증 - 첫 번째 당사자 데이터 기반으로 누락/오류를 자동 수정해 개인화된 아웃리치를 강화합니다."
+    ],
+    "weaknesses": [
+      "크레딧 의존성 - 대량 엔리치먼트 시 크레딧 기반 과금으로 비용이 증가할 수 있으며 무료 티어는 제한적입니다.",
+      "외부 소스 의존 - 통합된 데이터 제공자 품질에 따라 커버리지 및 품질 편차가 발생할 수 있습니다.",
+      "고급 기능 학습 곡선 - 기본 사용은 쉬우나 관계 맵이나 멀티스레딩 같은 고급 전략은 추가 학습이 필요합니다."
+    ],
+    "use_cases": [
+      "스타트업·중소기업의 빠른 영업 프로스펙팅 및 리드 자격 검증",
+      "영업 아웃리치에서 의사결정자 타겟팅 및 개인화된 메시지 작성",
+      "마케팅 세그먼테이션 및 캠페인 타겟 최적화",
+      "CRM 데이터 정리 및 자동 업데이트를 통한 데이터 품질 관리"
+    ],
+    "deployment_type": [
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "확인필요",
+      "pricing_model": "사용량"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "데이터파이프라인",
+    "mad_category": "Data Sources & APIs",
+    "mad_subcategory": "Company / People / Entity Enrichment",
+    "support_korean": "확인필요",
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_clay",
+    "name": "Clay",
+    "description": "연락처와 회사 데이터를 다수의 소스에서 검증·보강해 엔리치먼트 프로필을 제공하는 SaaS 플랫폼"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "ZoomInfo",
+        "comparison": "단일 고품질 B2B 데이터에 강점이 있어 깊이 있는 데이터 제공은 우수하지만 Clay보다 소스 다양성은 낮습니다."
+      },
+      {
+        "name": "Clearbit",
+        "comparison": "실시간 API 엔리치먼트에 강점을 지니나 워터폴 방식이 없어 비용 측면에서 Clay보다 비효율적일 수 있습니다."
+      },
+      {
+        "name": "People Data Labs",
+        "comparison": "사람·회사 데이터에 특화된 공급자이나 Clay보다 통합 워크플로우와 사용자 인터페이스 측면의 통합성이 약합니다."
+      }
+    ],
+    "complements": [
+      {
+        "name": "Salesforce",
+        "direction": "downstream",
+        "use_case": "엔리치먼트 결과를 CRM으로 푸시해 영업 워크플로우와 고객 데이터베이스를 최신화"
+      },
+      {
+        "name": "Zapier",
+        "direction": "downstream",
+        "use_case": "다양한 외부 앱과의 워크플로우 자동화를 통해 엔리치먼트 결과 기반 트리거 및 연동 작업 수행"
+      },
+      {
+        "name": "HubSpot",
+        "direction": "downstream",
+        "use_case": "마케팅·영업 허브 내 리드 세그먼테이션과 캠페인 타겟팅을 강화하기 위한 데이터 보강"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_clay_20251229_150603.json",
+    "converted_at": "2025-12-29T16:02:42.809953",
+    "original_collected_at": "2025-12-29T15:06:03.907913"
+  }
+}

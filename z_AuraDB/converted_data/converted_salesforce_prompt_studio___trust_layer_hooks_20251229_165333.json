@@ -1,0 +1,114 @@
+{
+  "solution": {
+    "id": "sol_salesforce_einstein_trust_layer",
+    "name": "Salesforce Einstein Trust Layer (Prompt Studio / Trust Layer Hooks)",
+    "description": "Salesforce Einstein Trust Layer는 생성형 AI 프롬프트를 안전하게 처리하는 보안 계층으로, CRM 데이터 기반의 안전한 grounding, PII 마스킹, 프롬프트 주입 방어 등을 통해 데이터 프라이버시와 응답 신뢰성을 보장합니다. 외부 LLM 호출 시 제로 데이터 리텐션을 지키고 감사 로그·독성 검사로 규제 준수를 지원하여 기업용 AI 도입 리스크를 줄입니다. 핵심 가치는 제로 데이터 리텐션과 사용자 권한 준수로, 대기업의 규제 산업에서 CRM 기반 AI 서비스를 안전하게 운영할 수 있게 합니다.",
+    "features": [
+      {
+        "name": "Secure Data Retrieval",
+        "detail": "프롬프트의 머지 필드를 Salesforce 레코드 데이터로 grounding하여 LLM에 정확한 CRM 컨텍스트를 제공하고 환각을 최소화함"
+      },
+      {
+        "name": "Dynamic Grounding",
+        "detail": "Flow, Data Cloud, Apex 등에서 실시간 데이터를 프롬프트에 주입하여 권한 및 필드 레벨 보안을 준수한 상태로 프롬프트 강화"
+      },
+      {
+        "name": "Data Masking",
+        "detail": "PII를 PERSON_0 등 플레이스홀더로 대체해 민감 데이터 노출을 방지하고 응답 후 demasking 처리"
+      },
+      {
+        "name": "Prompt Defense",
+        "detail": "지시어 방어 및 시스템 정책 적용으로 jailbreak/프롬프트 주입 공격을 차단하고 후처리 지시를 추가"
+      },
+      {
+        "name": "LLM Gateway",
+        "detail": "다중 모델 제공자에 대한 단일 통신 경로 제공, TLS 암호화 및 제로 리텐션 보장"
+      },
+      {
+        "name": "Toxicity Detection & Safety Scoring",
+        "detail": "응답 생성 후 독성 필터링과 안전 점수 계산으로 부적절한 콘텐츠 차단"
+      },
+      {
+        "name": "Audit Trail",
+        "detail": "프롬프트 원문·마스킹 버전·독성 점수·사용자 피드백 등 전체 로그를 저장 및 분석 가능"
+      }
+    ],
+    "strengths": [
+      "제로 데이터 리텐션 - 외부 LLM이 고객 데이터를 학습에 활용하지 못하게 하여 최고 수준의 프라이버시 제공",
+      "CRM 네이티브 통합 - Prompt Builder와 Apex/Flow에서 직접 호출 가능해 별도 설정 없이 기업 데이터로 grounding 제공",
+      "종합 보안 파이프라인 - grounding, 마스킹, 방어, 독성 검사를 자동화하여 개발자 부담 최소화 및 규제 준수 용이",
+      "투명성 - 상세한 감사 로그로 AI 사용 추적 및 모델 개선에 기여"
+    ],
+    "weaknesses": [
+      "Salesforce 종속성 - 비-Salesforce 환경에서 독립 사용 불가하며 CRM 외 데이터 소스는 제한적일 수 있음",
+      "외부 모델 의존 - 외부 LLM 호출 시 네트워크 지연 및 외부 모델 품질 의존성 발생 가능",
+      "커스터마이징 제한 - 일부 훅이나 고급 마스킹 커스터마이징에는 추가 개발 작업 및 제약이 있을 수 있음 (확인필요)"
+    ],
+    "use_cases": [
+      "규제 산업(금융/헬스케어)에서 CRM 기반 AI: 영업 이메일 생성, 고객 서비스 응답 자동화",
+      "Prompt Builder로 템플릿 생성 후 Trust Layer로 안전 처리하여 엔터프라이즈용 에이전트 앱에 통합",
+      "데이터 민감성이 높은 환경에서 제로 리텐션 보장을 요구하는 AI 응답 생성"
+    ],
+    "deployment_type": [
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": false,
+      "price_range": "$2~$10/월/유저 (확인필요)",
+      "pricing_model": "시트 + 사용량"
+    },
+    "target_company_size": [
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "보안",
+    "mad_category": "Machine Learning & Artificial Intelligence - Validate & Secure",
+    "mad_subcategory": "Routing, Prompt Management & Experimentation",
+    "support_korean": true,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_salesforce",
+    "name": "Salesforce",
+    "description": "CRM 기반의 클라우드 소프트웨어 및 엔터프라이즈용 플랫폼을 제공하는 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Anthropic Constitutional AI",
+        "comparison": "프롬프트 수준의 안전성 정책을 제공하나 Salesforce CRM 네이티브 통합은 부족"
+      },
+      {
+        "name": "Azure AI Content Safety",
+        "comparison": "강력한 독성/콘텐츠 검사 기능을 제공하지만 CRM 기반의 데이터 grounding 기능은 Salesforce만큼 특화되어 있지 않음"
+      },
+      {
+        "name": "Guardrails AI",
+        "comparison": "오픈소스 프롬프트 검증과 유연성을 제공하나 엔터프라이즈급 감사·마스킹 기능은 제한적임"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Prompt Builder",
+        "direction": "upstream",
+        "use_case": "프롬프트 템플릿 생성 및 Trust Layer로 안전 처리하기 위한 입력 생성"
+      },
+      {
+        "name": "Einstein 1 Platform",
+        "direction": "parallel",
+        "use_case": "전체 AI 앱 빌드 및 데이터 통합을 위한 플랫폼으로 Trust Layer와 함께 사용"
+      },
+      {
+        "name": "Data Cloud",
+        "direction": "upstream",
+        "use_case": "동적 grounding을 위한 실시간 고객 데이터 소스로 프롬프트에 데이터 공급"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_salesforce_prompt_studio___trust_layer_hooks_20251229_153938.json",
+    "converted_at": "2025-12-29T16:53:33.160955",
+    "original_collected_at": "2025-12-29T15:39:38.009849"
+  }
+}

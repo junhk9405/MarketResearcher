@@ -1,0 +1,102 @@
+{
+  "solution": {
+    "id": "sol_macrometa",
+    "name": "Macrometa Global Data Network",
+    "description": "Macrometa는 글로벌 분산 NoSQL DB, 스트림 처리 엔진, 서버리스 FaaS를 단일 엣지 네트워크(GDN)로 통합 제공하는 플랫폼으로, 전 세계 PoP에서 데이터와 코드를 동시에 실행해 초저지연 실시간 애플리케이션 및 API를 가능하게 한다. 중앙 리전 중심 클라우드가 가진 지연, 데이터 주권, 멀티리전 운영 복잡성 문제를 해결하는 것이 핵심 가치이다. 개발자는 단일 논리적 인터페이스로 분산 데이터 접근, 스트림 처리, 엣지 함수 실행을 활용해 글로벌 규모의 이벤트 기반 애플리케이션을 쉽게 구축할 수 있다.",
+    "features": [
+      {
+        "name": "글로벌 분산 NoSQL 데이터베이스",
+        "detail": "전 세계 PoP에 자동 복제·분산 저장해 사용자 근처 엣지에서 저지연 읽기/쓰기를 제공하며 멀티리전 샤딩·페일오버 관리를 플랫폼이 처리한다."
+      },
+      {
+        "name": "저지연 스트림 데이터 처리 엔진",
+        "detail": "글로벌 엣지에서 실시간 이벤트 스트림을 수집·처리해 밀리초 단위의 분석·알림·트리거를 구현할 수 있고, 엣지에서 필터링·집계·이상 탐지를 수행한다."
+      },
+      {
+        "name": "Function-as-a-Service(FaaS) 엣지 런타임",
+        "detail": "JavaScript/TypeScript 등으로 작성된 서버리스 함수를 엣지 노드에서 실행하며 HTTP, DB 변경, 스트림 이벤트 등으로 자동 트리거되고 인프라 프로비저닝·스케일링을 플랫폼이 관리한다."
+      },
+      {
+        "name": "글로벌 데이터 네트워크(GDN) 추상화",
+        "detail": "175개 수준의 PoP에 걸친 네트워크를 단일 논리적 데이터·컴퓨팅 패브릭으로 추상화해 개발자가 리전/노드 레벨 구성을 직접 다루지 않아도 된다."
+      },
+      {
+        "name": "실시간 질의 및 검색 기능",
+        "detail": "NoSQL 데이터에 대한 인스턴트 쿼리, 필터링, 검색을 제공해 실시간 대시보드·추천·퍼스널라이제이션 등 반응형 애플리케이션 구현을 지원한다."
+      },
+      {
+        "name": "서버리스·이벤트 주도 아키텍처 통합",
+        "detail": "DB·스트림·함수가 긴밀히 통합되어 이벤트 발생부터 처리·DB 업데이트·API 응답까지 서버리스 방식으로 파이프라인을 구성할 수 있다."
+      }
+    ],
+    "strengths": [
+      "글로벌 엣지 데이터·컴퓨팅 통합 플랫폼 - 분산 DB, 스트림, FaaS를 단일 GDN으로 통합 제공하여 엣지에서 데이터와 코드를 동시에 실행할 수 있음",
+      "매우 낮은 지연 시간 - 사용자 근처 PoP에서 데이터를 읽고 코드를 실행해 중앙 리전 대비 지연을 대폭 감소시킬 수 있음",
+      "멀티리전 운영 추상화 - 복잡한 복제·일관성·페일오버·라우팅 문제를 플랫폼이 관리해 개발자는 애플리케이션 로직에 집중 가능"
+    ],
+    "weaknesses": [
+      "벤더 락인 가능성 - 전용 GDN API/데이터 모델에 의존할 경우 다른 클라우드/DB로의 마이그레이션 비용이 높을 수 있음",
+      "전통 RDBMS/트랜잭션 중심 워크로드 부적합 - NoSQL·이벤트 중심으로 최적화되어 복잡한 다중 테이블 조인·강한 ACID 트랜잭션에는 한계가 있을 수 있음",
+      "국내 인지도·생태계 부족(한국 기준) - 한국 내 문서·커뮤니티·사례가 부족해 도입·학습 장벽이 있을 수 있음"
+    ],
+    "use_cases": [
+      "실시간 퍼스널라이제이션(지역별 추천, 광고 타기팅)",
+      "대규모 멀티플레이어 게임의 상태 동기화 및 매칭 서비스",
+      "5G/에지 기반 IoT·센서 데이터 수집 및 실시간 분석",
+      "실시간 분석 대시보드·모니터링·알림 시스템",
+      "지연 민감한 API 백엔드(챗·콜라보레이션, 트레이딩 보조 서비스 등)"
+    ],
+    "deployment_type": [
+      "SaaS",
+      "Cloud",
+      "Hybrid"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": "확인필요",
+      "price_range": "별도문의",
+      "pricing_model": "사용량 기반 + 엔터프라이즈 계약(확인필요)"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "스트리밍",
+    "mad_category": "Infrastructure - Store & Stream",
+    "mad_subcategory": "Multi-Model Databases & Abstractions",
+    "support_korean": "확인필요",
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_macrometa",
+    "name": "Macrometa",
+    "description": "글로벌 분산 NoSQL, 스트림 처리, 엣지 FaaS를 통합한 Global Data Network 플랫폼을 제공하는 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Cloudflare Workers",
+        "comparison": "엣지에서 코드 실행과 분산 상태 관리를 제공한다는 점은 유사하나, Cloudflare는 CDN/네트워크 중심에 데이터 기능을 추가한 형태이고 Macrometa는 데이터·스트림·FaaS를 통합한 GDN을 지향함"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Kubernetes",
+        "direction": "parallel",
+        "use_case": "백엔드 마이크로서비스 및 비즈니스 로직을 K8s에 배포하고 실시간 데이터·엣지 저장/처리 레이어로 Macrometa를 연동하는 하이브리드 아키텍처"
+      },
+      {
+        "name": "Grafana",
+        "direction": "downstream",
+        "use_case": "Macrometa의 스트림/실시간 데이터를 시각화·모니터링·알림을 위해 연동"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_macrometa_20251229_153254.json",
+    "converted_at": "2025-12-29T16:38:37.401728",
+    "original_collected_at": "2025-12-29T15:32:54.950376"
+  }
+}

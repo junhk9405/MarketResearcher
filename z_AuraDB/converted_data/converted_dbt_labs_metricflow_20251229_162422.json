@@ -1,0 +1,118 @@
+{
+  "solution": {
+    "id": "sol_dbt_metricflow",
+    "name": "dbt Labs MetricFlow (dbt Semantic Layer)",
+    "description": "dbt Labs의 dbt Semantic Layer는 MetricFlow 엔진 기반의 headless semantic layer 솔루션으로, dbt 프로젝트 내 YAML 스펙으로 semantic model과 metrics를 중앙에서 정의해 일관된 지표를 제공합니다. 다양한 데이터 웨어하우스에서 재사용 가능한 벤더 중립적 SQL을 생성하며, 다운스트림 BI 도구와 통합되어 메트릭 불일치와 중복 코딩 문제를 해소합니다. 핵심 가치는 governed metrics 제공과 dbt 네이티브 통합을 통한 개발 효율성 및 거버넌스 강화입니다.",
+    "features": [
+      {
+        "name": "YAML 기반 semantic model 정의",
+        "detail": "dbt 모델 위에 entities와 measures를 YAML로 정의해 semantic graph 형태로 데이터 관계 및 메트릭을 모델링합니다."
+      },
+      {
+        "name": "동적 SQL 쿼리 생성",
+        "detail": "MetricFlow가 semantic graph를 빌드해 실행 시점에 최적화된 데이터웨어하우스별 SQL을 실시간 생성하며 join/필터 최적화 수행합니다."
+      },
+      {
+        "name": "복잡 메트릭스 지원",
+        "detail": "simple, ratio, derived 등 다양한 메트릭 타입을 지원하고 multi-model join과 derived metrics 같은 복잡 계산을 처리합니다."
+      },
+      {
+        "name": "API 및 툴 통합",
+        "detail": "JDBC 및 GraphQL API를 통해 Tableau, Hex 등 다운스트림 도구에서 drag-and-drop 방식으로 메트릭을 쿼리하고, compile 파라미터로 SQL을 확인할 수 있습니다."
+      },
+      {
+        "name": "벤더 중립성",
+        "detail": "Snowflake, BigQuery, Redshift, Databricks 등 여러 웨어하우스를 지원하며 dbt 프로젝트와 함께 이식 가능합니다."
+      },
+      {
+        "name": "쿼리 최적화",
+        "detail": "dataflow/semantic graph 기반으로 필터 푸시다운, 불필요한 join 제거 등 최적화를 수행하여 쿼리 효율을 높입니다."
+      },
+      {
+        "name": "테스트 및 CLI 통합",
+        "detail": "dbt CLI에서 MetricFlow 명령으로 메트릭 테스트 및 쿼리 실행을 지원합니다."
+      }
+    ],
+    "strengths": [
+      "벤더 중립적 유연성 - dbt 프로젝트 기반으로 작성된 메트릭은 웨어하우스 변경 시 이식성이 높아 lock-in을 줄임",
+      "복잡 메트릭스 처리 우위 - multi-hop join 및 derived metrics를 광범위하게 지원해 고급 비즈니스 지표 계산에 유리",
+      "개발 효율성 - dbt와 네이티브 통합으로 코드 재사용성이 높고 DRY 원칙 적용으로 운영 효율 개선",
+      "거버넌스 강화 - 중앙 정의된 metrics로 조직 전체 일관성 확보 및 lineage 추적 지원"
+    ],
+    "weaknesses": [
+      "Enterprise 전용 기능 - 풀 Semantic Layer 및 일부 동적 쿼리 기능은 dbt Cloud의 Enterprise 플랜에서만 제공되어 OSS만으로는 제한적",
+      "쿼리 시간 컴파일 지연 - 동적 SQL 생성으로 대규모/복잡 쿼리에서 컴파일 지연이 발생할 수 있어 pre-aggregated 방식보다 초기 응답이 느릴 수 있음",
+      "학습 곡선 - YAML 스펙과 MetricFlow 개념 학습 필요로 초보자에게 진입 장벽 존재"
+    ],
+    "use_cases": [
+      "dbt 기반 데이터 팀이 여러 BI 도구에 일관된 governed metrics를 제공해야 하는 경우",
+      "다중 웨어하우스 환경에서 벤더 중립적인 메트릭 정의 및 재사용이 필요한 조직",
+      "복잡한 derived metrics나 multi-model join을 통해 고급 분석 지표를 운영해야 하는 경우"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS",
+      "On-premise"
+    ],
+    "license_type": "오픈소스",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "$50~$500/월 또는 별도문의",
+      "pricing_model": "시트/사용량 기반 (확인필요)"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "데이터파이프라인",
+    "mad_category": "Analytics",
+    "mad_subcategory": "Headless / Embedded BI & Semantic Layer",
+    "support_korean": false,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_dbt_labs",
+    "name": "dbt Labs",
+    "description": "dbt Labs는 데이터 변환 및 분석 워크플로우를 위한 dbt 도구와 관련 제품을 개발하는 회사입니다."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Snowflake Semantic Views",
+        "comparison": "네이티브 성능과 밀접한 통합을 제공하지만 Snowflake에 종속되는 반면 MetricFlow는 multi-warehouse 벤더 중립성을 제공"
+      },
+      {
+        "name": "Databricks Metric Views",
+        "comparison": "Databricks 환경에 최적화된 성능을 제공하나 벤더 종속적이며 복잡한 multi-model join 지원 면에서 MetricFlow와 차이"
+      },
+      {
+        "name": "Cube.js",
+        "comparison": "JS 기반 headless BI 솔루션으로 접근성이 좋지만 dbt 통합 및 SQL 최적화 측면에서 MetricFlow보다 기능이 제한적일 수 있음"
+      }
+    ],
+    "complements": [
+      {
+        "name": "dbt Core",
+        "direction": "upstream",
+        "use_case": "모델링 및 메트릭 정의를 작성하는 기본 개발 환경으로 MetricFlow와 네이티브 통합"
+      },
+      {
+        "name": "Snowflake",
+        "direction": "downstream",
+        "use_case": "데이터웨어하우스로서 MetricFlow가 생성한 SQL을 실행하는 실행 환경"
+      },
+      {
+        "name": "Tableau",
+        "direction": "downstream",
+        "use_case": "JDBC/GraphQL을 통해 MetricFlow에서 제공하는 메트릭을 시각화하는 BI 도구"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_dbt_labs_metricflow_20251229_152449.json",
+    "converted_at": "2025-12-29T16:24:22.336944",
+    "original_collected_at": "2025-12-29T15:24:49.577226"
+  }
+}

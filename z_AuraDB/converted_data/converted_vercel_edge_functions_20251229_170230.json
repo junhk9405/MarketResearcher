@@ -1,0 +1,112 @@
+{
+  "solution": {
+    "id": "sol_vercel_edge_functions",
+    "name": "Vercel Edge Functions",
+    "description": "Vercel Edge Functions는 JavaScript, TypeScript 또는 WebAssembly로 작성된 서버리스 함수로 에지 네트워크에서 사용자에 가까운 지역에서 실행되는 컴퓨트 서비스를 제공한다. 전통적인 서버리스 대비 콜드 스타트가 없고 지연 시간이 낮아 글로벌 사용자 경험을 향상시키며 비용 효율적인 실행을 목표로 한다. V8 기반 경량 에지 런타임을 통해 동적 콘텐츠 개인화, A/B 테스트 등 실시간 작업을 지원하는 것이 핵심 가치다.",
+    "features": [
+      {
+        "name": "글로벌 에지 실행",
+        "detail": "사용자 요청에 가장 가까운 지역에서 자동 실행되어 지연 시간을 최소화하고 기본 글로벌 배포 및 지역 선호 지정 기능 제공."
+      },
+      {
+        "name": "가벼운 Edge Runtime",
+        "detail": "V8 엔진 기반의 경량 런타임으로 MicroVM/컨테이너 불필요, 콜드 스타트 없음 및 적은 리소스 사용."
+      },
+      {
+        "name": "캐시 후 실행 및 응답 캐싱",
+        "detail": "캐시 확인 후 함수 실행이 가능하며 응답 캐싱을 통해 성능 최적화 지원."
+      },
+      {
+        "name": "스트리밍 응답 지원",
+        "detail": "최대 25초 내 응답 시작을 보장하고 최대 300초까지 스트리밍 데이터 전송을 지원."
+      },
+      {
+        "name": "Web Standard API 중심 서브셋",
+        "detail": "fetch, Web Crypto 등 웹 표준 API 중심 제공으로 경량 런타임 유지, Node.js 전체 API는 지원하지 않음."
+      },
+      {
+        "name": "동시 연결 제한 관리",
+        "detail": "invocation당 최대 6개 오픈 연결을 허용하며 초과 시 큐잉 및 LRU 취소 메커니즘 적용."
+      },
+      {
+        "name": "지역 선호 설정",
+        "detail": "데이터 소스에 가까운 지역을 지정해 DB 의존 작업의 지연을 줄일 수 있음."
+      }
+    ],
+    "strengths": [
+      "초저지연 글로벌 컴퓨트 - 100개 이상의 에지 위치에서 10-50ms 응답 제공으로 전통 서버리스 대비 지연 우위.",
+      "Vercel 프로젝트 통합 용이 - Next.js 등 프레임워크와 네이티브 통합되어 배포 및 개발 워크플로우 간편.",
+      "비용 효율성 - 경량 런타임과 execution unit 기반 과금으로 서버리스 대비 저비용 운영 가능.",
+      "인스턴트 부팅 - V8 isolates로 매우 빠른 시작 시간 제공하여 개인화/실험 즉시 수행 가능."
+    ],
+    "weaknesses": [
+      "API 제한 - Node.js 전체 API 미지원(서브셋만 제공)으로 복잡한 서버 사이드 로직이나 기존 Node.js 의존 코드에 부적합.",
+      "연결/메모리 제약 - invocation당 6개 연결 및 128MB 메모리 한도로 인해 상태 유지나 대용량 처리에 제약.",
+      "대기 큐 타임아웃 - 15초 큐잉 및 LRU 취소로 고부하 상황에서 불안정성이 있을 수 있음."
+    ],
+    "use_cases": [
+      "A/B 테스트 및 피처 플래그를 위한 에지 라우팅 및 빠른 실험",
+      "인증/지역화 처리를 통한 지리 기반 사용자 경험 개선",
+      "개인화된 동적 콘텐츠 제공 (초기 응답 지연 최소화)"
+    ],
+    "deployment_type": [
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "무료~별도과금/월",
+      "pricing_model": "사용량"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Infrastructure",
+    "functional_role": "컨테이너런타임",
+    "mad_category": "Infrastructure - Integrate & Operate",
+    "mad_subcategory": "Compute",
+    "support_korean": false,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_vercel",
+    "name": "Vercel",
+    "description": "프론트엔드 배포와 퍼포먼스 최적화에 특화된 클라우드 플랫폼 제공 기업."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Cloudflare Workers",
+        "comparison": "유사한 에지 실행 기능과 콜드 스타트 없는 빠른 응답 제공하나 프론트엔드 프레임워크 통합 면에서는 Vercel이 더 강점."
+      },
+      {
+        "name": "AWS Lambda@Edge",
+        "comparison": "에지 컴퓨트 지원하지만 초기화 속도와 설정 복잡도에서 Vercel Edge Functions에 비해 불리."
+      }
+    ],
+    "complements": [
+      {
+        "name": "Next.js",
+        "direction": "parallel",
+        "use_case": "프론트엔드 앱 배포 및 Edge Functions와 네이티브 통합하여 서버리스 라우팅 및 렌더링 최적화."
+      },
+      {
+        "name": "Upstash",
+        "direction": "downstream",
+        "use_case": "에지에 가까운 Redis로 지연을 최소화한 데이터 저장 및 빠른 읽기/쓰기 연동."
+      },
+      {
+        "name": "Vercel Postgres",
+        "direction": "downstream",
+        "use_case": "지역 선호 설정된 Edge Functions와 로컬에 가까운 관계형 데이터 연동으로 지연 최소화."
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_vercel_edge_functions_20251229_150638.json",
+    "converted_at": "2025-12-29T17:02:30.946838",
+    "original_collected_at": "2025-12-29T15:06:38.859837"
+  }
+}

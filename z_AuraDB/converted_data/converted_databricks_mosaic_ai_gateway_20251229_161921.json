@@ -1,0 +1,109 @@
+{
+  "solution": {
+    "id": "sol_databricks_mosaic_ai_gateway",
+    "name": "Databricks Mosaic AI Gateway",
+    "description": "Databricks Mosaic AI Gateway는 애플리케이션과 다양한 AI 모델(외부 모델, Foundation 모델, 커스텀 모델) 사이에 위치한 중앙 집중식 프록시로, 단일 엔드포인트를 통해 모든 AI 요청을 라우팅하고 제어한다. GenAI PoC에서 프로덕션 전환 시 통합 오버헤드, 비용 폭증, 보안 취약점을 해결하며 거버넌스·모니터링·안정성을 제공한다. 핵심 가치는 AI 생태계 통합과 중앙화된 보안 및 비용 관리로 AI 채택을 가속화하는 것이다.",
+    "features": [
+      {
+        "name": "중앙화된 거버넌스 및 보안",
+        "detail": "엔드포인트별 세밀한 권한 설정 및 속도 제한(쿼리/분, 토큰/분), PII 마스킹·차단과 감사 로그 생성을 통한 데이터 보안 및 비용 통제."
+      },
+      {
+        "name": "통합 관찰성 및 비용 관리",
+        "detail": "모든 요청을 시스템 테이블에 로깅하여 사용자별 모델 사용량과 비용을 대시보드에서 추적하고, 페이로드 로깅으로 프롬프트와 응답 디버깅 지원."
+      },
+      {
+        "name": "생산 준비 성능 및 안정성",
+        "detail": "트래픽 스플리팅으로 A/B 테스트 지원(예: 90/10 배분)하고 폴백으로 API 실패 시 자동 라우팅하여 가동 중단 최소화."
+      },
+      {
+        "name": "다양한 모델 지원",
+        "detail": "OpenAI, Anthropic 등 외부 모델과 Databricks 호스팅 Foundation 모델, Unity Catalog에 등록된 커스텀 모델을 단일 엔드포인트로 통합."
+      },
+      {
+        "name": "사용량 추적 및 로깅",
+        "detail": "추론 테이블을 통한 요청/추적/피드백 로깅과 MLflow Tracing 연동으로 GenAI 애플리케이션 전체 관찰성 제공."
+      },
+      {
+        "name": "AI Guardrails",
+        "detail": "안전하지 않은 콘텐츠나 PII 자동 차단·마스킹 기능으로 데이터 유출 및 규정 준수 위험 완화."
+      }
+    ],
+    "strengths": [
+      "통합 오버헤드 최소화 - 단일 엔드포인트로 다중 모델 호출을 디커플링하여 애플리케이션 코드 단순화 및 개발 속도 향상.",
+      "Databricks 네이티브 통합 - Unity Catalog, Model Serving과의 원활한 연동으로 보안·거버넌스 일관성 및 실시간 대시보드 제공.",
+      "프로덕션급 신뢰성 - 폴백과 트래픽 스플리팅으로 고가용성 보장, AI Guardrails로 기업급 보안 제공.",
+      "확장성 - 대규모 엔터프라이즈 GenAI 트래픽을 처리할 수 있는 고성능 API 게이트웨이."
+    ],
+    "weaknesses": [
+      "제한적 기능 지원 - Mosaic AI 에이전트 및 일부 엔드포인트(Foundation Model pay-per-token, 커스텀 모델)에서 사용량 추적·AI Guardrails·폴백 미지원.",
+      "워크로드 제한 - 텍스트-to-이미지 및 배치 추론에서는 일부 기능이 제한적(사용량 추적만 지원).",
+      "미완전한 기능 상태 - 루트 최적화 모델 서빙 엔드포인트의 추론 테이블이 Public Preview로 안정성 미보장."
+    ],
+    "use_cases": [
+      "대기업용 엔터프라이즈급 GenAI 거버넌스 및 보안 관리 플랫폼",
+      "GenAI PoC를 프로덕션으로 전환하는 다중 LLM 통합 앱(비용·보안 관리, A/B 테스트 및 모니터링 필요 시)"
+    ],
+    "deployment_type": [
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "확인필요",
+      "pricing_model": "사용량 기반"
+    },
+    "target_company_size": [
+      "Enterprise"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "모델서빙",
+    "mad_category": "Machine Learning & Artificial Intelligence - Validate & Secure",
+    "mad_subcategory": "AI & Agent Governance",
+    "support_korean": "확인필요",
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_databricks",
+    "name": "Databricks",
+    "description": "데이터 엔지니어링, 데이터 사이언스 및 머신러닝 플랫폼을 제공하는 클라우드 기반 기업."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "LangChain LangServe",
+        "comparison": "모델 라우팅과 체이닝에 강점이 있으나 Databricks만큼의 네이티브 거버넌스와 Unity Catalog 통합은 약함(확인필요)."
+      },
+      {
+        "name": "Kong AI Gateway",
+        "comparison": "범용 API 게이트웨이로 트래픽 관리에 강하지만 GenAI 특화 Guardrails 및 비용 추적 기능은 부족할 수 있음(확인필요)."
+      },
+      {
+        "name": "AWS Bedrock Guardrails",
+        "comparison": "AWS 네이티브 보안 강점이 있으나 다중 벤더 모델 통합 및 Databricks 생태계 연동 측면에서는 열위(확인필요)."
+      }
+    ],
+    "complements": [
+      {
+        "name": "Unity Catalog",
+        "direction": "upstream",
+        "use_case": "모델 등록 및 거버넌스 연동으로 데이터·모델 메타데이터 일관성 제공"
+      },
+      {
+        "name": "MLflow Tracing",
+        "direction": "parallel",
+        "use_case": "GenAI 앱 전체 텔레메트리 및 품질 평가 연동"
+      },
+      {
+        "name": "Mosaic AI Model Serving",
+        "direction": "downstream",
+        "use_case": "모델 배포 및 엔드포인트 호스팅과 연계된 서빙 기능"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_databricks_mosaic_ai_gateway_20251229_145347.json",
+    "converted_at": "2025-12-29T16:19:21.210151",
+    "original_collected_at": "2025-12-29T14:53:47.856389"
+  }
+}

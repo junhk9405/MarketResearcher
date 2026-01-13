@@ -1,0 +1,120 @@
+{
+  "solution": {
+    "id": "sol_elastic_es_vector",
+    "name": "Elasticsearch Vector Search",
+    "description": "Elasticsearch의 벡터 검색 기능으로 텍스트, 이미지, 동영상, 오디오 등 다양한 모달리티를 벡터로 인코딩하여 시맨틱 검색 및 유사도 검색을 제공합니다. 키워드 기반 검색의 한계를 넘어 고성능 NLP, 추천 시스템 및 RAG 기반 생성형 AI 워크플로우에서 활용할 수 있습니다. 대규모 데이터 처리 시 밀리초 단위 응답속도와 하이브리드(키워드+벡터) 검색을 통해 빠르고 정확한 비즈니스 인사이트 도출을 목표로 합니다.",
+    "features": [
+      {
+        "name": "실시간 벡터 검색",
+        "detail": "밀리초 단위 응답으로 최대 4096차원 벡터에 대한 kNN 유사도 검색 지원."
+      },
+      {
+        "name": "하이브리드 검색",
+        "detail": "키워드 검색과 벡터 검색을 결합(RRF 및 Rerank 연계)하여 검색 정확도 향상."
+      },
+      {
+        "name": "벡터 양자화(Quantization)",
+        "detail": "메모리 사용량을 줄이면서 속도·정확도 유지 가능한 양자화 기법 및 고차원 벡터 최적화."
+      },
+      {
+        "name": "분산 클러스터 지원",
+        "detail": "수십억 개 벡터를 처리할 수 있는 확장성, CCS/CCR을 통한 클러스터 간 검색 및 복제 지원."
+      },
+      {
+        "name": "보안 및 프로덕션 기능",
+        "detail": "RBAC, SSO, 스냅샷 백업 등 운영·보안 기능으로 프로덕션 환경 지원."
+      },
+      {
+        "name": "모델 통합(ELSER)",
+        "detail": "Elastic Learned Sparse Encoder 통합으로 자체 희소 벡터 인코딩 및 효율적 압축 처리."
+      },
+      {
+        "name": "dense_vector 필드",
+        "detail": "문서에 벡터 저장 후 코사인 등 다양한 메트릭으로 검색 쿼리 가능."
+      }
+    ],
+    "strengths": [
+      "유연한 확장성 - 클러스터 기반 분산 처리로 대규모 데이터에 안정적이며 텍스트+벡터 하이브리드 검색으로 단일 플랫폼 통합 제공",
+      "프로덕션 준비도 높음 - 백업, 복제, 보안 기능이 내장되어 운영 환경에서 신뢰성 보장",
+      "생성형 AI 통합 용이 - RAG와 LLM 통합을 통해 생성형 AI 경험 및 검색 기반 컨텍스트 제공이 용이",
+      "오픈소스 기반 성능 - ELSER 등 자체 모델과 고압축 처리로 빠른 도입과 비용 효율성 확보"
+    ],
+    "weaknesses": [
+      "고차원 벡터 시 리소스 부하 - 4096차원 초과 또는 양자화 미적용 시 메모리 및 성능 저하 발생",
+      "전문 벡터 DB 대비 최적화 부족 - 순수 벡터 전용 DB보다 세부 튜닝과 설정이 필요하여 초대형 워크로드에서 약점",
+      "학습 데이터 및 파라미터 의존 - k 값 선택 및 데이터 전처리 등 운영자 전문지식 필요"
+    ],
+    "use_cases": [
+      "RAG 기반 챗봇 및 문서 검색",
+      "추천 시스템(시맨틱 유사도 기반)",
+      "멀티모달(텍스트/이미지/오디오) 검색",
+      "로그 및 이벤트 데이터와 결합한 시맨틱 검색"
+    ],
+    "deployment_type": [
+      "On-premise",
+      "Cloud",
+      "SaaS",
+      "Hybrid"
+    ],
+    "license_type": "오픈소스",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "$100~수만 달러/월 (확인필요)",
+      "pricing_model": "사용량 기반"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "벡터DB",
+    "mad_category": "Infrastructure - Store & Stream",
+    "mad_subcategory": "Vector Databases",
+    "support_korean": true,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_elastic",
+    "name": "Elastic",
+    "description": "분산 검색 및 분석 플랫폼인 Elasticsearch를 개발·제공하는 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Pinecone",
+        "comparison": "서버리스 벡터 DB로 설정이 간단하고 순수 벡터 워크로드에 최적화되어 있어 하이브리드 검색 지원이 약한 Elasticsearch에 비해 순수 벡터 성능에서 우위."
+      },
+      {
+        "name": "Milvus",
+        "comparison": "오픈소스 벡터 DB로 대규모 벡터 처리에 강점이 있으나 텍스트 검색 통합 측면에서는 Elasticsearch가 더 유리."
+      },
+      {
+        "name": "FAISS",
+        "comparison": "고속 kNN 라이브러리로 검색 성능은 우수하지만 배포·운영 및 통합 기능에서 Elasticsearch 대비 추가 작업 필요."
+      }
+    ],
+    "complements": [
+      {
+        "name": "Kubernetes",
+        "direction": "parallel",
+        "use_case": "클러스터 오케스트레이션 및 확장 관리로 Elasticsearch 배포와 운영 자동화"
+      },
+      {
+        "name": "Hugging Face",
+        "direction": "upstream",
+        "use_case": "임베딩 모델 제공 및 벡터 생성으로 Elasticsearch 벡터 인덱스에 입력"
+      },
+      {
+        "name": "Logstash",
+        "direction": "upstream",
+        "use_case": "데이터 수집 및 전처리 파이프라인으로 실시간 인제스트 지원"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_elastic_es_vector_20251229_154708.json",
+    "converted_at": "2025-12-29T16:26:39.781685",
+    "original_collected_at": "2025-12-29T15:47:08.044673"
+  }
+}

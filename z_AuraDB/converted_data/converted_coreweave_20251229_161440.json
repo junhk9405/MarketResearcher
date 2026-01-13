@@ -1,0 +1,113 @@
+{
+  "solution": {
+    "id": "sol_coreweave_cloud",
+    "name": "CoreWeave GPU Cloud Platform (CoreWeave Cloud)",
+    "description": "CoreWeave는 AI 전용 GPU 클라우드 플랫폼으로 최신 NVIDIA GPU를 온디맨드 방식으로 제공하여 AI 훈련·추론 및 HPC 워크로드의 프로비저닝 지연을 제거합니다. Kubernetes 네이티브 베어메탈 인프라와 자동 프로비저닝을 통해 대규모 GPU 클러스터를 즉시 스핀업하고 대용량 데이터셋 처리를 최적화합니다. 핵심 가치는 최고 성능 GPU 접근성, 비용 효율성, 높은 가용성(99.9% 업타임)으로 AI 개발 속도를 가속화하는 것입니다.",
+    "features": [
+      {
+        "name": "최신 NVIDIA GPU 온디맨드 액세스",
+        "detail": "GB200 NVL72, B200, H100, H200, RTX PRO 6000 Blackwell 등 최신 GPU를 즉시 프로비저닝하여 AI 훈련 및 추론 지연 최소화"
+      },
+      {
+        "name": "Kubernetes 네이티브 베어메탈 인프라",
+        "detail": "Kubernetes 기반의 자동 프로비저닝과 컨테이너 런타임 지원으로 TensorFlow, PyTorch, JAX 등 프레임워크 호환 및 수천 GPU 클러스터 스케일 지원"
+      },
+      {
+        "name": "대규모 스토리지 및 고성능 네트워킹",
+        "detail": "엑사바이트급 데이터셋 처리를 위한 NVMe 스토리지 및 100Gbps 네트워킹으로 I/O 병목 최소화 및 높은 가용성 제공"
+      },
+      {
+        "name": "실시간 모니터링 및 운영관리",
+        "detail": "컴퓨트/스토리지/네트워크 메트릭 실시간 추적과 AI 기반 분석으로 워크로드 효율성 및 클러스터 헬스 관리"
+      },
+      {
+        "name": "자동 스케일링 및 비용 최적화",
+        "detail": "필요 자원만 할당하는 자동 스케일링과 On-Demand/Spot/Reserved 옵션으로 비용 절감 및 성능 최적화"
+      },
+      {
+        "name": "API 및 대시보드",
+        "detail": "직관적 콘솔과 프로그래매틱 API를 통해 GPU/CPU/메모리 자원 제어 및 컨테이너화 워크로드 배포 지원"
+      }
+    ],
+    "strengths": [
+      "AI 특화 GPU 우선 아키텍처 - 최신 NVIDIA GPU에 조기 접근 가능하며 AI 워크로드에 맞춘 프로비저닝 속도와 비용 경쟁력 보유",
+      "높은 성능 벤치마크 - GPU 클러스터 성능 평가에서 상위 등급을 기록하며 모델 다운로드 및 처리 속도 개선",
+      "스케일링 및 신뢰성 - 대규모 GPU 클러스터 지원과 99.9% 업타임으로 엔터프라이즈급 안정성 제공",
+      "개발자 친화성 - Kubernetes 호환 및 사전 구성 환경으로 빠른 배포와 운영 부담 경감"
+    ],
+    "weaknesses": [
+      "범용성 부족 - AI/HPC/VFX 등 고성능 워크로드에 특화되어 일반적인 클라우드 워크로드에는 비효율적일 수 있음",
+      "가격 투명성 낮음 - 공개 가격 미제공으로 초기 견적 및 비용 예측이 어려움",
+      "무료 티어 없음 - 무료/프리 티어가 없어 초기 테스트나 소규모 스타트업에 부담"
+    ],
+    "use_cases": [
+      "대규모 LLM 모델의 훈련 및 추론",
+      "VFX 렌더링 및 고성능 그래픽 작업",
+      "과학 컴퓨팅 및 시뮬레이션 워크로드",
+      "멀티모달 AI 모델의 대규모 배포 및 실험"
+    ],
+    "deployment_type": [
+      "Cloud"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": false,
+      "price_range": "별도문의",
+      "pricing_model": "사용량"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Infrastructure",
+    "functional_role": "GPU서버",
+    "mad_category": "Machine Learning & Artificial Intelligence - Run & Deploy",
+    "mad_subcategory": "GPU Cloud / Deployment Infra",
+    "support_korean": false,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_coreweave",
+    "name": "CoreWeave",
+    "description": "AI 전용 GPU 클라우드 인프라를 제공하는 클라우드 서비스 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "AWS EC2",
+        "comparison": "범용 클라우드로 GPU 최적화 면에서 CoreWeave보다 프로비저닝 속도와 비용 효율성에서 열위"
+      },
+      {
+        "name": "Microsoft Azure Virtual Machines",
+        "comparison": "엔터프라이즈 기능은 강하나 AI 특화 GPU 액세스와 프로비저닝 속도에서 CoreWeave 대비 불리"
+      },
+      {
+        "name": "Google Cloud Platform (GCP)",
+        "comparison": "풍부한 AI 도구를 제공하나 GPU 스케일링 유연성과 Kubernetes 네이티브 경험에서 CoreWeave와 차별화"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Kubernetes",
+        "direction": "parallel",
+        "use_case": "컨테이너 오케스트레이션 및 대규모 GPU 워크로드 관리"
+      },
+      {
+        "name": "NVIDIA CUDA",
+        "direction": "upstream",
+        "use_case": "GPU 가속 컴퓨팅 라이브러리 연동으로 모델 성능 최적화"
+      },
+      {
+        "name": "TensorFlow/PyTorch",
+        "direction": "downstream",
+        "use_case": "AI 모델 훈련 및 추론 프레임워크로서 CoreWeave 인프라에서 실행"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_coreweave_20251229_152201.json",
+    "converted_at": "2025-12-29T16:14:40.840041",
+    "original_collected_at": "2025-12-29T15:22:01.919667"
+  }
+}

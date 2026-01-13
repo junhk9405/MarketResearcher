@@ -1,0 +1,117 @@
+{
+  "solution": {
+    "id": "sol_stripe_radar",
+    "name": "Stripe Radar",
+    "description": "Stripe Radar는 Stripe 결제 플랫폼에 통합된 AI 기반 실시간 온라인 결제 사기 탐지·방지 솔루션으로, 각 결제에 대해 사기 위험 점수를 산출해 자동 차단 또는 추가 인증(3D Secure) 등을 적용한다. Stripe 네트워크 전역의 방대한 거래 데이터와 수백 개의 특성을 활용한 적응형 머신러닝으로 신규·소규모 가맹점도 고급 사기 방지 역량을 얻을 수 있다. 별도 머신러닝 구축 없이 규칙 엔진·블록/허용 리스트·리스크 인사이트를 통해 리스크 정책을 조정하고 운영 워크플로를 구성할 수 있다. 이를 통해 거짓 양성·거짓 음성을 줄여 승인율을 높이고 차지백·분쟁 처리 비용을 감소시키는 것이 핵심 가치다.",
+    "features": [
+      {
+        "name": "AI 기반 실시간 사기 탐지",
+        "detail": "네트워크 전역의 거래 데이터를 활용한 적응형 머신러닝이 수백 개의 신호(feature)를 분석해 각 거래의 사기 위험 점수를 산출하고 실시간(목표 ~100ms)으로 승인/차단 결정을 제공한다."
+      },
+      {
+        "name": "커스텀 규칙 엔진",
+        "detail": "대시보드에서 코드 변경 없이 조건 기반 규칙(예: 특정 국가+고액+신규 고객)을 작성해 자동 차단·플래그·3D Secure 적용 여부를 정의하고 테스트할 수 있다."
+      },
+      {
+        "name": "리스크 인사이트 및 설명 가능한 ML",
+        "detail": "각 결제에 기여한 신호를 시각화해 운영팀이 차단 사유를 이해하고 허용 예외나 데이터 품질 개선 조치를 설계할 수 있게 한다."
+      },
+      {
+        "name": "블록 리스트 / 허용 리스트 관리",
+        "detail": "이메일·카드·IP·고객ID·메타데이터 등을 블랙리스트/화이트리스트로 관리해 반복적 사기 접근을 차단하거나 오탐을 줄인다."
+      },
+      {
+        "name": "Adaptive 3D Secure 연동",
+        "detail": "거래 위험도에 따라 동적으로 3DS 인증을 적용해 보안과 전환율을 균형 있게 관리하고 Stripe 결제 플로우에 직접 통합한다."
+      },
+      {
+        "name": "실시간 모니터링 및 리뷰 워크플로",
+        "detail": "대시보드에서 잠재적 사기 거래를 실시간 모니터링하고 자동 알림·플래그 및 리뷰 툴로 운영팀의 신속한 대응을 지원한다."
+      },
+      {
+        "name": "Radar for Platforms",
+        "detail": "플랫폼/마켓플레이스용으로 입점 상점·판매자 단위의 리스크 점수를 제공해 플랫폼 차원의 리스크 관리를 가능하게 한다."
+      }
+    ],
+    "strengths": [
+      "글로벌 네트워크 기반 데이터 스케일 - 수백만 글로벌 기업의 거래 데이터에 기반해 개별 머천트가 단독으로 얻기 어려운 통계적 우위를 제공",
+      "Stripe 결제와의 깊은 통합 및 낮은 통합 비용 - Stripe Payments 사용 시 즉시 활성화 가능하며 3DS·분쟁 처리 등과 긴밀히 연동",
+      "높은 성능과 낮은 레이턴시 - 100ms 이내 의사결정을 목표로 하는 인프라와 모델로 결제 UX를 해치지 않으면서 실시간 평가 수행",
+      "운영팀 친화적 도구 세트 - 규칙 엔진·리스크 인사이트·리스트 관리·리뷰 워크플로 등 비개발자도 사용 가능한 UI 제공"
+    ],
+    "weaknesses": [
+      "Stripe 결제 의존성 - Stripe 외 다른 PSP나 온프레미스 결제 채널에 직접 적용하기 어렵고 멀티 PSP 전략에는 제약",
+      "모델 내부 구조 불투명성 - 근본적인 모델 가중치/구조는 공개되지 않아 자체 모델 미세조정이 필요한 대형 기관에는 제약",
+      "정가·단가의 복잡성 및 지역별 차이 - 거래당 과금 구조로 대규모 트랜잭션 사업자는 비용 예측·최적화 필요"
+    ],
+    "use_cases": [
+      "온라인 쇼핑몰, 구독형 서비스, 디지털 콘텐츠 판매 등 카드-불출석(CNP) 결제가 중심인 서비스",
+      "마켓플레이스 및 SaaS 플랫폼의 입점 상점·거래에 대한 통합 리스크 관리(Radar for Platforms)",
+      "빠른 온보딩과 글로벌 확장이 필요한 핀테크/플랫폼 비즈니스의 계정·거래 리스크 통합 관리"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "확인필요",
+      "pricing_model": "사용량"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "보안",
+    "mad_category": "Applications - Enterprise",
+    "mad_subcategory": "FinOps & Risk",
+    "support_korean": "확인필요",
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_stripe",
+    "name": "Stripe, Inc.",
+    "description": "온라인 결제 인프라와 관련 서비스를 제공하는 글로벌 핀테크 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Riskified",
+        "comparison": "전자상거래 특화 승인 보증 모델과 강력한 ML 기반 탐지를 제공하며, PSP 비종속적 연동을 강점으로 Radar의 Stripe 네이티브 통합성과 대조됨"
+      },
+      {
+        "name": "Forter",
+        "comparison": "멀티 PSP·채널을 통합 관리하고 엔터프라이즈 맞춤형 프로젝트에 강점이 있어 Radar의 Stripe 결제 네이티브 통합성과 비교되는 경쟁자"
+      },
+      {
+        "name": "Adyen RevenueProtect",
+        "comparison": "Adyen 결제 플랫폼 내 네이티브 사기 방지 도구로, Stripe Radar와 유사하게 자체 생태계 내 통합 솔루션 역할을 함 (세부 기능·가격은 확인필요)"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Stripe Payments",
+        "direction": "upstream",
+        "use_case": "결제 인프라 연동 - Radar는 Stripe Payments/Checkout과 직접 통합되어 사기 방지·결제·청구·분쟁 처리의 원스톱 구성을 지원"
+      },
+      {
+        "name": "Stripe Data Pipeline",
+        "direction": "downstream",
+        "use_case": "데이터 웨어하우스 동기화 - Radar의 리스크 데이터와 탐지 결과를 BigQuery/Snowflake 등으로 동기화해 고급 분석 및 자체 모델링에 활용"
+      },
+      {
+        "name": "Splunk",
+        "direction": "parallel",
+        "use_case": "보안 관제 연계 - Radar 알림·로그를 SIEM/보안 분석 플랫폼에 통합해 계정 탈취·봇 공격 등 다른 보안 이벤트와 함께 모니터링 (연동 범위 확인필요)"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_stripe_radar_20251229_152023.json",
+    "converted_at": "2025-12-29T16:59:31.572985",
+    "original_collected_at": "2025-12-29T15:20:23.918372"
+  }
+}

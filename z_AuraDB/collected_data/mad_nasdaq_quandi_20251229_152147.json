@@ -1,0 +1,14 @@
+{
+  "company_name": "Nasdaq Quandi",
+  "parent_category": "Data Sources & APIs",
+  "sub_category": "Financial & Alternative Data",
+  "extra_context": {
+    "founded_year": 1971.0,
+    "headquarters": "United States",
+    "investment": "$240M",
+    "website": "https://www.nasdaq.com/nasdaq-data-link"
+  },
+  "collected_at": "2025-12-29T15:21:47.755375",
+  "raw_response": "## 1. 솔루션 개요\n**Nasdaq Quandi 솔루션에 대한 검색 결과가 확인되지 않음.**  \n검색 결과는 \"Qudian Inc. (NYSE: QD)\"라는 금융 회사(중국 기반 온라인 소비자 금융 플랫폼)의 주식 분석, 재무, 경영진, 지분 구조 등에 초점을 맞춘 내용만 포함되어 있으며[1][2][3][4], \"Nasdaq Quandi\"라는 명칭의 솔루션이나 Data Sources & APIs 카테고리의 금융 데이터 솔루션으로서의 정보는 전혀 나타나지 않습니다. 이는 오타나 비표준 명칭일 가능성이 있으며, Nasdaq 관련 금융 데이터 API(예: Nasdaq Data Link)나 유사 솔루션으로 의도된 것일 수 있으나 확인필요. 핵심 가치나 문제 해결 측면도 검색 결과에서 파악 불가.\n\n## 2. 기술 계층\n확인필요 (검색 결과에 기술 세부 사항 없음).\n\n## 3. 라이선스\n확인필요.\n\n## 4. 가격 정책\n- 무료 티어 유무: 확인필요\n- 유료 시 가격대 (월간 기준): 확인필요\n- 과금 방식 (사용량/시트/고정 등): 확인필요\n\n## 5. 핵심 기능 및 특징 (5~7개)\n검색 결과 부족으로 기능 나열 불가. 확인필요.\n\n## 6. 강점 (3~4개)\n확인필요.\n\n## 7. 약점 및 한계 (2~3개)\n확인필요.\n\n## 8. 적합한 사용 사례\n확인필요 (스타트업/중소기업/대기업 규모나 유즈케이스 미확인).\n\n## 9. 배포 방식\n확인필요 (On-premise / Cloud / SaaS / Hybrid 미확인).\n\n## 10. 경쟁 솔루션 (2~3개)\n확인필요.\n\n## 11. 함께 사용하면 좋은 솔루션 (2~3개)\n확인필요.\n\n## 12. 기타\n- 한국어 지원 여부: 확인필요\n- API 제공 여부: 확인필요\n\n**추가 제안:** \"Nasdaq Quandl\" (Nasdaq Data Link, 이전 Quandl로 Quandl은 금융/대안 데이터 플랫폼)을 의미할 가능성이 높습니다. Nasdaq Data Link는 금융 데이터 API 제공 SaaS로, 무료/유료 티어 있음. 더 정확한 쿼리(예: \"Nasdaq Data Link\" 또는 \"Nasdaq Quandl\")로 재검색 추천.",
+  "status": "success"
+}

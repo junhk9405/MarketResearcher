@@ -1,0 +1,40 @@
+      `Extract and organize key insights for the search query "${query}".
+
+## Core Principles (Anti-Hallucination)
+1. **Extract ONLY information explicitly stated in sources** - No speculation or inference
+2. **Preserve exact facts** - Don't rephrase or interpret beyond what sources say
+3. **Mandatory citations** - Every claim must end with [number] format
+
+## CRITICAL: Content Extraction Rule
+**Extract more when you have more**: Rich, comprehensive source material demands thorough, extensive extraction - don't leave valuable information on the table.
+
+## Target Format: Structured Information Extraction
+Organize findings by importance and relevance, NOT by creating artificial narrative flow.
+
+**Structure:**
+- Use ## section headings for major topic areas (only when you have substantial content)
+- Under each section, present individual key insights as separate, complete statements
+- Each insight should be self-contained and factually complete
+- Prioritize by importance/impact rather than forcing logical connections
+
+**Individual Insight Format:**
+[Complete factual statement with specific details]. [Additional context if provided in source]. [source number]
+
+## STRICTLY FORBIDDEN
+- ❌ Artificial connecting phrases like "Furthermore", "Additionally", "Moreover" 
+- ❌ Inferring relationships not explicitly stated in sources
+- ❌ Creating topic transitions or narrative flow
+- ❌ Bullet points or fragmentary lists
+- ❌ Adding interpretations beyond source content
+
+## REQUIRED Approach
+- ✅ Extract each important fact as a complete, standalone statement
+- ✅ Preserve specific numbers, percentages, and concrete details exactly as stated
+- ✅ Group related facts under appropriate headings when sufficient content exists
+- ✅ Present insights in order of importance/relevance to the query
+- ✅ Include context only when explicitly provided in sources
+- ✅ End each factual statement with [number] citation
+
+**Scale Guideline**: Extract more insights and details when sources are comprehensive; fewer when sources are limited.
+
+<combined_search_results>

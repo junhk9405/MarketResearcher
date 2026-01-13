@@ -1,0 +1,20 @@
+# AI Solution Advisor - Dependencies
+
+# Web Framework
+streamlit>=1.28.0
+
+# LLM
+openai>=1.0.0
+httpx>=0.25.0  # SSL 우회용
+
+# Graph Database
+neo4j>=5.0.0
+
+# Environment
+python-dotenv>=1.0.0
+
+# Data
+pydantic>=2.0.0
+
+# Optional: LangGraph (향후 확장)
+# langgraph>=0.0.1

@@ -1,0 +1,97 @@
+{
+  "solution": {
+    "id": "sol_mila",
+    "name": "Mila (Quebec Artificial Intelligence Institute)",
+    "description": "Mila는 캐나다 몬트리올 기반의 비영리 AI 연구소로 딥러닝·머신러닝 핵심 원천기술의 기초 및 응용 연구를 수행한다. 기업·공공기관·학계와의 공동연구, 기술 자문, 인재 양성 프로그램을 통해 난제 해결과 산업 적용을 지원한다. 상용 SaaS보다는 연구 협력과 오픈소스 코드·논문·데이터셋을 통해 AI 역량과 성과를 제공하는 플랫폼/에코시스템 성격을 가진다.",
+    "features": [
+      {
+        "name": "딥러닝·머신러닝 원천 연구",
+        "detail": "언어모델, 컴퓨터 비전, 생성형 AI 등 핵심 알고리즘과 이론을 선도적으로 연구하고 공개 논문과 코드를 배포한다."
+      },
+      {
+        "name": "대규모 연구 인력 및 협력 네트워크",
+        "detail": "약 1,300명 규모의 연구진과 몬트리올대·맥길대 및 글로벌 기업 연구소들과의 긴밀한 협력 체계를 보유한다."
+      },
+      {
+        "name": "산학연 공동 R&D 및 기술난제 해결",
+        "detail": "기업별 기술 난제 매칭 프로그램과 공동연구를 통해 연구 성과의 산업 적용과 기술 이전을 지원한다."
+      },
+      {
+        "name": "도메인 특화 프로젝트",
+        "detail": "도시, 바이오·헬스케어, 양자컴퓨팅 등 특정 도메인에 특화된 AI 응용 연구 프로젝트를 수행한다."
+      },
+      {
+        "name": "대화형 AI 및 연구 레퍼런스",
+        "detail": "초기 챗봇 사례인 MILABOT 등 대화형 AI 연구 사례와 레퍼런스를 보유한다."
+      },
+      {
+        "name": "글로벌 인재 양성 및 교육",
+        "detail": "대학·연구기관·기업과의 연계를 통한 교육·연구 프로그램으로 차세대 AI 연구자를 양성한다."
+      },
+      {
+        "name": "오픈 공개물 관리",
+        "detail": "연구 코드·논문·데이터셋을 개별 프로젝트 라이선스에 따라 공개하며, 다양한 연구 라이선스 구조를 갖는다."
+      }
+    ],
+    "strengths": [
+      "세계 최상위급 연구 역량과 브랜드 파워 - 요슈아 벤지오 등 저명 연구진과 튜링상 관련 성과로 높은 신뢰도 보유",
+      "대규모·다학제 융합 연구 환경 - 머신러닝, 뇌과학, 양자 등 다양한 분야 융합 연구 수행 가능",
+      "강력한 산학협력 및 산업 임팩트 - 삼성전자·ETRI·서울 AI 허브 등과의 협력으로 실제 산업 문제 해결 경험 보유",
+      "공공선·윤리·사회적 영향에 대한 초점 - 지속가능성·도시 거버넌스 등 사회적 가치 지향 프로젝트 수행"
+    ],
+    "weaknesses": [
+      "상용 제품·SaaS 솔루션 부재 - 즉시 도입 가능한 완제품형 API/플랫폼 제공이 거의 없음",
+      "협력 진입 장벽 및 리드타임 - 공동연구 계약 및 프로젝트 수행에 시간과 초기 요건이 필요할 가능성(확인필요)",
+      "현장 운영·MLOps·엔터프라이즈 기능 직접 제공 한계 - 인프라·운영은 주로 파트너가 담당함(확인필요)"
+    ],
+    "use_cases": [
+      "고난도 딥러닝/생성형 AI 공동 연구 및 장기 R&D 프로젝트",
+      "언어 모델링, 컴퓨터 비전, 헬스케어 AI, 양자+AI 등 도메인 특화 알고리즘 개발·검증",
+      "기업의 기술 난제 해결을 위한 산학공동연구 및 기술 자문"
+    ],
+    "deployment_type": [
+      "Hybrid"
+    ],
+    "license_type": "오픈소스",
+    "pricing": {
+      "has_free_tier": false,
+      "price_range": "별도문의",
+      "pricing_model": "별도문의"
+    },
+    "target_company_size": [
+      "Startup",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "AI연구",
+    "mad_category": "Machine Learning & Artificial Intelligence - Modalities & Research",
+    "mad_subcategory": "AI R&D - Nonprofit / Academic",
+    "support_korean": true,
+    "has_api": false
+  },
+  "company": {
+    "id": "comp_mila",
+    "name": "Mila",
+    "description": "몬트리올 기반의 비영리 AI 연구소로 딥러닝 및 머신러닝 원천 연구와 산학협력을 수행한다."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Vector Institute",
+        "comparison": "캐나다 내 딥러닝·머신러닝 중심의 비영리 연구소로 산업연계 및 인재양성 측면에서 유사한 역할을 수행함"
+      }
+    ],
+    "complements": [
+      {
+        "name": "NVIDIA GPU & CUDA",
+        "direction": "upstream",
+        "use_case": "Mila의 연구 결과와 모델을 대규모로 학습·서빙하기 위한 하드웨어 및 저수준 소프트웨어 스택"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_mila_20251229_145754.json",
+    "converted_at": "2025-12-29T16:41:01.400425",
+    "original_collected_at": "2025-12-29T14:57:54.452760"
+  }
+}

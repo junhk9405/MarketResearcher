@@ -1,0 +1,116 @@
+{
+  "solution": {
+    "id": "sol_open_webui",
+    "name": "Open WebUI",
+    "description": "Open WebUI는 로컬 또는 자체 서버에서 실행되는 오픈소스 LLM을 웹 기반 인터페이스로 제공하는 도구입니다. 사용자들이 ChatGPT 유사 UI/UX로 멀티 사용자 환경에서 동시에 접근하고 상호작용할 수 있도록 지원하며, Ollama 등 로컬 런타임과 OpenAI 등 외부 API를 병행해 사용할 수 있습니다. 데이터 보안과 비용 효율성을 강조하며, 로컬 환경에서 맞춤형 AI 서비스 구축과 협업을 간편하게 합니다.",
+    "features": [
+      {
+        "name": "백엔드 연동 (Ollama/OpenAI 등)",
+        "detail": "Ollama를 통한 로컬 모델 실행과 OpenAI API 키를 이용한 외부 모델 병행 사용을 지원해 모델 비교 및 혼합 운용이 가능하다."
+      },
+      {
+        "name": "RAG 및 문서 업로드",
+        "detail": "문서 업로드 후 검색 증강 생성(RAG)을 통해 지식 기반 대화와 문서 질의응답 워크플로우를 구현할 수 있다."
+      },
+      {
+        "name": "다중 모델 동시 비교",
+        "detail": "여러 LLM을 동시에 상호작용시키고 개요(Overview) 기능으로 병렬 비교해 최적 응답을 선택할 수 있다."
+      },
+      {
+        "name": "역할 기반 접근 제어(RBAC)",
+        "detail": "사용자 역할·권한 설정과 LDAP 인증 등을 통해 안전한 멀티 사용자 협업 환경을 제공한다."
+      },
+      {
+        "name": "멀티모달 및 이미지 생성 연동",
+        "detail": "AUTOMATIC1111, ComfyUI, DALL-E 등과 연동해 이미지 생성 및 문서·이미지 인식 기능을 지원한다."
+      },
+      {
+        "name": "웹 브라우징 및 함수 호출",
+        "detail": "URL 입력으로 웹 콘텐츠를 통합하거나 네이티브 Python 함수 호출로 LLM의 기능을 확장할 수 있다."
+      },
+      {
+        "name": "프롬프트 라이브러리 및 커스텀 에이전트",
+        "detail": "프롬프트 관리와 사용자 정의 캐릭터/에이전트 생성 기능으로 맞춤형 워크플로우를 구성할 수 있다."
+      }
+    ],
+    "strengths": [
+      "로컬 실행 최적화 - 인터넷 연결 없이 데이터 보안 유지 및 비용 절감, 서비스 투명성 확보",
+      "쉬운 설치·확장성 - Docker·Kubernetes 지원으로 다양한 OS에서 설치 및 확장 용이",
+      "멀티 백엔드·모델 지원 - Ollama, OpenAI 등 광범위한 백엔드 연동으로 유연한 모델 선택 가능",
+      "엔터프라이즈급 협업 기능 - RBAC 및 프롬프트 관리 등으로 조직 내 협업에 적합"
+    ],
+    "weaknesses": [
+      "로컬 하드웨어 의존 - 고성능 GPU 필요로 저사양 환경에서 성능 저하 및 스케일링 제약",
+      "초보자 설정 복잡 - Docker/Ollama 등 초기 설치에 기술 지식 요구, 문서화 부족 시 문제 발생 가능",
+      "확인필요 - 대규모 트래픽 환경에서의 안정성(로드 밸런싱) 제한 가능"
+    ],
+    "use_cases": [
+      "스타트업/중소기업의 내부 AI 챗봇 및 지식관리 시스템 구축",
+      "개인 또는 연구 환경에서 Ollama 기반 무료 GPT 대체 및 모델 비교 실험",
+      "기업 내부 RAG 기반 문서 검색·협업 도구 및 개발자용 자동화·에이전트 제작"
+    ],
+    "deployment_type": [
+      "On-premise"
+    ],
+    "license_type": "오픈소스",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "",
+      "pricing_model": "없음 (로컬 실행 기반, 오픈소스)"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "문서AI",
+    "mad_category": "Machine Learning & Artificial Intelligence - Build",
+    "mad_subcategory": "Local / On-Device LLM Runtimes",
+    "support_korean": true,
+    "has_api": true
+  },
+  "company": {
+    "id": "",
+    "name": "",
+    "description": ""
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "LM Studio",
+        "comparison": "로컬 LLM 관리 UI로 모델 관리 기능은 강하나 Open WebUI보다 웹 멀티 사용자·RAG 기능은 약함"
+      },
+      {
+        "name": "Ollama Web UI",
+        "comparison": "Ollama 전용 간단 UI로 기본적인 모델 사용에는 적합하지만 Open WebUI만큼 다양한 API 연동·RBAC·멀티모달 기능은 부족함"
+      },
+      {
+        "name": "Chainlit",
+        "comparison": "Python 기반 LLM 앱 빌더로 웹 UI 특화지만 Open WebUI의 엔터프라이즈급 협업 및 RAG 기능 대비 열위"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Ollama",
+        "direction": "downstream",
+        "use_case": "로컬 LLM 런타임 연동으로 모델 실행 백엔드 제공"
+      },
+      {
+        "name": "Docker",
+        "direction": "upstream",
+        "use_case": "컨테이너화된 배포로 간편한 설치 및 환경 통제"
+      },
+      {
+        "name": "Kubernetes",
+        "direction": "upstream",
+        "use_case": "대규모 클러스터 배포 및 스케일링 지원"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_open_webui_20251229_152917.json",
+    "converted_at": "2025-12-29T16:49:38.505105",
+    "original_collected_at": "2025-12-29T15:29:17.463249"
+  }
+}

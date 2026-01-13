@@ -1,0 +1,114 @@
+{
+  "solution": {
+    "id": "sol_meta_mtia_v2",
+    "name": "Meta MTIA v2",
+    "description": "MTIA v2는 Meta가 설계한 커스텀 AI 추론 가속기(ASIC)로, 페이스북·인스타그램 등의 추천·랭킹·광고 모델을 고효율로 실행하도록 최적화되어 대규모 추론 인프라의 TCO 절감과 응답 지연시간 개선을 목표로 합니다. 1세대 대비 컴퓨팅 성능 및 메모리 대역폭이 크게 개선되어 추천 워크로드에서 내부 테스트 기준 최대 3배 성능 향상을 달성했습니다. HBM 대신 대용량 온칩 SRAM과 LPDDR5를 결합한 메모리 아키텍처 및 5nm 공정·90W TDP 설계를 통해 전력·비용 효율을 높인 것이 핵심 가치입니다.",
+    "features": [
+      {
+        "name": "추천·랭킹·광고 모델 특화 추론 가속",
+        "detail": "Meta 서비스(피드·릴스·광고 등)의 추천·랭킹 워크로드를 대상으로 고효율 추론을 제공하도록 설계됨."
+      },
+      {
+        "name": "1세대 대비 약 3배 성능 향상",
+        "detail": "Meta 내부 테스트에서 대표 모델 기준 MTIA v1 대비 최대 3배 성능, 컴퓨팅·메모리 대역폭 2배 이상 개선."
+      },
+      {
+        "name": "5nm 공정·90W TDP·1.35GHz 클럭",
+        "detail": "TSMC 5nm 공정으로 제조되며 1.35GHz 동작과 약 90W TDP로 높은 에너지 효율 지향."
+      },
+      {
+        "name": "SRAM + LPDDR5 메모리 아키텍처",
+        "detail": "고가의 HBM 대신 온칩 대용량 SRAM과 LPDDR5 외부 메모리를 결합하여 임베딩·피처 처리에 최적화."
+      },
+      {
+        "name": "8×8 Processing Element(PE) 아키텍처 및 향상된 NoC",
+        "detail": "8×8 PE 구조와 개선된 Network-on-Chip으로 병렬 연산 및 PE 간 통신 지연 최소화."
+      },
+      {
+        "name": "PCIe Gen5 인터페이스 및 랙 확장성",
+        "detail": "8× PCIe Gen5 링크로 호스트와 연결되며, 최대 72개 가속기를 랙으로 묶어 대형 가속기처럼 운용 가능."
+      },
+      {
+        "name": "Meta AI 인프라와의 긴밀한 통합",
+        "detail": "PyTorch 기반 내부 스택 및 Meta의 추천 시스템과 통합되어 실제 서비스에 투입되어 운영 중."
+      }
+    ],
+    "strengths": [
+      "Meta 워크로드 최적화 - Meta 특화 ASIC으로 추천·랭킹 모델에서 GPU 대비 우수한 성능·지연시간·TCO 제공",
+      "비용 효율성 - HBM 대신 SRAM 중심 구조와 비교적 낮은 칩 원가(분석 기준)로 운영비 절감 가능",
+      "메모리·대역폭 확장 - SRAM·LPDDR5 용량 및 대역폭을 확대하여 대규모 임베딩 처리에 유리",
+      "전력 효율성 - 5nm 공정, 90W TDP, 맞춤형 NoC로 대규모 데이터센터의 전력·냉각 비용 절감에 기여"
+    ],
+    "weaknesses": [
+      "Meta 내부 전용 - 외부 고객 구매나 클라우드 제공이 불가능하여 일반 기업 도입 불가",
+      "범용성 제한 - 추천/랭킹 중심 아키텍처로 LLM 학습/범용 워크로드에서는 유연성 부족",
+      "생태계·툴 체인 공개 부족 - 공개 SDK/개발 생태계가 없어 외부 연동이 제한적"
+    ],
+    "use_cases": [
+      "대규모 사용자 행동 데이터를 활용한 피드·릴스·스토리 추천",
+      "광고 타게팅 및 실시간 입찰 최적화(광고 추론)",
+      "초저지연·고QPS 온라인 추론 기반의 추천·검색 랭킹 서비스"
+    ],
+    "deployment_type": [
+      "On-premise"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": false,
+      "price_range": "별도문의",
+      "pricing_model": "별도문의"
+    },
+    "target_company_size": [
+      "Enterprise"
+    ],
+    "tech_layer": "Hardware",
+    "functional_role": "GPU서버",
+    "mad_category": "Machine Learning & Artificial Intelligence - Run & Deploy",
+    "mad_subcategory": "AI Hardware",
+    "support_korean": "확인필요",
+    "has_api": false
+  },
+  "company": {
+    "id": "comp_meta",
+    "name": "Meta",
+    "description": "Meta는 페이스북·인스타그램 등 글로벌 소셜 플랫폼을 운영하는 기술 기업입니다."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "NVIDIA A100/H100",
+        "comparison": "범용 GPU로 폭넓은 워크로드와 성숙한 생태계를 제공하는 반면, MTIA v2는 Meta 추천 워크로드에 특화되어 TCO·전력 효율에서 우위를 목표로 함."
+      },
+      {
+        "name": "Google TPU",
+        "comparison": "TPU는 Google 서비스 및 클라우드 고객에 제공되는 전용 가속기이며, MTIA v2는 Meta 내부용으로 잠겨 있어 접근성에서 차이가 있음."
+      },
+      {
+        "name": "AWS Inferentia2",
+        "comparison": "Inferentia2는 AWS의 추론 특화 칩으로 다양한 고객 워크로드를 대상으로 하지만, MTIA v2는 추천 시스템에 더욱 강하게 특화되어 있음."
+      }
+    ],
+    "complements": [
+      {
+        "name": "Kubernetes",
+        "direction": "downstream",
+        "use_case": "컨테이너 기반으로 MTIA 탑재 서버의 리소스 스케줄링 및 마이크로서비스 배치를 지원(개념적 연동)"
+      },
+      {
+        "name": "PyTorch",
+        "direction": "parallel",
+        "use_case": "모델 개발 및 서빙 프레임워크로, Meta 내부의 PyTorch 기반 스택과 커스텀 백엔드로 통합되어 사용"
+      },
+      {
+        "name": "AI 피처 스토어/벡터 DB",
+        "direction": "upstream",
+        "use_case": "대규모 임베딩 및 피처를 관리하여 MTIA가 고속으로 읽어 추론에 활용하는 데이터 공급 역할"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_meta_mtia_v2_20251229_145457.json",
+    "converted_at": "2025-12-29T16:40:12.854757",
+    "original_collected_at": "2025-12-29T14:54:57.658169"
+  }
+}

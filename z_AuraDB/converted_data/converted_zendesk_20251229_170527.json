@@ -1,0 +1,115 @@
+{
+  "solution": {
+    "id": "sol_zendesk",
+    "name": "Zendesk",
+    "description": "Zendesk는 클라우드 기반의 종합 고객 서비스·경험(CX) 플랫폼으로 이메일, 채팅, 전화, SNS 등 다채널 문의를 하나의 티켓 시스템으로 통합 관리한다. 상담사에게 통합된 대화 이력과 컨텍스트를 제공해 일관된 고객 응대를 지원하고, 자동화·워크플로 및 AI(Answer Bot 등)를 통해 반복 업무를 줄이며 처리 속도와 1차 해결률을 향상시킨다. 개방형 플랫폼과 풍부한 서드파티 연동으로 중견·대기업의 복잡한 고객 여정과 대규모 상담 조직을 지원하는 것이 핵심 가치이다.",
+    "features": [
+      {
+        "name": "옴니채널 티켓 관리",
+        "detail": "이메일, 전화, 채팅, 문자, 소셜미디어 등 여러 채널의 고객 대화를 단일 티켓 시스템에서 중앙화해 상담사가 채널에 상관없이 일관된 응대가 가능하다."
+      },
+      {
+        "name": "티켓 워크플로 및 자동화",
+        "detail": "트리거·자동화 규칙·SLA·조건부 필드 등을 통해 티켓 라우팅·우선순위·상태 변경을 자동화하고 활동 로그로 협업 이력을 관리한다."
+      },
+      {
+        "name": "실시간 채팅 및 AI 봇",
+        "detail": "웹/모바일 실시간 채팅과 Flow Builder 기반 챗봇, Answer Bot을 통해 셀프서비스 유도 및 1차 응답 자동화를 제공한다."
+      },
+      {
+        "name": "셀프서비스 포털 및 커뮤니티",
+        "detail": "Guide 기반 헬프센터를 통해 지식베이스를 제공하고 Gather로 커뮤니티 포럼을 운영해 티켓량을 줄이며 고객 피드백을 수집한다."
+      },
+      {
+        "name": "보고·분석(Explore)",
+        "detail": "Explore를 통해 티켓량, 처리시간, CSAT 등 CX 지표를 시각화하고 커스터마이징 가능한 대시보드로 운영 인사이트를 제공한다."
+      },
+      {
+        "name": "통합 생태계 및 API",
+        "detail": "광범위한 서드파티 연동과 마켓플레이스를 제공하며 REST API로 티켓·사용자·헬프센터 등과 통합 가능하다."
+      }
+    ],
+    "strengths": [
+      "기업용 스케일과 풍부한 기능 - 옴니채널 티켓관리·분석·커뮤니티·CRM을 포함한 올인원 CX 플랫폼으로 대규모 조직 지원에 적합하다.",
+      "강력한 보고·분석 - Explore를 통해 고급 리포팅과 KPI 모니터링이 가능해 데이터 기반 운영에 유리하다.",
+      "높은 사용성 및 빠른 도입 - SaaS 기반으로 초기 설치와 온보딩이 비교적 빠르며 UI가 직관적이다.",
+      "풍부한 통합과 확장성 - 다양한 서드파티 앱과 API로 기존 시스템과 연동해 확장하기 용이하다."
+    ],
+    "weaknesses": [
+      "가격과 복잡한 요금 체계 - 플랜과 티어가 많아 비용 구조가 복잡하며 엔터프라이즈에서는 비용이 높을 수 있다.",
+      "고급 기능 설정의 복잡도 - 복잡한 자동화·커스터마이징·엔터프라이즈 통합은 전문 인력이 필요할 수 있다.",
+      "일부 고급 기능/채널은 별도 비용 - Sunshine Conversations 등 일부 채널과 고급 AI 기능은 추가 과금이 발생할 수 있다."
+    ],
+    "use_cases": [
+      "다채널 고객센터 통합 운영(이메일·전화·챗·SNS 통합)",
+      "온라인 기반 비즈니스(SaaS·이커머스·게임 등)의 고객문의 자동화 및 CSAT 개선",
+      "대규모 B2C 서비스의 콜센터 디지털 전환 및 운영 최적화",
+      "사내 HR/IT 헬프데스크 등 직원 지원용 서비스 데스크 구축"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS",
+      "Hybrid"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": false,
+      "price_range": "$69/에이전트/월 ~ $125/에이전트/월 (확인필요)",
+      "pricing_model": "시트"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "BI분석",
+    "mad_category": "Applications - Enterprise",
+    "mad_subcategory": "Customer Experience & Support Agents",
+    "support_korean": true,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_zendesk",
+    "name": "Zendesk, Inc.",
+    "description": "클라우드 기반 고객 서비스·경험(CX) 소프트웨어를 제공하는 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Freshdesk",
+        "comparison": "유사한 옴니채널 헬프데스크 기능을 제공하며 가격 측면에서 중소기업에 더 친화적인 편으로 평가된다 (확인필요)."
+      },
+      {
+        "name": "Salesforce Service Cloud",
+        "comparison": "CRM 통합과 엔터프라이즈급 통합·워크플로에 강점이 있으나 도입 복잡도와 비용이 높아 빠른 도입성은 Zendesk가 유리한 편이다 (확인필요)."
+      },
+      {
+        "name": "HubSpot Service Hub",
+        "comparison": "HubSpot CRM과의 밀접한 통합으로 마케팅·세일즈 연계에 유리하나 대규모 컨택센터 기능 면에서는 Zendesk보다 기능 깊이가 낮을 수 있다 (확인필요)."
+      }
+    ],
+    "complements": [
+      {
+        "name": "Slack",
+        "direction": "parallel",
+        "use_case": "티켓 알림·에스컬레이션 및 내부 협업을 위해 실시간 메시징과 연동"
+      },
+      {
+        "name": "Salesforce",
+        "direction": "upstream",
+        "use_case": "세일즈·계약 이력과 티켓 데이터를 연계해 고객 360 뷰 구축"
+      },
+      {
+        "name": "Jira",
+        "direction": "downstream",
+        "use_case": "고객 이슈를 개발 이슈 트래킹과 연결해 버그·기능 요청 관리 및 피드백 루프 제공"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_zendesk_20251229_150808.json",
+    "converted_at": "2025-12-29T17:05:27.084941",
+    "original_collected_at": "2025-12-29T15:08:08.980651"
+  }
+}

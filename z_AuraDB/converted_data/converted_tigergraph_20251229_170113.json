@@ -1,0 +1,117 @@
+{
+  "solution": {
+    "id": "sol_tigergraph",
+    "name": "TigerGraph",
+    "description": "TigerGraph는 대규모 네이티브 병렬 그래프 데이터베이스로, 복잡한 멀티-홉 관계 분석을 실시간으로 처리하여 숨겨진 인사이트를 발굴합니다. 고속 데이터 로딩과 MPP 병렬 처리 엔진, GSQL 쿼리 언어를 통해 실시간 분석과 확장성을 제공합니다. 소셜 네트워크, 공급망, 사기 탐지 등 연결 중심 워크로드에서 대규모 그래프 성능을 제공하는 것이 핵심 가치입니다.",
+    "features": [
+      {
+        "name": "GSQL 쿼리 언어",
+        "detail": "SQL 유사 문법에 그래프 트래버설 기능을 결합해 멀티-홉 쿼리와 사용자 정의 함수를 지원하며 병렬 실행으로 복잡한 분석을 간결하게 구현."
+      },
+      {
+        "name": "초고속 데이터 로딩",
+        "detail": "노드당 최대 100GB/시간의 벌크 로딩과 실시간 업데이트를 지원하며, 기존 그래프 DB 대비 수배 빠른 로딩 성능 제공."
+      },
+      {
+        "name": "병렬 그래프 엔진 (MPP)",
+        "detail": "네이티브 MPP 아키텍처로 조 단위 에지의 대규모 그래프에서도 밀리초 단위 쿼리 응답 보장."
+      },
+      {
+        "name": "자동 파티셔닝 및 클러스터링",
+        "detail": "데이터 자동 분산과 클러스터 확장/축소를 지원해 수동 샤딩 없이 확장성 유지."
+      },
+      {
+        "name": "스토리지-컴퓨트 분리 (Savanna)",
+        "detail": "스토리지와 컴퓨트의 독립적 스케일링으로 비용 효율적 성능 최적화 및 S3, Kafka 등 커넥터 제공."
+      },
+      {
+        "name": "깊은 링크 분석",
+        "detail": "10홉 이상 트래버설을 포함한 심층 링크 분석을 실시간으로 수행하여 복잡한 관계에서 인사이트 추출."
+      },
+      {
+        "name": "압축 바이너리 스토리지",
+        "detail": "인접 리스트 형식의 압축 저장으로 메모리 효율성과 트래버설 속도 극대화."
+      }
+    ],
+    "strengths": [
+      "성능 우위 - Neo4j 대비 데이터 로딩이 12~58배 빠르며 대규모 그래프에서 실시간 분석에 최적화된 병렬 엔진 보유.",
+      "확장성 - 자동 파티셔닝과 MPP 클러스터링으로 조 단위 그래프 처리 및 스토리지-컴퓨트 독립 스케일링 가능.",
+      "사용 편의성 - SQL 친화적 GSQL과 비기술자용 분석 도구로 개발 생산성 향상.",
+      "엔터프라이즈 보안 - 기업급 보안 기능과 고가용성 분산 스토리지 지원."
+    ],
+    "weaknesses": [
+      "멀티모델 미지원 - 문서/키-밸류 등 다른 데이터 모델을 네이티브로 지원하지 않아 다중 모델 환경에 추가 DB 필요.",
+      "학습 곡선 - GSQL의 고급(프로시저럴) 기능은 SQL 사용자에게 다소 익숙하지 않을 수 있음.",
+      "가격 불투명성 - 공개 가격이 없어 중소기업 도입 시 초기 비용 예측이 어려움."
+    ],
+    "use_cases": [
+      "사기 탐지(Fraud Detection) - 실시간 멀티-홉 분석을 통한 이상 거래 및 네트워크 기반 이상 탐지",
+      "공급망 최적화 - 복잡한 공급망 관계 분석 및 병목/리스크 식별",
+      "고객 360 및 추천엔진 - 연결 기반의 고객 관계 분석과 개인화 추천",
+      "지식 그래프 구축 - 대규모 엔터프라이즈 지식 그래프 및 연계 분석"
+    ],
+    "deployment_type": [
+      "On-premise",
+      "Cloud",
+      "Hybrid"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": "확인필요",
+      "price_range": "확인필요",
+      "pricing_model": "확인필요"
+    },
+    "target_company_size": [
+      "Enterprise"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "그래프DB",
+    "mad_category": "Infrastructure - Store & Stream",
+    "mad_subcategory": "Graph Databases",
+    "support_korean": "확인필요",
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_tigergraph",
+    "name": "TigerGraph",
+    "description": "대규모 그래프 데이터베이스와 실시간 그래프 분석 솔루션을 제공하는 기업."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Neo4j",
+        "comparison": "Neo4j는 운영 쿼리와 생태계에서 강점이 있으나 TigerGraph는 데이터 로딩 속도와 대규모 멀티-홉 트래버설 성능에서 우위."
+      },
+      {
+        "name": "ArangoDB",
+        "comparison": "ArangoDB는 멀티모델 지원으로 유연성이 높지만 TigerGraph는 병렬 성능과 대규모 확장성에서 더 유리."
+      },
+      {
+        "name": "Amazon Neptune",
+        "comparison": "Neptune은 AWS 통합 및 멀티-AZ 읽기 복제에 강점이 있으나 TigerGraph의 MPP 기반 고속 분석 성능이 뛰어남."
+      }
+    ],
+    "complements": [
+      {
+        "name": "Kafka",
+        "direction": "upstream",
+        "use_case": "실시간 데이터 스트리밍을 통해 그래프에 이벤트 기반 업데이트 적용"
+      },
+      {
+        "name": "Spark",
+        "direction": "upstream",
+        "use_case": "대규모 ETL 및 데이터 변환 후 그래프 로딩"
+      },
+      {
+        "name": "Snowflake",
+        "direction": "upstream",
+        "use_case": "데이터 웨어하우스의 분석 결과를 그래프 분석으로 전환"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_tigergraph_20251229_152435.json",
+    "converted_at": "2025-12-29T17:01:13.513381",
+    "original_collected_at": "2025-12-29T15:24:35.777830"
+  }
+}

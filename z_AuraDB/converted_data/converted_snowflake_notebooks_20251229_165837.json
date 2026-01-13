@@ -1,0 +1,118 @@
+{
+  "solution": {
+    "id": "sol_snowflake_notebooks",
+    "name": "Snowflake Notebooks",
+    "description": "Snowflake Notebooks는 Snowflake 데이터 클라우드 내에서 SQL, Python, Markdown을 혼합해 작성·실행·시각화할 수 있는 셀 기반 노트북형 개발 환경입니다. Snowflake에 적재된 데이터나 외부/마켓플레이스 데이터를 바로 탐색·전처리하고 Snowpark ML, Feature Store 등과 연계해 모델 개발·훈련·배포까지 일원화된 ML 수명주기를 지원합니다. 컴퓨팅과 스토리지가 분리된 Snowflake 엔진 위에서 실행되어 대규모 데이터 이동 없이 보안·성능·비용 측면에서 효율적인 데이터 사이언스 워크플로우를 제공합니다.",
+    "features": [
+      {
+        "name": "통합 셀 기반 노트북 환경",
+        "detail": "SQL, Python, Markdown 셀을 혼합해 작성·실행하고 셀 단위 재실행으로 실험을 빠르게 수행할 수 있으며, SQL↔Python 간 결과 참조가 가능합니다."
+      },
+      {
+        "name": "Snowflake 데이터 직접 탐색 및 시각화",
+        "detail": "Snowflake 테이블, 로컬 업로드, 외부 클라우드 스토리지, Snowflake Marketplace 데이터를 노트북에서 바로 불러와 EDA와 시각화를 수행할 수 있습니다."
+      },
+      {
+        "name": "Snowpark·Snowpark ML 통합",
+        "detail": "사전 설치된 Snowpark Python과 Snowpark ML을 통해 피처 엔지니어링, 분산 학습, 친숙한 ML 프레임워크 연동을 지원합니다."
+      },
+      {
+        "name": "Feature Store 및 ML 파이프라인 연계",
+        "detail": "Feature Store와 연동해 일관된 피처를 사용하고, 노트북에 학습·평가·배포 파이프라인을 캡처해 재현성을 높입니다."
+      },
+      {
+        "name": "두 가지 런타임(웨어하우스·컨테이너)",
+        "detail": "SQL/Snowpark 쿼리는 웨어하우스로 푸시다운되며, 컨테이너 런타임은 GPU 이미지·추가 라이브러리 등 고급 ML 워크로드를 지원합니다."
+      },
+      {
+        "name": "스케줄러 및 배치 자동화",
+        "detail": "노트북을 스케줄링해 정기적인 ETL/ML 파이프라인을 실행할 수 있고, 전체 워크플로우 일괄 실행(Run All) 기능을 제공합니다."
+      },
+      {
+        "name": "RBAC 및 거버넌스 통합 협업",
+        "detail": "Snowflake의 역할 기반 액세스 제어(RBAC)와 데이터 거버넌스가 노트북에 적용되며, 노트북은 데이터베이스 객체로서 관리됩니다."
+      }
+    ],
+    "strengths": [
+      "데이터 이동 없는 인-플랫폼 ML/데이터 사이언스 - 대규모 데이터셋을 외부로 옮기지 않고 Snowflake 내에서 분석·학습을 수행하여 성능·보안·비용 효율을 제공",
+      "Snowflake 생태계와의 깊은 통합 - Snowpark, Feature Store, Marketplace, RBAC 등 Snowflake 전 기능과 자연스럽게 연계되어 엔터프라이즈 환경에 적합",
+      "관리형 런타임과 확장성 - 웨어하우스/컨테이너 런타임이 완전 관리형으로 확장(대형 웨어하우스, GPU 컨테이너) 지원",
+      "보안·컴플라이언스 친화적 - 기존 Snowflake 보안·마스킹·감사 로깅을 그대로 활용 가능하여 규제 산업에 유리"
+    ],
+    "weaknesses": [
+      "Snowflake 종속성 - Snowflake 계정과 크레딧이 필수이며 다른 데이터웨어하우스 중심 환경에는 적합하지 않음",
+      "오픈소스 노트북 대비 생태계 제약 - Jupyter/VSCode 수준의 무제한 커스터마이징·플러그인 확장은 제한적이며 일부 라이브러리 설치에 제약이 있음",
+      "비용 가시성 이슈 가능성 - 장시간 또는 대형 컴퓨팅 사용 시 컴퓨팅 크레딧 소모가 커질 수 있어 사용량 모니터링 필요"
+    ],
+    "use_cases": [
+      "대규모 데이터에 대한 EDA, 피처 엔지니어링, 모델 개발·튜닝",
+      "Snowpark/Feature Store 기반 예측 모델 운영(수요 예측, 추천, 이상 탐지 등)",
+      "정기 리포트 생성, 배치 파이프라인, 데이터 품질 검증 노트북",
+      "컴플라이언스 요구가 높은 민감 데이터(PII, 금융 거래 등)를 외부로 내보내지 않고 분석·ML 수행"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": "확인필요",
+      "price_range": "확인필요",
+      "pricing_model": "사용량 기반(Compute 크레딧 + 스토리지/전송량)"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "ML플랫폼",
+    "mad_category": "Machine Learning & Artificial Intelligence - Operate & Supply",
+    "mad_subcategory": "Data Science",
+    "support_korean": true,
+    "has_api": "확인필요"
+  },
+  "company": {
+    "id": "comp_snowflake_inc",
+    "name": "Snowflake Inc.",
+    "description": "클라우드 기반 데이터웨어하우스 및 데이터 클라우드 플랫폼을 제공하는 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Databricks Notebooks",
+        "comparison": "데이터 레이크/스파크 중심의 분산 처리와 MLflow 연계에 강점이 있으며, Snowflake Notebooks는 데이터웨어하우스 중심의 통합 경험을 제공"
+      },
+      {
+        "name": "JupyterLab",
+        "comparison": "완전한 오픈소스 커스터마이징과 다양한 커널·플러그인을 지원하는 반면, Snowflake Notebooks는 관리형 통합·보안 기능이 강점"
+      },
+      {
+        "name": "Google BigQuery Studio",
+        "comparison": "BigQuery 및 Vertex AI와의 네이티브 통합을 제공하는 GCP 환경의 노트북으로, 플랫폼 통합 관점에서 경쟁"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Snowpark ML",
+        "direction": "parallel",
+        "use_case": "노트북 내에서 피처 엔지니어링·모델 학습·배포를 가속화하기 위한 ML 라이브러리 연동"
+      },
+      {
+        "name": "Snowflake Feature Store",
+        "direction": "upstream",
+        "use_case": "일관된 오프라인/온라인 피처를 제공하여 노트북 기반 학습·추론에 사용"
+      },
+      {
+        "name": "Streamlit",
+        "direction": "downstream",
+        "use_case": "노트북에서 실험한 결과를 대시보드·프로토타입 앱으로 전개하여 시각화·서비스화"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_snowflake_notebooks_20251229_151452.json",
+    "converted_at": "2025-12-29T16:58:37.226805",
+    "original_collected_at": "2025-12-29T15:14:52.138624"
+  }
+}

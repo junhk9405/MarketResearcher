@@ -1,0 +1,113 @@
+{
+  "solution": {
+    "id": "sol_mercor",
+    "name": "Mercor",
+    "description": "Mercor는 AI 기반 인재 매칭·리모트 채용·AI 리서치 작업용 마켓플레이스입니다. 이력서 분석, AI 인터뷰, 프로필 추천 등을 자동화해 채용의 비효율을 줄이고 매칭 정확도를 높입니다. 또한 상위 AI 연구소 및 빅테크와의 파트너십을 통해 모델 평가·데이터 생성 등 휴먼 인 더 루프 형태의 AI 리서치 작업을 지원합니다. 핵심 가치는 채용 리드타임 단축, 고품질 인재 매칭, AI 프로젝트를 위한 검증된 인력 풀 제공입니다.",
+    "features": [
+      {
+        "name": "AI 기반 이력서/프로필 분석",
+        "detail": "이력서·CV를 파싱해 핵심 경력·기술 스택을 추출하고 검색 노출 및 매칭 품질 향상에 활용한다."
+      },
+      {
+        "name": "AI 인터뷰 생성 및 평가",
+        "detail": "이력서와 채용 공고를 기반으로 맞춤형 질문을 생성하고 인터뷰를 자동 진행·전사해 응답을 AI가 평가한다."
+      },
+      {
+        "name": "AI 매칭 및 프로필 추천",
+        "detail": "이력서·인터뷰·공개 프로필을 종합 분석해 매칭 점수 기반 후보를 추천한다."
+      },
+      {
+        "name": "원클릭 채용 플로우 및 결제/계약 관리",
+        "detail": "플랫폼 내에서 후보자 인터뷰 리플레이 확인부터 채용 확정, 결제·계약 관리를 한 번에 처리할 수 있다."
+      },
+      {
+        "name": "AI 리서치·데이터 태스크용 인재 네트워크",
+        "detail": "상위 AI 연구소·빅테크와 협력해 모델 평가, 프론티어 데이터 구축 등 휴먼 인 더 루프 기반 태스크를 수행하는 리서치 네트워크를 운영한다."
+      },
+      {
+        "name": "안전한 데이터 처리 및 휴먼 리뷰 결합",
+        "detail": "이력서·인터뷰 데이터를 안전하게 저장하고 필요한 경우 인간 평가자를 활용해 매칭 및 평가 품질을 향상시키되 피드백은 모델 개선에 활용한다고 명시한다."
+      }
+    ],
+    "strengths": [
+      "엔드투엔드 AI 채용 파이프라인 - 이력서 분석부터 인터뷰·매칭·계약/결제까지 하나의 플랫폼에서 처리하여 리드타임과 운영 부담을 줄임",
+      "상위 AI 연구소·빅테크와의 파트너십 - Top AI labs 및 주요 빅테크와 협력해 AI 리서치 수요에 맞는 인재 풀과 프로세스 노하우 보유",
+      "AI 중심의 글로벌 리모트 인재 풀 - 고급 AI·리서치 직군에 특화된 후보자 밀도가 높아 AI 전문 인력 확보에 유리함",
+      "검증된 성장성 - Series B 투자 및 유니콘급 밸류에이션으로 시장 수요와 사업성 검증"
+    ],
+    "weaknesses": [
+      "AI Observability/Evaluation 플랫폼과 포지션 차이 - 모델 로그·메트릭 기반 관측을 원하는 팀에는 적합하지 않음",
+      "요금·SLA·엔터프라이즈 기능에 대한 공개 정보 부족 - 정확한 가격·API·보안·컴플라이언스 정보가 공개되지 않아 대기업 검토에 제약이 있음",
+      "일반 직군·온사이트 채용에는 제한적 - 리모트·고급 AI 직군에 특화되어 일반 현장직·로컬 채용에는 부적합"
+    ],
+    "use_cases": [
+      "시니어 ML/LLM 엔지니어, 프롬프트 엔지니어, 리서치 엔지니어 채용",
+      "AI 모델 평가·데이터 레이블링·프론티어 데이터 수집 등 HITL 기반 리서치/평가 프로젝트 인력 확보",
+      "단기/파트타임 고급 전문가를 활용한 PoC, 모델 튜닝, 실험 작업 아웃소싱"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": "확인필요",
+      "price_range": "확인필요",
+      "pricing_model": "확인필요"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "AI연구",
+    "mad_category": "Machine Learning & Artificial Intelligence - Validate & Secure",
+    "mad_subcategory": "AI Observability & Evaluation",
+    "support_korean": "확인필요",
+    "has_api": "확인필요"
+  },
+  "company": {
+    "id": "comp_mercor",
+    "name": "Mercor",
+    "description": "AI 기반 인재 매칭·리모트 채용 및 AI 리서치 작업용 마켓플레이스 플랫폼 운영 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Toptal",
+        "comparison": "글로벌 고급 인재 매칭 서비스로 유사한 고급 인재 제공을 목표하나 Mercor는 AI·리서치·리모트 포지션에 보다 특화됨"
+      },
+      {
+        "name": "Braintrust",
+        "comparison": "인재 네트워크 기반 매칭 플랫폼으로 유사점이 있으나 Braintrust는 탈중앙화/웹3 기반 접근을 취하고, Mercor는 AI 리서치 네트워크와 기업 파트너십에 강점이 있음"
+      },
+      {
+        "name": "Upwork",
+        "comparison": "대규모 프리랜서 마켓플레이스로 인력 풀은 크지만 선발·평가·리서치 네트워크·AI 특화 매칭 파이프라인 측면에서 Mercor와 차별화됨"
+      }
+    ],
+    "complements": [
+      {
+        "name": "MongoDB Atlas",
+        "direction": "downstream",
+        "use_case": "Mercor로 채용한 엔지니어가 RAG·에이전트 애플리케이션을 구축할 때 벡터 검색·임베딩·데이터 백엔드로 활용"
+      },
+      {
+        "name": "Galileo",
+        "direction": "downstream",
+        "use_case": "Mercor 인력을 통해 개발된 LLM/ML 모델의 평가·모니터링·관측 및 신뢰성 구축에 사용"
+      },
+      {
+        "name": "Temporal",
+        "direction": "downstream",
+        "use_case": "에이전트/LLM 기반 장기 실행 워크플로우를 오케스트레이션하고 안정적으로 운영하기 위해 연동"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_mercor_20251229_145548.json",
+    "converted_at": "2025-12-29T16:39:47.205239",
+    "original_collected_at": "2025-12-29T14:55:48.352825"
+  }
+}

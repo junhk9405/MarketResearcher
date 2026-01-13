@@ -1,0 +1,111 @@
+{
+  "solution": {
+    "id": "sol_boomi",
+    "name": "Boomi",
+    "description": "Boomi는 클라우드 네이티브 iPaaS로 다양한 온프레미스 및 클라우드 애플리케이션·데이터·API·워크플로우·AI 에이전트를 단일 플랫폼에서 통합·자동화하여 데이터 사일로와 복잡한 시스템 연계를 해소한다. 노코드/로코드 기반의 시각적 통합 빌더와 로그 기반 CDC, 실시간에 가까운 ELT 파이프라인, API 오케스트레이션 기능을 통해 빠른 통합 개발과 운영 비용 절감을 지원한다. Data Integration, DataHub, API Management, AgentStudio 등 모듈을 통해 데이터·API·AI 에이전트 관리를 단일 계층에서 제공하는 것이 핵심 가치다.",
+    "features": [
+      {
+        "name": "클라우드 네이티브 iPaaS",
+        "detail": "완전한 클라우드 실행 기반으로 별도 하드웨어 설치 불필요하며 플랫폼 자동 업데이트로 최신 통합 환경 유지"
+      },
+      {
+        "name": "데이터 통합(ETL/ELT) 및 CDC",
+        "detail": "로그 기반 변경 데이터 캡처(CDC)와 실시간에 가까운 ELT 파이프라인을 지원해 최신 데이터 제공"
+      },
+      {
+        "name": "노코드/로코드 통합 디자인",
+        "detail": "드래그앤드롭 인터페이스로 비개발자도 복잡한 통합 플로우를 시각적으로 설계 가능"
+      },
+      {
+        "name": "API 오케스트레이션 및 관리",
+        "detail": "API 기반 통합과 오케스트레이션을 제공해 다양한 시스템 간 자동화된 데이터 교환 지원"
+      },
+      {
+        "name": "AI 에이전트 관리(AgentStudio)",
+        "detail": "AI 에이전트를 대규모로 설계·관리·오케스트레이션할 수 있는 관리 기능을 제공"
+      },
+      {
+        "name": "모니터링 및 실시간 처리",
+        "detail": "실시간·근실시간 데이터 처리와 통합 성능 모니터링·분석 도구로 병목과 오류 파악 지원"
+      }
+    ],
+    "strengths": [
+      "완전 클라우드형 iPaaS 및 자동 업데이트 - 인프라 관리 부담 없이 빠른 도입·확장과 지속적 기능 업데이트 제공",
+      "노코드/로코드 사용성 - 비개발자도 통합 플로우 설계 가능하여 통합 개발 생산성 향상",
+      "데이터·API·AI 에이전트 통합 플랫폼 전략 - 단일 솔루션으로 기술 스택 단순화 및 통합 거버넌스 강화",
+      "규제 산업·데이터 주권 대응 역량 - 지역 데이터센터 제공으로 데이터 주권·규정 준수 지원"
+    ],
+    "weaknesses": [
+      "가격·라이선스 구조의 복잡성 및 비용 부담 - 엔터프라이즈 중심 상용 모델로 소규모 조직에는 진입 비용 부담 가능 (정확 비용 확인필요)",
+      "벤더 종속성(Vendor lock-in) 가능성 - 플랫폼에 깊게 의존할수록 다른 솔루션으로 마이그레이션 시 전환 비용 증가",
+      "완전 온프레미스 운영 제약 - 기본적으로 클라우드 실행형이며 플랫폼 전체를 순수 온프레미스로 운영하기에는 제약이 있음"
+    ],
+    "use_cases": [
+      "엔터프라이즈 전사 데이터 통합(Operational Data Integration, ELT 파이프라인)",
+      "공급업체·고객 온보딩 프로세스 자동화 및 API 오케스트레이션",
+      "CRM–ERP–전자상거래–물류 시스템 간 주문/재고/배송 데이터 실시간 연계",
+      "AI 분석·예측 모델을 위한 신뢰할 수 있는 데이터 파이프라인 구축 및 AI 에이전트 오케스트레이션",
+      "데이터 주권·규정을 준수해야 하는 국가/산업에서의 클라우드 데이터 통합"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS",
+      "Hybrid"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "$hundreds~$thousands/월 또는 별도문의",
+      "pricing_model": "구독형 / 별도문의"
+    },
+    "target_company_size": [
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "데이터파이프라인",
+    "mad_category": "Infrastructure - Integrate & Operate",
+    "mad_subcategory": "Data Integration",
+    "support_korean": false,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_boomi",
+    "name": "Boomi",
+    "description": "클라우드 기반 iPaaS(Integration Platform as a Service)를 제공하는 기업으로 애플리케이션·데이터·API·워크플로우 통합을 지원"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "MuleSoft Anypoint Platform",
+        "comparison": "유사한 엔터프라이즈 통합·API 관리 플랫폼으로 API 중심 통합과 ESB 기능이 강하며, Boomi는 노코드/로코드 사용성과 클라우드 네이티브 UX에서 차별화"
+      },
+      {
+        "name": "Informatica Intelligent Cloud Services",
+        "comparison": "Informatica는 데이터 관리·데이터 품질·MDM에 강점이 있고 대규모 데이터 통합에 특화된 반면 Boomi는 노코드 통합 UX와 광범위한 커넥터로 민첩한 통합에 강점"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Salesforce",
+        "direction": "downstream",
+        "use_case": "CRM 데이터 연계 및 고객/주문 정보 통합"
+      },
+      {
+        "name": "Snowflake",
+        "direction": "downstream",
+        "use_case": "운영 데이터 수집·정제 후 클라우드 데이터웨어하우스로 적재하여 분석·AI에 활용"
+      },
+      {
+        "name": "ServiceNow",
+        "direction": "downstream",
+        "use_case": "ITSM 및 업무 프로세스 연계를 통한 E2E 프로세스 자동화"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_boomi_20251229_151104.json",
+    "converted_at": "2025-12-29T15:59:59.122679",
+    "original_collected_at": "2025-12-29T15:11:04.176438"
+  }
+}

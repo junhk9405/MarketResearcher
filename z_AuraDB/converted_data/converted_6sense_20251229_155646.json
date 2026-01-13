@@ -1,0 +1,111 @@
+{
+  "solution": {
+    "id": "sol_6sense",
+    "name": "6sense",
+    "description": "6sense는 AI/머신러닝 기반의 계정 기반 마케팅(ABM) 및 세일즈 인텔리전스 플랫폼으로, 대규모 B2B 행동 데이터를 분석해 익명 방문자를 계정과 매칭하고 구매 의도를 예측한다. 복잡한 B2B 구매 사이클에서 마케팅과 세일즈 간 데이터 단절을 해소해 파이프라인과 전환율을 개선하도록 돕는다. 핵심 가치는 단일 소스 오브 트루스를 제공해 자원 낭비를 줄이고 적시에 맞춤형 참여를 가능하게 하는 것이다.",
+    "features": [
+      {
+        "name": "예측 분석 (6AI™ Predictive Modeling)",
+        "detail": "Signalverse로 매일 대규모 B2B 데이터를 처리해 계정의 구매 여정 단계와 구매 가능성을 예측하고 타이밍 및 메시지를 제안함."
+      },
+      {
+        "name": "다크 퍼널 탐지 및 계정 식별",
+        "detail": "익명 웹 방문자를 기업과 자동 매칭하고 연구 중인 솔루션 및 키워드를 주제/키워드 수준에서 추적해 숨겨진 수요를 발굴함."
+      },
+      {
+        "name": "멀티채널 캠페인 오케스트레이션",
+        "detail": "인텐트 신호와 구매 단계에 따라 광고, 이메일, 웹, 세일즈 등 여러 채널에서 통합 캠페인을 실행 및 조정함."
+      },
+      {
+        "name": "AI 기반 스코어링 및 행동 추천",
+        "detail": "구매 의사, 웹 활동, 관여도를 점수화하고 계정 단계별로 다음 행동(아웃리치) 권장사항을 제공함."
+      },
+      {
+        "name": "CRM/마케팅 자동화 통합",
+        "detail": "Salesforce, Marketo, Pardot, Salesloft 등과 연동해 인텐트 데이터와 구매 단계를 CRM 내에서 실시간으로 표시하고 리드 캡처를 최적화함."
+      },
+      {
+        "name": "개인화 캠페인 자동화",
+        "detail": "구매자 여정을 시각화하고 CRM 데이터를 활용해 맞춤형 캠페인을 자동화함."
+      }
+    ],
+    "strengths": [
+      "B2B 특화 예측 정확도 - 1조 건 규모의 Signalverse 데이터를 활용해 복잡한 B2B 구매 여정과 다크 퍼널까지 커버, 파이프라인과 전환율 개선을 입증함.",
+      "팀 간 정렬 우위 - 마케팅·세일즈·CRM 데이터를 단일 뷰로 통합해 추측을 제거하고 자원 효율성을 높임.",
+      "광범위 통합 생태계 - Salesforce 등 주요 툴과의 프리빌트 연동으로 데이터 사일로를 방지하고 빠른 활용이 가능함.",
+      "ABM 정밀 타겟팅 - 인텐트, 테크노그래픽스, 구매 단계 등 다차원 세그멘테이션으로 숨겨진 수요를 발굴함."
+    ],
+    "weaknesses": [
+      "데이터 새로고침 시 인터페이스가 느리고 불편해 사용자 경험이 저하될 수 있음.",
+      "의사결정자 연락처 정보는 수동 확인이 필요해 일부 워크플로우의 효율성이 떨어짐.",
+      "연락처 내보내기 기능이 번거로워 ZoomInfo 등 경쟁사 대비 불편함."
+    ],
+    "use_cases": [
+      "중대형 B2B 기업의 ABM 전략, 리드 발굴 및 세일즈 인텔리전스",
+      "복잡한 B2B 판매 사이클에서 숨겨진 계정 수요 발굴과 파이프라인 확대, 마케팅·세일즈 정렬"
+    ],
+    "deployment_type": [
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "별도문의",
+      "pricing_model": "별도문의"
+    },
+    "target_company_size": [
+      "Enterprise",
+      "SMB",
+      "Startup"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "BI분석",
+    "mad_category": "Applications - Enterprise",
+    "mad_subcategory": "Sales & Marketing AI (GTM)",
+    "support_korean": true,
+    "has_api": "확인필요"
+  },
+  "company": {
+    "id": "comp_6sense",
+    "name": "6sense",
+    "description": "AI/ML 기반의 계정 기반 마케팅(ABM) 및 세일즈 인텔리전스 플랫폼 제공 기업."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "ZoomInfo",
+        "comparison": "연락처/회사 데이터 편의성은 우수하나 6sense보다 고급 AI 예측 분석 깊이는 부족함."
+      },
+      {
+        "name": "Salesloft",
+        "comparison": "세일즈 참여 자동화 강점이 있으나 6sense의 다크 퍼널 탐지 및 광범위 인텐트 데이터는 부족함."
+      },
+      {
+        "name": "HubSpot",
+        "comparison": "마케팅 자동화 통합은 좋지만 B2B 고급 예측 분석 측면에서 6sense에 미치지 못함."
+      }
+    ],
+    "complements": [
+      {
+        "name": "Salesforce",
+        "direction": "downstream",
+        "use_case": "CRM 내 인텐트 데이터 및 AI 스코어링 표시로 세일즈 워크플로 최적화."
+      },
+      {
+        "name": "Marketo",
+        "direction": "downstream",
+        "use_case": "마케팅 자동화와 인텐트 기반 캠페인 오케스트레이션 연동."
+      },
+      {
+        "name": "Pardot",
+        "direction": "downstream",
+        "use_case": "마케팅-세일즈 인사이트 연결로 리드 캡처 및 육성 강화."
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_6sense_20251229_154026.json",
+    "converted_at": "2025-12-29T15:56:46.187204",
+    "original_collected_at": "2025-12-29T15:40:26.408539"
+  }
+}

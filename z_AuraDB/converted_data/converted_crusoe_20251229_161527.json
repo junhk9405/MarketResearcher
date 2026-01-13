@@ -1,0 +1,116 @@
+{
+  "solution": {
+    "id": "sol_crusoe",
+    "name": "Crusoe Cloud",
+    "description": "Crusoe Cloud는 NVIDIA GPU 기반의 AI 최적화 클라우드 플랫폼으로 대규모 AI 훈련 및 추론 워크로드를 지원한다. 청정 에너지(낙하산 에너지, 플레어 가스)를 활용해 비용을 절감하고 탄소 배출을 줄이는 수직 통합 인프라를 제공한다. 자동화된 클러스터 관리와 고가용성(99.98% 업타임)을 통해 인프라 운영 부담을 줄이고 AI 개발 및 배포 속도를 가속화한다.",
+    "features": [
+      {
+        "name": "Crusoe Managed Inference",
+        "detail": "API 기반의 관리형 추론 서비스로 자동 스케일링과 즉각적 모델 응답을 제공하며 개발자는 인프라 관리를 최소화하고 모델 배포에 집중 가능"
+      },
+      {
+        "name": "Crusoe AutoClusters",
+        "detail": "단일 API/CLI/UI 호출로 NVIDIA Quantum-2 InfiniBand 네트워크와 VAST Data 파일시스템 기반 GPU 클러스터 프로비저닝 및 Slurm 기반 자동 작업 재큐잉으로 장애 복구 보장"
+      },
+      {
+        "name": "고가용성 자동 노드 교체",
+        "detail": "DCGM 기반 실시간 하드웨어 모니터링과 지능형 오류 감지로 장애 시 여유 용량으로 자동 교체하여 99.98% 업타임 달성"
+      },
+      {
+        "name": "MemoryAlloy 기반 추론 엔진",
+        "detail": "대규모 컨텍스트 워크로드에서 초저지연과 높은 스루풋을 유지하며 첫 토큰 시간 최대 9.9배 가속 제공"
+      },
+      {
+        "name": "AI 최적화 네트워킹",
+        "detail": "RDMA 네트워킹 및 ML 기반 이상 탐지로 지연 최소화, 멀티노드 훈련의 빠른 배포 지원"
+      },
+      {
+        "name": "직관적 UI 및 API",
+        "detail": "Crusoe Intelligence Foundry를 통한 모델 선택, API 키 관리, 채팅 UI로 빠른 테스트 및 프로덕션 전환 지원"
+      },
+      {
+        "name": "청정 에너지 인프라",
+        "detail": "낙하산 에너지 및 플레어 가스 활용 데이터센터로 비용 절감 및 지속 가능성 제공"
+      }
+    ],
+    "strengths": [
+      "비용 및 에너지 효율 우위 - 청정/낙하산 에너지로 시장 최저가 GPU 컴퓨트 제공, 최대 81% 비용 절감 주장",
+      "초고신뢰성 및 자동화 - 99.98% 업타임과 자동 노드 스왑으로 AI 훈련 중단 최소화 및 운영 부담 경감",
+      "수직 통합 속도 - 에너지 조달부터 하드웨어 제조, 클라우드까지 통합하여 클러스터 배포 시간 단축",
+      "환경 친화성 - 탄소 배출 저감 및 지속 가능 인프라로 규제 준수 및 ESG 요구 충족"
+    ],
+    "weaknesses": [
+      "대규모/고기술 사용자 중심 - 소규모 SMB에는 과도한 기능과 관리 복잡성으로 적합하지 않을 수 있음",
+      "지역 제한 가능성 - 주로 북미/유럽 중심 데이터센터로 인해 글로벌 지연 발생 가능",
+      "가격 투명성 부족 - 구체적 가격 공개 미비로 초기 비용 산정이 어려움"
+    ],
+    "use_cases": [
+      "중대형 기업 및 AI 스타트업의 대규모 모델 훈련 및 추론",
+      "LLM 파인튜닝 및 멀티노드 AI 훈련",
+      "실시간 에이전트 AI 및 저지연 추론(예: 자율주행, 헬스케어)"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": "확인필요",
+      "price_range": "확인필요",
+      "pricing_model": "사용량 기반"
+    },
+    "target_company_size": [
+      "Startup",
+      "Enterprise"
+    ],
+    "tech_layer": "Infrastructure",
+    "functional_role": "ML플랫폼",
+    "mad_category": "Machine Learning & Artificial Intelligence - Run & Deploy",
+    "mad_subcategory": "GPU Cloud / Deployment Infra",
+    "support_korean": "확인필요",
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_crusoe",
+    "name": "Crusoe",
+    "description": "청정 에너지를 활용한 수직 통합 GPU 클라우드 인프라를 제공하는 클라우드 및 에너지 인프라 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "CoreWeave",
+        "comparison": "GPU 클라우드 전문성은 유사하나 Crusoe는 청정 에너지 활용과 비용 최적화 측면에서 차별화"
+      },
+      {
+        "name": "Lambda Labs",
+        "comparison": "고성능 GPU 제공은 유사하나 Crusoe는 자동화된 클러스터 관리와 높은 업타임/내구성에서 우위"
+      },
+      {
+        "name": "Together AI",
+        "comparison": "엔드투엔드 AI 플랫폼과 경쟁하나 Crusoe는 수직 통합 인프라와 비용 효율성에서 강점"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Kubernetes",
+        "direction": "upstream",
+        "use_case": "오케스트레이션 확장 및 컨테이너 관리 연동"
+      },
+      {
+        "name": "VAST Data",
+        "direction": "parallel",
+        "use_case": "펫타바이트 스케일 파일시스템 스토리지 연동"
+      },
+      {
+        "name": "NVIDIA DCGM",
+        "direction": "parallel",
+        "use_case": "GPU 모니터링 및 성능 진단 강화"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_crusoe_20251229_152216.json",
+    "converted_at": "2025-12-29T16:15:27.407263",
+    "original_collected_at": "2025-12-29T15:22:16.771634"
+  }
+}

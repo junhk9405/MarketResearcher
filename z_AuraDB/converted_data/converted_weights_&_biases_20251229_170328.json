@@ -1,0 +1,115 @@
+{
+  "solution": {
+    "id": "sol_weights_and_biases",
+    "name": "Weights & Biases",
+    "description": "Weights & Biases는 머신러닝·딥러닝 실험을 체계적으로 관리하는 MLOps용 AI 개발자 플랫폼으로, 실험 추적, 데이터셋 버저닝, 모델/아티팩트 관리, 하이퍼파라미터 튜닝 및 평가·모니터링 기능을 제공한다. 개발자는 코드에 몇 줄 추가해 학습 중 메트릭, 하이퍼파라미터, 로그 및 아티팩트를 자동으로 수집·시각화하고 실험 간 비교와 재현성을 확보할 수 있다. 대규모 팀·엔터프라이즈 환경에서 프로젝트, 모델, 데이터셋, 파이프라인을 하나의 시스템 오브 레코드로 통합해 협업·감사·거버넌스를 강화하는 것이 핵심 가치이다.",
+    "features": [
+      {
+        "name": "실험 추적(Experiment Tracking) 및 시스템 오브 레코드",
+        "detail": "wandb.init(), wandb.log() 호출로 하이퍼파라미터, 학습/검증 메트릭, 손실 곡선, 이미지·비디오 등 아티팩트를 자동 기록·시각화하고 웹 대시보드에서 검색·필터·비교 가능."
+      },
+      {
+        "name": "데이터셋 버저닝 및 모델/아티팩트 관리",
+        "detail": "데이터셋, 체크포인트, 모델 파일을 버전 단위로 관리해 모델 계보(lineage)를 추적하고 모델 레지스트리를 통해 버전 등록·태깅·배포 관리 지원."
+      },
+      {
+        "name": "하이퍼파라미터 튜닝 및 스위프(Sweeps)",
+        "detail": "그리드, 랜덤, 베이지안 등 검색 전략으로 대규모 스위프 구성 및 여러 GPU/노드에 분산 실행해 최적 조합 탐색; 결과 대시보드 시각화 제공."
+      },
+      {
+        "name": "LLMOps 및 LLM 평가·모니터링",
+        "detail": "LLM 성능 분석, 사용량·비용 모니터링, 프롬프트/응답 로깅 등 생성형 AI 워크로드용 지표 및 커스터마이즈 가능한 라이브 대시보드 제공."
+      },
+      {
+        "name": "팀 협업·리포트·리뷰 워크플로우",
+        "detail": "인터랙티브 리포트 공유, 권한·프로젝트 단위 관리, 실험 이력 감사 기능으로 팀 협업과 규제 대응 지원."
+      },
+      {
+        "name": "다양한 프레임워크·인프라 통합",
+        "detail": "PyTorch, TensorFlow, Hugging Face 등 주요 프레임워크 및 AWS, Bedrock, Hopsworks, KServe 등 인프라와 연동되어 기존 파이프라인에 손쉽게 통합 가능."
+      }
+    ],
+    "strengths": [
+      "개발자 경험(DX) - Python 라이브러리 몇 줄로 즉시 실험 추적·시각화가 가능해 초기 도입 장벽이 매우 낮음.",
+      "시스템 오브 레코드로서의 통합성 - 실험, 데이터셋, 모델, 파이프라인을 단일 플랫폼에서 관리해 조직 전체의 공유·재현성·거버넌스 강화.",
+      "MLOps·LLMOps 전 주기 커버리지 - 실험 추적부터 모델 레지스트리, 하이퍼파라미터 튜닝, LLM 분석·모니터링까지 워크플로 전체를 포괄.",
+      "풍부한 생태계·레퍼런스 - 대규모 사용자 기반과 다양한 튜토리얼·서드파티 통합으로 실무 레퍼런스가 풍부함."
+    ],
+    "weaknesses": [
+      "상용 SaaS 의존 및 비용 - 핵심 플랫폼이 상용 SaaS로 비용 부담이 있을 수 있으며 엔터프라이즈 가격은 공개적이지 않아 도입 시 제약이 될 수 있음.",
+      "플랫폼 종속성 및 벤더 락인 우려 - 깊게 통합할수록 다른 MLOps 솔루션으로의 마이그레이션이 복잡해질 가능성이 있음.",
+      "온프레미스/프라이빗 배포 정보 제한 - 엔터프라이즈용 온프레미스 옵션은 존재할 가능성이 있으나 구체적인 배포 모델·요건은 공개 문서상 확인필요."
+    ],
+    "use_cases": [
+      "딥러닝 모델 실험이 많은 컴퓨터 비전, NLP, 추천 시스템 등에서 실험 폭발 관리",
+      "LLM/생성형 AI 서비스의 품질·비용 모니터링 및 프롬프트·모델 비교 실험",
+      "규제 산업(금융, 의료)에서 모델 계보 추적·재현성 확보·감사용 로그 관리"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS",
+      "Hybrid",
+      "On-premise"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "확인필요",
+      "pricing_model": "시트/조직 단위 + 기능 번들 형태(확인필요)"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "ML플랫폼",
+    "mad_category": "Machine Learning & Artificial Intelligence - Operate & Supply",
+    "mad_subcategory": "MLOps",
+    "support_korean": false,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_weights_and_biases",
+    "name": "Weights & Biases",
+    "description": "머신러닝 실험 추적과 MLOps 플랫폼을 제공하는 상용 SaaS 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "MLflow",
+        "comparison": "오픈소스·셀프호스팅 중심의 실험 추적·모델 레지스트리와 경쟁; W&B는 UI/시각화, 협업 기능, SaaS 편의성 및 LLMOps 지원에서 차별화."
+      },
+      {
+        "name": "Neptune.ai",
+        "comparison": "실험 추적·모델 레지스트리에 특화된 SaaS 경쟁자; W&B는 LLMOps, 하이퍼파라미터 스위프 및 광범위한 통합 생태계에서 보다 폭넓은 기능 제공."
+      },
+      {
+        "name": "Comet ML",
+        "comparison": "실험 관리·모니터링을 제공하는 경쟁 SaaS; W&B는 사용자 기반 규모, 시스템 오브 레코드 포지셔닝 및 LLM 분석 기능에서 우위."
+      }
+    ],
+    "complements": [
+      {
+        "name": "Hopsworks",
+        "direction": "upstream",
+        "use_case": "피처스토어·데이터 관리와 연동해 학습·추론 간 동일 피처 뷰 유지 및 W&B 모델 레지스트리에서 KServe로 배포하는 워크플로우 보완"
+      },
+      {
+        "name": "Amazon Bedrock",
+        "direction": "parallel",
+        "use_case": "Bedrock 기반 에이전트/LLM 파이프라인을 W&B로 모니터링·관리해 엔터프라이즈 AI 개발을 가속"
+      },
+      {
+        "name": "KServe",
+        "direction": "downstream",
+        "use_case": "모델 레지스트리에서 선택한 모델을 KServe 기반 서빙으로 배포해 프로덕션 서빙을 구현"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_weights_&_biases_20251229_152957.json",
+    "converted_at": "2025-12-29T17:03:28.228832",
+    "original_collected_at": "2025-12-29T15:29:57.925704"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "solution": {
+    "id": "sol_snowflake_marketplace",
+    "name": "Snowflake Marketplace",
+    "description": "Snowflake Marketplace는 Snowflake Data Cloud 내에서 제3자 데이터, 애플리케이션, AI 제품을 발견·접근·수익화할 수 있는 클라우드 네이티브 마켓플레이스입니다. zero-copy 데이터 공유로 데이터 복사 없이 실시간 라이브 데이터에 접근해 ETL 오버헤드를 제거하고 협업을 촉진합니다. 스토리지와 컴퓨트 분리 기반의 확장성, 빠른 쿼리 성능 및 AI-ready 데이터 통합을 통해 데이터 인사이트 도출 속도를 가속화합니다.",
+    "features": [
+      {
+        "name": "Zero-copy 데이터 공유",
+        "detail": "데이터 복사 없이 실시간 라이브 데이터에 즉시 접근하여 ETL 오버헤드를 제거하고 신속한 인사이트 도출을 지원."
+      },
+      {
+        "name": "데이터 검색 카탈로그",
+        "detail": "3,400개 이상의 AI-ready 데이터셋, 앱, SaaS 솔루션을 검색·필터링할 수 있는 강력한 카탈로그 제공."
+      },
+      {
+        "name": "안전한 데이터 거버넌스",
+        "detail": "역할 기반 접근제어(RBAC), 데이터 마스킹, 행 수준 보안, MFA 등 다층 보안 기능을 통해 데이터 보호."
+      },
+      {
+        "name": "라이브 데이터셋 통합",
+        "detail": "여러 제공자의 라이브 데이터셋을 Snowflake 계정 내에서 직접 쿼리하여 AI 에이전트 및 분석 워크로드에 즉시 활용."
+      },
+      {
+        "name": "네이티브 앱 및 SaaS 연동",
+        "detail": "Snowflake 내에서 앱을 실행하고 파트너 SaaS를 연결하여 데이터 이동 없이 거버넌스를 유지하면서 기능 확장 가능."
+      },
+      {
+        "name": "공유 데이터 쿼리",
+        "detail": "읽기 전용 데이터베이스 공유를 통해 소비자가 제공자 데이터를 쿼리하고 커스텀 인사이트를 생성할 수 있음."
+      },
+      {
+        "name": "변경 관리 및 협업",
+        "detail": "메타데이터 스토어 기반의 공유 네트워크로 효율적 변경 관리와 협업을 지원하여 데이터 민주화 촉진."
+      }
+    ],
+    "strengths": [
+      "Zero-copy 메커니즘 - 데이터 복사/저장 비용을 절감하고 실시간 접근으로 통합 속도 우위 제공.",
+      "확장성 및 성능 - 컴퓨트와 스토리지 분리로 대규모 워크로드를 처리하고 짧은 쿼리 응답시간 보장.",
+      "풍부한 에코시스템 - 3,400+ 데이터 제품 및 크로스클라우드 지원으로 다양한 산업 적용 용이.",
+      "사용성 - 직관적 UI와 BI/ETL 도구와의 원활한 통합 및 강력한 거버넌스 기능으로 기업 채택 용이."
+    ],
+    "weaknesses": [
+      "컴퓨트 비용 발생 - 공유 데이터 쿼리 시 가상 웨어하우스 등의 컴퓨트 자원 비용이 추가로 발생.",
+      "데이터 제공자 의존성 - 특정 제공자의 데이터 중단 시 소비자 비즈니스에 영향 발생 가능.",
+      "클라우드 전용 제약 - 온프레미스 미지원으로 클라우드 전용 환경에서만 적합."
+    ],
+    "use_cases": [
+      "중대형 기업의 제3자 데이터 활용 및 데이터 풍부화(금융시장 데이터, 뉴스 통합 등).",
+      "AI 에이전트 시스템 구축을 위한 라이브 데이터 통합 및 실시간 분석.",
+      "데이터 제품의 수익화 및 파트너 에코시스템을 통한 솔루션 확장."
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "확인필요",
+      "pricing_model": "사용량 기반"
+    },
+    "target_company_size": [
+      "Enterprise",
+      "SMB"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "데이터웨어하우스",
+    "mad_category": "Data Sources & APIs",
+    "mad_subcategory": "Data Marketplaces & Discovery",
+    "support_korean": true,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_snowflake",
+    "name": "Snowflake",
+    "description": "클라우드 기반 데이터 플랫폼을 제공하며 스토리지와 컴퓨트 분리 아키텍처로 확장성 있는 데이터 관리 및 분석을 지원하는 기업."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Databricks Lakehouse Federation",
+        "comparison": "데이터 공유 기능을 제공하지만 ETL 의존성과 실시간 zero-copy 공유 측면에서 Snowflake보다 제약이 있을 수 있음."
+      },
+      {
+        "name": "Google BigQuery Data Marketplace",
+        "comparison": "데이터 검색·거래 기능이 유사하나 클라우드 종속성 및 크로스클라우드 지원 범위에서 차이가 있음."
+      },
+      {
+        "name": "AWS Data Exchange",
+        "comparison": "데이터 거래 플랫폼으로 경쟁하나 복사 기반 공유 방법으로 인해 비용 및 지연 측면에서 차이가 있음."
+      }
+    ],
+    "complements": [
+      {
+        "name": "dbt",
+        "direction": "upstream",
+        "use_case": "Marketplace에서 제공한 데이터를 변환·모델링하여 분석 파이프라인을 구축하는 용도."
+      },
+      {
+        "name": "Tableau",
+        "direction": "downstream",
+        "use_case": "Marketplace의 라이브 데이터를 BI 대시보드로 시각화하여 인사이트를 제공."
+      },
+      {
+        "name": "Snowflake Native Apps",
+        "direction": "parallel",
+        "use_case": "Marketplace 내에서 앱을 개발·배포해 기능을 확장하고 데이터 거버넌스를 유지하는 용도."
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_snowflake_marketplace_20251229_151309.json",
+    "converted_at": "2025-12-29T16:58:10.455124",
+    "original_collected_at": "2025-12-29T15:13:09.223545"
+  }
+}

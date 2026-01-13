@@ -1,0 +1,118 @@
+{
+  "solution": {
+    "id": "sol_thoughtworks_data_ai_consulting",
+    "name": "Thoughtworks Data & AI Consulting (Artificial Intelligence Services + Data & Analytics Services)",
+    "description": "Thoughtworks Data & AI Consulting은 기업의 AI 전략 수립, 데이터 아키텍처 설계, AI·데이터 제품 구현 및 운영을 end-to-end로 지원하는 컨설팅·엔지니어링 서비스이다. 단순 PoC를 넘어 측정 가능한 비즈니스 임팩트(생산성, 전환율, 응답속도 개선 등)를 목표로 하며 데이터 메쉬 등 현대적 데이터 패러다임과 소프트웨어 공학 베스트 프랙티스를 결합해 스케일 가능한 데이터·AI 플랫폼과 데이터 제품 조직 문화를 구축한다. 전략·조직·기술을 함께 다루어 데이터·AI를 통한 수익 창출, 비용 절감, 의사결정 혁신을 지원하는 것이 핵심 가치이다.",
+    "features": [
+      {
+        "name": "AI 전략 수립 및 로드맵 설계",
+        "detail": "산업별 맥락을 반영한 고임팩트 AI 전략, 사용사례 포트폴리오 및 실행 로드맵을 설계하고 ROI·비즈니스 지표 중심 목표를 설정한다."
+      },
+      {
+        "name": "데이터 아키텍처 및 데이터 플랫폼 설계·구축",
+        "detail": "데이터 레이크·웨어하우스·스트리밍·거버넌스·메타데이터 관리를 포함한 현대적 데이터 아키텍처 및 데이터 메쉬 기반 분산 데이터 플랫폼을 설계·구축한다."
+      },
+      {
+        "name": "AI·데이터 제품 개발",
+        "detail": "제품 사고(Product Thinking)와 애자일·DevOps 등 공학적 베스트 프랙티스를 적용해 추천, 개인화, 예측, 자동화 등 AI 기반 데이터 제품을 설계·구축한다."
+      },
+      {
+        "name": "MLOps 및 AI 운영 체계 구축",
+        "detail": "모델 학습·배포·모니터링·피드백을 포함한 MLOps 파이프라인과 운영 프로세스를 설계·구현하여 지속적 개선과 확장이 가능한 운영 모델을 수립한다."
+      },
+      {
+        "name": "데이터 거버넌스·품질·보안·컴플라이언스",
+        "detail": "데이터 품질 관리, 접근 제어, 규제 준수를 포함한 엔터프라이즈 데이터 거버넌스 체계를 설계해 고품질·시의성 있는 데이터를 확보한다."
+      },
+      {
+        "name": "데이터 민주화 및 셀프서비스 분석 환경",
+        "detail": "비기술 사용자도 활용 가능한 셀프서비스 데이터·분석 환경을 구축해 조직 내 데이터 접근성을 높이고 데이터 기반 문화를 강화한다."
+      },
+      {
+        "name": "비즈니스 임팩트 측정 및 최적화",
+        "detail": "명확한 KPI와 측정 체계를 정의하고 실사용 데이터를 바탕으로 성과를 검증·개선해 정량적 비즈니스 임팩트를 도출한다."
+      }
+    ],
+    "strengths": [
+      "데이터 메쉬 원조로서의 전문성 - 데이터 메쉬 개념 제안 및 대규모 분산 데이터 아키텍처 구축 노하우 보유",
+      "AI + 모던 소프트웨어 엔지니어링의 결합 - DevOps·클라우드 네이티브·엔지니어링 중심의 구현 역량",
+      "End-to-End 지원 역량 - 전략 수립부터 설계·구현·운영까지 전체 여정을 단일 파트너로 지원",
+      "다양한 산업·글로벌 프로젝트 경험 - 재사용 가능한 프레임워크·가속기를 통한 빠른 ROI 달성 가능"
+    ],
+    "weaknesses": [
+      "비용 부담 - 글로벌 컨설팅 조직 특성상 단가가 높아 중소기업·스타트업에는 진입장벽이 있을 수 있음",
+      "인력 기반 서비스 - SaaS식 즉시 도입 가능한 패키지 솔루션이 아니라 프로젝트 기반으로 설계·구현해야 함",
+      "지역별 지원 편차 - 지사·팀이 없는 지역에서는 현지 언어·시차·현장 지원에 제약이 있을 수 있음"
+    ],
+    "use_cases": [
+      "그룹 전체 엔터프라이즈 데이터·AI 전략 및 로드맵 수립",
+      "데이터 메쉬 기반의 조직 내 분산 데이터 플랫폼 구축",
+      "AI 기반 개인화·추천·예측·자동화 서비스 개발 및 운영 체계 구축",
+      "셀프서비스 분석·데이터 제품 조직으로의 전환",
+      "대규모 AI 도입을 위한 MLOps·AI 운영 체계 수립"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "On-premise",
+      "Hybrid"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": false,
+      "price_range": "별도문의",
+      "pricing_model": "별도문의"
+    },
+    "target_company_size": [
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "ML플랫폼",
+    "mad_category": "Data & AI Consulting",
+    "mad_subcategory": "Data & AI Consulting",
+    "support_korean": "확인필요",
+    "has_api": false
+  },
+  "company": {
+    "id": "comp_thoughtworks",
+    "name": "Thoughtworks",
+    "description": "글로벌 소프트웨어 컨설팅·엔지니어링 기업으로 데이터·AI 전략부터 구현·운영까지 엔드투엔드 서비스를 제공한다."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Accenture Data & AI Consulting",
+        "comparison": "규모와 산업별 레퍼런스는 풍부하나 Thoughtworks보다 소프트웨어 엔지니어링·데이터 메쉬 선도성 측면은 상대적으로 덜 강조됨"
+      },
+      {
+        "name": "McKinsey QuantumBlack",
+        "comparison": "경영·전략 컨설팅 역량과 C-level 어드바이저 역할이 강점인 반면, Thoughtworks는 엔지니어링·제품 개발 역량이 더 강함"
+      },
+      {
+        "name": "Deloitte AI & Data Analytics",
+        "comparison": "규제·컴플라이언스 연계 프로젝트에 강점을 가지며 빅4의 컨설팅 범위를 제공, Thoughtworks는 애자일 개발·클라우드 네이티브 엔지니어링에 더 특화됨"
+      }
+    ],
+    "complements": [
+      {
+        "name": "AWS",
+        "direction": "downstream",
+        "use_case": "클라우드 기반 데이터 레이크·웨어하우스·ML 플랫폼(AWS S3, Redshift, SageMaker 등) 설계·구축 시 핵심 인프라로 활용"
+      },
+      {
+        "name": "DataHub",
+        "direction": "downstream",
+        "use_case": "데이터 메쉬 및 데이터 제품 중심 거버넌스 구현을 위한 메타데이터 관리·데이터 카탈로그로 연동"
+      },
+      {
+        "name": "Datadog",
+        "direction": "downstream",
+        "use_case": "데이터·AI 파이프라인과 모델의 모니터링, 로깅, 성능 추적을 위해 통합하여 운영 관측성 확보"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_thoughtworks_20251229_150859.json",
+    "converted_at": "2025-12-29T17:00:51.345954",
+    "original_collected_at": "2025-12-29T15:08:59.174377"
+  }
+}

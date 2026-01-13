@@ -1,0 +1,110 @@
+{
+  "solution": {
+    "id": "sol_anduril_lattice",
+    "name": "Anduril Lattice",
+    "description": "Anduril Lattice는 센서, 드론, 레이더 등 다양한 자산을 통합해 실시간 감시·위협 탐지·추적을 제공하는 AI 기반 자율 방위 플랫폼입니다. 전통적 방위 시스템의 느린 의사결정과 인간 의존성을 줄이고 AI 기반 자율적·실시간 데이터 처리로 전장 상황 인식을 강화합니다. 모듈러 통합과 비용 효율성을 통해 드론 스웜·해상·지상 작전에서 정보 우위를 제공합니다.",
+    "features": [
+      {
+        "name": "실시간 위협 탐지 및 분류",
+        "detail": "AI/ML로 센서·카메라·드론 데이터를 융합해 밀리초 단위로 위협을 자동 식별하고 우선순위화한다."
+      },
+      {
+        "name": "자율 작전 지원",
+        "detail": "인간-in-the-loop 또는 완전 자율 모드로 드론·무인 수상함 등을 제어하여 센서-to-shooter 실행 주기를 단축한다."
+      },
+      {
+        "name": "모듈러 통합",
+        "detail": "레거시 시스템과 신규 하드웨어(예: Ghost 드론, Roadrunner)를 연결해 다중 도메인 작전을 지원한다."
+      },
+      {
+        "name": "지속 감시",
+        "detail": "패시브 풀모션 영상 등으로 자동 위협 탐지 및 360도 상황 인식을 제공한다."
+      },
+      {
+        "name": "분산 컴퓨팅(엣지)",
+        "detail": "클라우드 의존 없이 엣지에서 데이터 융합·필터링을 수행해 연결 끊김 시에도 의사결정 우위를 유지한다."
+      },
+      {
+        "name": "UI 기반 명령 제어",
+        "detail": "직관적 인터페이스로 운영자 인지 부하를 줄이고 실시간 데이터 시각화를 제공한다."
+      }
+    ],
+    "strengths": [
+      "소프트웨어 중심 빠른 혁신 - 자체 R&D와 민첩한 제품 개발로 전통 방위업체 대비 빠른 기능 추가와 개선이 가능하다.",
+      "통합 네트워크 접근 - 드론·센서·소프트웨어를 포함한 전체 킬 체인을 소유해 종합 상황 인식을 제공한다.",
+      "비용 효율성 - 저비용 대량 생산 전략으로 레거시 고비용 시스템을 대체할 수 있는 잠재력이 있다.",
+      "AI 자율성 - 인간 의존을 최소화하고 실시간 처리로 경쟁사 대비 효율적 운영을 지원한다."
+    ],
+    "weaknesses": [
+      "정부 의존성 높음 - 주요 고객이 DoD·CBP 등 정부 기관으로 민간 시장 확장에 제한이 있다.",
+      "경쟁사 자원 열위 - Palantir, Microsoft 등 기존 대형업체의 광범위한 정부 관계와 자원에 비해 스케일링에서 도전이 있다.",
+      "공개 정보 부족 - 가격 및 상세 스펙이 비공개여서 외부 평가와 투명성이 낮다."
+    ],
+    "use_cases": [
+      "국경 안보 및 관할 경계 감시",
+      "군사 감시·정찰 및 전술 C4ISR 운영",
+      "counter-UAS(무인기 대응) 및 해상 작전의 자율 감시·대응"
+    ],
+    "deployment_type": [
+      "Hybrid"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": false,
+      "price_range": "확인필요",
+      "pricing_model": "별도문의"
+    },
+    "target_company_size": [
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "ML플랫폼",
+    "mad_category": "Applications - Industry",
+    "mad_subcategory": "Aerospace, Defense & Govtech",
+    "support_korean": "확인필요",
+    "has_api": "확인필요"
+  },
+  "company": {
+    "id": "comp_anduril",
+    "name": "Anduril",
+    "description": "미국의 방위 기술 회사로 AI 기반 자율 방위 시스템과 하드웨어-소프트웨어 통합 솔루션을 개발한다."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Palantir",
+        "comparison": "데이터 분석 강점은 있으나 하드웨어-소프트웨어 통합(킬 체인) 측면에서는 Anduril과 차별화됨."
+      },
+      {
+        "name": "Microsoft Azure Defense",
+        "comparison": "클라우드 기반 스케일링이 우수하지만 실시간 엣지 자율성에서는 Anduril이 우위에 있음."
+      },
+      {
+        "name": "Lockheed Martin",
+        "comparison": "레거시 하드웨어와 방대한 산업 역량이 있으나 소프트웨어 민첩성과 비용 효율성에서 Anduril이 경쟁력 있음."
+      }
+    ],
+    "complements": [
+      {
+        "name": "Kubernetes",
+        "direction": "upstream",
+        "use_case": "Lattice의 컨테이너 오케스트레이션 및 스케일링 용도(확인필요)."
+      },
+      {
+        "name": "Numerica Radar",
+        "direction": "parallel",
+        "use_case": "레이더 데이터 통합으로 전장 인식 강화."
+      },
+      {
+        "name": "Ghost 드론",
+        "direction": "downstream",
+        "use_case": "자율 정찰 및 데이터 수집을 위한 하드웨어 연동."
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_anduril_20251229_145855.json",
+    "converted_at": "2025-12-29T15:58:00.096947",
+    "original_collected_at": "2025-12-29T14:58:55.865351"
+  }
+}

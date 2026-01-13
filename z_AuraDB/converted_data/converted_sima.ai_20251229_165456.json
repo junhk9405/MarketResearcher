@@ -1,0 +1,110 @@
+{
+  "solution": {
+    "id": "sol_sima_ai",
+    "name": "SiMa.ai MLSoC (Modalix, Palette, LLiMA)",
+    "description": "SiMa.ai는 Modalix MLSoC 하드웨어와 Palette/LLiMA 소프트웨어를 결합한 소프트웨어 중심 엣지 AI 솔루션으로, 저전력 환경에서 고성능 ML 추론과 실시간 피지컬 AI 기능을 제공한다. 클라우드 의존도를 낮춰 지연을 최소화하고 프라이버시를 강화하며, 개발자가 하드웨어 변경 없이 다양한 AI 모델을 빠르게 최적화·배포할 수 있도록 돕는다. 드론, 로봇, 산업 장비, 차량 내 대화형 AI 등 실세계 엣지 애플리케이션을 위한 실시간 인식·추론·의사결정 문제를 해결한다.",
+    "features": [
+      {
+        "name": "저전력 고성능 ML 추론",
+        "detail": "Modalix MLSoC가 다양한 AI 워크로드를 낮은 전력 소모로 처리해 실시간 비디오 스트림 등 엣지 추론을 클라우드 없이 수행한다."
+      },
+      {
+        "name": "Palette Edgematic 소프트웨어",
+        "detail": "개발자가 엣지 AI 애플리케이션을 손쉽게 빌드·최적화할 수 있는 툴체인으로, 모델 배포를 단순화하는 'push button' 경험을 제공한다."
+      },
+      {
+        "name": "LLiMA 프레임워크",
+        "detail": "피지컬 AI용 LLM/GenAI 모델을 Modalix에 자동으로 양자화·컴파일해 배포하며, 사전 최적화된 Model Zoo를 통해 빠른 적용을 지원한다."
+      },
+      {
+        "name": "실시간 객체 탐지·추적",
+        "detail": "CenterNet/YOLO 기반 객체 탐지와 ReID·Kalman Filter 기반 추적을 통해 리테일 존 분석 등 실시간 비전 애플리케이션을 지원한다."
+      },
+      {
+        "name": "다양한 인터페이스 및 통합",
+        "detail": "MIPI 카메라, 이더넷, PCIe 등을 지원하며 Cisco 등 파트너와 연동해 산업용 네트워킹과 원격 관리를 제공한다."
+      }
+    ],
+    "strengths": [
+      "에너지 효율 우위 - GPU 대비 낮은 전력으로 엣지에서 높은 와트당 성능 제공, 산업 환경에서 실시간 처리 및 프라이버시 강화",
+      "소프트웨어 중심 쉬운 배포 - Palette/LLiMA를 통한 하드웨어 변경 없이 모델 최적화·배포 가능, 프로토타입에서 양산까지 전환 용이",
+      "피지컬 AI 특화 - Arm 기반 유연 아키텍처로 로보틱스·자율주행 등 실세계 애플리케이션에서 GenAI/LLM 네이티브 지원",
+      "파트너십 생태계 - Cisco, Synopsys, 세렌스AI 등과의 협업으로 네트워킹·EDA·대화형 AI 통합 우수"
+    ],
+    "weaknesses": [
+      "특화 하드웨어 의존 - Modalix MLSoC 전용으로 범용 서버와의 호환성 낮아 기존 인프라 마이그레이션이 어려움",
+      "가격·접근성 불투명 - 상용 하드웨어 중심으로 초기 비용 부담이 크고 소규모 테스트용 무료 옵션 부족",
+      "대규모 클라우드 워크로드 부적합 - 엣지 특화 설계로 중앙 집중식 고용량 처리에는 제한적일 가능성 (확인필요)"
+    ],
+    "use_cases": [
+      "스마트 제조: 예측 유지보수·품질 검사 등 실시간 엣지 비전 기반 분석",
+      "산업 로보틱스: 객체 탐지·회피 및 로봇 제어용 실시간 추론",
+      "리테일: 실시간 존 분석, 방문자 카운팅 및 재고 관리",
+      "자동차: 차량 내 대화형 AI 및 실시간 비전 보조",
+      "에너지: 분산된 그리드 모니터링 및 이상 감지"
+    ],
+    "deployment_type": [
+      "On-premise",
+      "Hybrid"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": false,
+      "price_range": "확인필요",
+      "pricing_model": "별도문의"
+    },
+    "target_company_size": [
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Hardware",
+    "functional_role": "ML플랫폼",
+    "mad_category": "Machine Learning & Artificial Intelligence - Run & Deploy",
+    "mad_subcategory": "Edge AI",
+    "support_korean": "확인필요",
+    "has_api": "확인필요"
+  },
+  "company": {
+    "id": "comp_sima_ai",
+    "name": "SiMa.ai",
+    "description": "엣지 디바이스용 소프트웨어 중심 MLSoC와 툴체인을 제공해 저전력 고성능 AI/ML을 실세계 장치에 구현하는 기업."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "NVIDIA Jetson",
+        "comparison": "GPU 기반 엣지 플랫폼으로 성능은 높지만 전력 소모가 크며, SiMa.ai는 MLSoC로 와트당 성능 및 전력 효율에서 차별화됨."
+      },
+      {
+        "name": "Qualcomm AI Engine",
+        "comparison": "모바일 엣지에 최적화된 솔루션이나 산업용 피지컬 AI와 GenAI/LLM 네이티브 지원 측면에서 Modalix가 차별화됨."
+      },
+      {
+        "name": "Google Coral",
+        "comparison": "저비용 TPU 기반 엣지 가속기지만 통합 소프트웨어 생태계 측면에서는 Palette/LLiMA 같은 솔루션이 부족함."
+      }
+    ],
+    "complements": [
+      {
+        "name": "Cisco IE3500",
+        "direction": "downstream",
+        "use_case": "산업 네트워킹과 엣지 디바이스의 안전한 원격 관리 및 실시간 데이터 전달 연동"
+      },
+      {
+        "name": "Synopsys EDA",
+        "direction": "parallel",
+        "use_case": "AI 실리콘 설계·에뮬레이션을 통한 Modalix SoC 양산 가속 및 검증"
+      },
+      {
+        "name": "세렌스AI CaLLM Edge",
+        "direction": "downstream",
+        "use_case": "차량 내 초저지연 대화형 AI를 위한 엣지-클라우드 하이브리드 통합"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_sima_ai_20251229_151728.json",
+    "converted_at": "2025-12-29T16:54:56.249608",
+    "original_collected_at": "2025-12-29T15:17:28.930400"
+  }
+}

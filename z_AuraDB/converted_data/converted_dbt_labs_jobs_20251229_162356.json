@@ -1,0 +1,118 @@
+{
+  "solution": {
+    "id": "sol_dbt_jobs",
+    "name": "dbt Labs Jobs",
+    "description": "dbt는 데이터 웨어하우스 내에서 SQL 기반으로 신뢰할 수 있는 변환 파이프라인을 구축하는 도구로, ELT의 Transform 단계를 자동화하고 표준화합니다. 버전 관리, 자동테스트, 문서화, CI/CD 통합을 통해 데이터 품질과 거버넌스를 강화하여 AI/분석 워크로드의 신뢰성을 높입니다. 클라우드 및 온프레미스 환경에서 운영 가능하며 비용 최적화와 개발자 생산성 향상이 핵심 가치입니다.",
+    "features": [
+      {
+        "name": "SQL 기반 데이터 변환",
+        "detail": "데이터 웨어하우스 내부에서 SQL로 모듈화된 데이터 모델을 정의해 표준화된 고품질 데이터셋을 생성합니다."
+      },
+      {
+        "name": "자동 테스트 및 문서화",
+        "detail": "모델 빌드 시 데이터 유효성 테스트를 자동 실행하고 라인리지·의존성·신선도 등 문서를 자동 생성합니다."
+      },
+      {
+        "name": "버전관리 및 CI/CD 통합",
+        "detail": "Git 연동을 통해 PR 리뷰, 스테이징/프로덕션 배포와 변경사항 사전 검증을 지원합니다."
+      },
+      {
+        "name": "Fusion 엔진",
+        "detail": "초고속 성능의 엔진으로 개발자 경험을 개선하고 컴퓨트 비용 효율성을 제공합니다."
+      },
+      {
+        "name": "dbt Copilot",
+        "detail": "AI 기반 개발 보조 기능으로 분석 작업 범위 정의와 라이프사이클 거버넌스를 가속화합니다."
+      },
+      {
+        "name": "컴퓨트 최적화",
+        "detail": "비효율 모델 식별 및 자동 권고로 데이터 플랫폼 운영 비용을 절감합니다."
+      },
+      {
+        "name": "라인리지 및 노출 추적",
+        "detail": "데이터 자산의 의존성과 다운스트림(예: BI, LLM, API) 사용을 추적해 신뢰성을 확보합니다."
+      }
+    ],
+    "strengths": [
+      "소프트웨어 엔지니어링 적용 - 데이터 자산을 코드처럼 관리하여 워크플로 생산성 및 거버넌스 강화",
+      "광범위한 통합 - Snowflake, Databricks 등 주요 데이터 스택과의 원활한 연동",
+      "AI/분석 최적화 - 고품질 데이터로 AI 입력을 개선하고 많은 조직에서 검증된 채택 사례 보유",
+      "비용 효율 - 자동화·최적화 기능으로 플랫폼 비용을 절감하고 효율성 전환 지원"
+    ],
+    "weaknesses": [
+      "SQL 중심 - 복잡한 비-SQL 로직 처리에 제약이 있어 고급 프로그래밍 필요 시 부적합할 수 있음",
+      "웨어하우스 의존 - ELT/웨어하우스 기반 환경에 최적화되어 전통 ETL이나 일부 온프레미스 시나리오에는 제한적",
+      "학습 곡선 - 소프트웨어 엔지니어링 베스트프랙티스 도입으로 초기 학습 비용 발생"
+    ],
+    "use_cases": [
+      "현대 ELT 파이프라인의 Transform 단계 자동화 및 표준화",
+      "AI/ML 모델 입력 데이터의 거버넌스 및 품질 보증",
+      "BI/분석 대시보드용 신뢰 가능한 데이터셋 생성 및 배포"
+    ],
+    "deployment_type": [
+      "On-premise",
+      "Cloud",
+      "SaaS"
+    ],
+    "license_type": "오픈소스",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "별도문의",
+      "pricing_model": "별도문의"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "데이터파이프라인",
+    "mad_category": "Infrastructure - Integrate & Operate",
+    "mad_subcategory": "Orchestration",
+    "support_korean": false,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_dbt_labs",
+    "name": "dbt Labs",
+    "description": "데이터 변환(Transform) 도구인 dbt를 개발·제공하는 회사로 데이터 거버넌스와 엔지니어링 중심의 생산성 향상에 주력합니다."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Apache Airflow",
+        "comparison": "워크플로 오케스트레이션 중심 솔루션으로, Airflow는 광범위한 작업 스케줄링에 강점이 있고 dbt는 SQL 기반 변환과 모델링에 특화되어 더 간단한 데이터 변환 워크플로 제공"
+      },
+      {
+        "name": "Matillion",
+        "comparison": "상용 ETL/ELT 툴로 GUI 기반 통합에 강점이 있으며, dbt는 오픈소스 SQL 코드 중심 접근으로 비용 및 유연성 측면에서 차별화"
+      },
+      {
+        "name": "FiveTran",
+        "comparison": "데이터 통합(ingest)에 특화된 솔루션으로, dbt는 변환(Transform) 단계에 집중해 통합 후 데이터 정제·모델링을 담당"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Snowflake",
+        "direction": "downstream",
+        "use_case": "데이터 웨어하우스 저장 및 컴퓨트 제공처로 dbt 모델 실행과 저장소 역할"
+      },
+      {
+        "name": "Databricks",
+        "direction": "downstream",
+        "use_case": "Lakehouse 환경에서 dbt 모델을 배포하고 AI 워크로드와 연동"
+      },
+      {
+        "name": "Kubernetes",
+        "direction": "parallel",
+        "use_case": "dbt Cloud 또는 관련 서비스의 배포·스케일링을 위한 컨테이너 오케스트레이션"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_dbt_labs_jobs_20251229_153416.json",
+    "converted_at": "2025-12-29T16:23:56.050424",
+    "original_collected_at": "2025-12-29T15:34:16.614819"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "solution": {
+    "id": "sol_perplexity_web_api",
+    "name": "Perplexity Web API",
+    "description": "Perplexity Web API는 Perplexity AI가 제공하는 실시간 웹 검색 API로, 지속적으로 업데이트되는 웹 인덱스에서 최신 정보를 랭킹된 구조화된 형태로 반환한다. LLM과 결합해 하이브리드 검색을 지원하며 도메인·언어·지역 필터링과 콘텐츠 추출 제어를 제공해 사실 기반 인용 가능한 응답을 생성한다. 핵심 가치는 최신 실시간 웹 액세스와 인용 가능한 사실 기반 응답으로, 연구·요약·사실검증 등 신뢰성 높은 애플리케이션의 한계를 해결한다.",
+    "features": [
+      {
+        "name": "실시간 웹 검색",
+        "detail": "수백억 웹페이지 인덱스에서 수만 페이지/초로 업데이트되는 최신 랭킹 결과를 반환하며, 제목·URL·스니펫 등 JSON 형식으로 제공"
+      },
+      {
+        "name": "도메인/언어/지역 필터링",
+        "detail": "특정 도메인 허용/차단, ISO 국가 코드 및 언어 지정으로 검색 결과 정제 가능"
+      },
+      {
+        "name": "멀티 쿼리 및 배치 검색",
+        "detail": "한 요청에 최대 5개 쿼리를 실행해 배치 처리 및 결과 그룹화 지원"
+      },
+      {
+        "name": "콘텐츠 추출 제어",
+        "detail": "max_tokens_per_page(기본 2048)와 max_tokens(기본 25,000, 최대 1M) 등으로 페이지당·요청당 추출 토큰을 조절"
+      },
+      {
+        "name": "온라인 모델 통합",
+        "detail": "sonar-medium-online 등 실시간 웹 액세스 모델을 통해 현재 이벤트 처리 및 인용 포함 응답 생성 지원"
+      },
+      {
+        "name": "멀티모달 및 에이전트 기능",
+        "detail": "비디오 업로드/분석, 음성 상호작용, URL 콘텐츠 통합 및 다단계 추론·동적 도구 실행(웹 검색, Python) 지원"
+      }
+    ],
+    "strengths": [
+      "실시간 웹 통합 우위 - 최신 사실과 인용 제공으로 오프라인 LLM의 오래된 지식 한계 보완",
+      "구조화된 고정밀 결과 - 문서 단위 세분화 및 스니펫 랭킹으로 AI 파이프라인 통합 시 전처리 최소화",
+      "쉬운 통합성 - REST API 및 다언어 클라이언트(Python/Java 등)로 빠른 도입 가능",
+      "고급 필터링과 확장성 - 도메인/지역/멀티쿼리 필터와 멀티모달 기능으로 엔터프라이즈 연구에 적합"
+    ],
+    "weaknesses": [
+      "예측 불가능성 - 실시간 웹 의존으로 결과 변동성이 높아 정적 지식 기반 작업에는 부적합",
+      "비용 증가 - 온라인 모델과 많은 결과/토큰 사용 시 비용 상승으로 대량 처리의 경제성 저하 가능",
+      "속도 vs 포괄성 트레이드오프 - 높은 토큰 추출 시 처리 시간 증가"
+    ],
+    "use_cases": [
+      "뉴스 요약 및 실시간 사건 요약",
+      "사실 확인(fact-checking) 및 연구용 인용 포함 답변 생성",
+      "RAG(하이브리드 검색) 파이프라인에서 최신 웹 증거 수집",
+      "음성/비디오 기반의 연구 및 분석 애플리케이션"
+    ],
+    "deployment_type": [
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": "확인필요",
+      "price_range": "확인필요",
+      "pricing_model": "사용량 기반"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "에이전트프레임워크",
+    "mad_category": "Data Sources & APIs",
+    "mad_subcategory": "Web Search & Crawl APIs",
+    "support_korean": "확인필요",
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_perplexity_ai",
+    "name": "Perplexity AI",
+    "description": "Perplexity AI는 실시간 웹 기반 검색과 AI 응답 생성을 제공하는 서비스 제공업체이다."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "OpenAI Search API",
+        "comparison": "오프라인 지식 기반으로 실시간 웹 액세스와 인용을 제공하는 Perplexity에 비해 웹 실시간성 및 인용 우위는 낮음"
+      }
+    ],
+    "complements": [
+      {
+        "name": "LangChain",
+        "direction": "downstream",
+        "use_case": "RAG 파이프라인 구축 및 검색 결과 체이닝 용도"
+      },
+      {
+        "name": "Pinecone",
+        "direction": "downstream",
+        "use_case": "검색 결과의 벡터 임베딩 저장 및 재사용"
+      },
+      {
+        "name": "Kubernetes",
+        "direction": "parallel",
+        "use_case": "대규모 API 호출 스케일링 및 오케스트레이션"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_perplexity_web_api_20251229_154800.json",
+    "converted_at": "2025-12-29T16:51:35.955527",
+    "original_collected_at": "2025-12-29T15:48:00.211102"
+  }
+}

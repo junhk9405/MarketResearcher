@@ -1,0 +1,104 @@
+{
+  "solution": {
+    "id": "sol_snowflake_iceberg_polaris_unistore",
+    "name": "Snowflake Iceberg / Apache Polaris / Unistore",
+    "description": "Snowflake의 Iceberg 네이티브 지원, 오픈소스 Polaris 카탈로그, Unistore 하이브리드 테이블 기능을 통합한 솔루션군으로서, 오픈 포맷 기반 멀티엔진 레이크하우스와 트랜잭션·분석 통합 워크로드를 지원한다. Iceberg 네이티브 테이블과 Polaris 카탈로그를 통해 Spark, Trino, Flink 등 여러 엔진과 메타데이터를 공유하면서도 Snowflake의 성능·보안·거버넌스를 활용할 수 있다. Unistore(Hybrid Tables)는 OLTP 수준의 단건 읽기·쓰기와 강한 일관성을 제공하고 즉시 분석이 가능한 데이터 플랫폼 통합을 목표로 한다. 핵심 가치는 데이터 이동 최소화, 단일 거버넌스 계층, 멀티엔진 상호운용성 및 실시간 트랜잭션+분석 통합이다.",
+    "features": [
+      {
+        "name": "Iceberg 네이티브 테이블 지원",
+        "detail": "Snowflake 엔진이 Apache Iceberg 테이블 포맷을 네이티브로 인식하여 DDL/DML, 타임트래블, 트랜잭션 일관성 등을 제공하고 Iceberg의 스냅샷·매니페스트 구조를 활용한다."
+      },
+      {
+        "name": "Managed vs External Iceberg",
+        "detail": "Managed Iceberg는 메타데이터와 파일을 Snowflake가 관리하고, External Iceberg는 S3 등 외부 스토리지를 참조해 데이터 재복제 없이 분석 가능하다."
+      },
+      {
+        "name": "Apache Polaris Catalog (오픈 메타스토어)",
+        "detail": "Polaris는 Iceberg REST Catalog API 기반의 클라우드 네이티브 카탈로그로 여러 엔진이 단일 Iceberg 메타데이터를 공유하도록 지원하며, 오픈소스 또는 Snowflake 관리형 서비스로 사용 가능하다."
+      },
+      {
+        "name": "Horizon Catalog 연동 거버넌스",
+        "detail": "Snowflake Horizon Catalog와 연동해 검색, 태깅, 행/열 수준 보안 등 중앙화된 거버넌스 정책을 Iceberg 테이블에 적용할 수 있다."
+      },
+      {
+        "name": "Unistore (Hybrid Tables)",
+        "detail": "OLTP와 OLAP을 단일 플랫폼·단일 테이블에서 지원하여 강한 일관성의 단건 읽기/쓰기와 즉시 분석 가능성을 제공, 별도 ETL 없이 실시간 분석 및 앱 백엔드를 통합한다."
+      },
+      {
+        "name": "스키마 및 파티션 진화 지원",
+        "detail": "Iceberg의 스키마 진화 및 파티션 전략을 활용해 컬럼 추가/변경과 파티션 변경 시에도 기존 파이프라인 영향 최소화."
+      }
+    ],
+    "strengths": [
+      "고성능·서버리스 엔진 + 오픈 포맷 - Snowflake 관리형 엔진 위에서 Iceberg의 오픈 포맷 호환성을 결합해 운영 편의성과 성능 확보",
+      "데이터 이동 최소화 - 외부 Iceberg 테이블을 직접 쿼리해 S3 등의 데이터를 재적재하지 않고 분석 가능",
+      "단일 거버넌스·보안 계층 - Horizon Catalog와 연동해 Iceberg 포함 자산에 중앙화된 보안·검색·정책 적용"
+    ],
+    "weaknesses": [
+      "기능 동등성 차이 - Iceberg 테이블은 Dynamic Tables나 일부 Snowflake 고급 기능에서 기능 차이가 있어 동일 기능 제공이 제한적일 수 있음",
+      "벤더 종속성 - Iceberg 포맷은 오픈소스지만 관리·거버넌스·자동 최적화 등 일부 기능은 Snowflake 플랫폼에 종속",
+      "비용 구조 복잡성 - 외부 스토리지 비용과 Snowflake 컴퓨트 비용을 함께 고려해야 해 비용 예측이 복잡"
+    ],
+    "use_cases": [
+      "S3 기반 Iceberg 레이크를 Snowflake에서 분석·거버넌스 통합",
+      "Databricks/Spark, Trino 등 멀티 엔진과 데이터 복제 없이 단일 Iceberg 데이터를 공유하는 레이크하우스",
+      "실시간 분석·앱 백엔드 통합: Unistore를 활용한 OLTP+OLAP 통합 시나리오"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS",
+      "On-premise",
+      "Hybrid"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": false,
+      "price_range": "별도문의",
+      "pricing_model": "사용량"
+    },
+    "target_company_size": [
+      "Startup",
+      "Enterprise"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "데이터웨어하우스",
+    "mad_category": "Infrastructure - Store & Stream",
+    "mad_subcategory": "Data Lakes/Lakehouses",
+    "support_korean": false,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_snowflake",
+    "name": "Snowflake",
+    "description": "클라우드 기반 데이터 플랫폼을 제공하는 기업으로, 데이터 웨어하우스, 레이크하우스, 데이터 공유 및 거버넌스 기능을 중심으로 서비스함."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Databricks Lakehouse",
+        "comparison": "Databricks는 Spark 중심 런타임과 Unity Catalog 기반의 통합을 제공하며 Spark 워크로드에 최적화된 반면, Snowflake는 관리형 SQL 엔진과 거버넌스 중심의 사용성을 강점으로 경쟁."
+      },
+      {
+        "name": "AWS Glue Data Catalog",
+        "comparison": "AWS Glue Data Catalog는 AWS 네이티브 카탈로그 및 관리형 메타데이터 서비스를 제공하며, Polaris는 멀티엔진·벤더 중립성을 강조하는 차별점이 있음."
+      }
+    ],
+    "complements": [
+      {
+        "name": "Apache Spark",
+        "direction": "parallel",
+        "use_case": "배치/스트리밍 처리 엔진으로 Polaris/Snowflake에서 관리하는 동일한 Iceberg 테이블을 사용해 데이터 처리 및 변환 수행"
+      },
+      {
+        "name": "Trino",
+        "direction": "parallel",
+        "use_case": "분산 SQL 엔진으로 Snowflake/Polaris가 관리하는 Iceberg 테이블에 대해 저지연 쿼리 또는 멀티테넌트 쿼리 수행"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_snowflake_iceberg___polaris___unistore_20251229_151221.json",
+    "converted_at": "2025-12-29T16:57:47.173127",
+    "original_collected_at": "2025-12-29T15:12:21.931837"
+  }
+}

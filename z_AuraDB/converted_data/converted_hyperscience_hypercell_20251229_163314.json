@@ -1,0 +1,116 @@
+{
+  "solution": {
+    "id": "sol_hyperscience_hypercell",
+    "name": "Hyperscience Hypercell",
+    "description": "Hyperscience Hypercell은 AI 기반으로 복잡한 비정형 문서를 자동으로 추출·분류·처리하여 백오피스 프로세스를 자동화하는 엔터프라이즈 플랫폼이다. LLM 및 RAG 준비 데이터를 지속적이고 정확하게 생성하여 백오피스 데이터 처리 한계를 해결한다. 모듈러 아키텍처로 비용 효율적·확장 가능한 문서 이해와 GenAI 통합을 제공한다.",
+    "features": [
+      {
+        "name": "고정밀 문서 추출 및 분류",
+        "detail": "머신러닝 기반 비정형·수기 문서 처리로 필드 수준 99.5% 정확도(FLAT) 달성 및 핵심 필드에 정확도 임계값 설정 가능."
+      },
+      {
+        "name": "Vision Language Model(VLM) 지원",
+        "detail": "GPU 최적화된 자체 ORCA VLM을 통해 시각적으로 복잡한 문서 이해 및 LLM/RAG용 데이터 변환 지원."
+      },
+      {
+        "name": "모듈러 아키텍처(Blocks & Flows)",
+        "detail": "필요한 AI 컴포넌트만 활성화해 처리 시간·비용·정확도 최적화하고 동적 워크플로 진화를 지원."
+      },
+      {
+        "name": "Human-in-the-loop 및 Expert-in-the-loop",
+        "detail": "직관적 인터페이스로 데이터 검증과 모델 미세조정이 가능하며 지속 학습으로 정확도 향상."
+      },
+      {
+        "name": "워크플로 오케스트레이션",
+        "detail": "문서 수집부터 의사결정까지 지능형 라우팅·자동화를 제공하고 LLM 통합으로 AI 기반 의사결정 지원."
+      },
+      {
+        "name": "다양한 LLM 호환",
+        "detail": "Mistral, Llama3, GPT 계열 등 다수 LLM과 호환되며 CPU/GPU 기반 비용 효율적 실행을 지원."
+      },
+      {
+        "name": "자동 오류 처리",
+        "detail": "운영 태스크 자동 설정으로 문서 워크플로의 오류를 자동으로 처리하고 효율화."
+      }
+    ],
+    "strengths": [
+      "최고 수준 정확도와 자동화율 - 필드 수준 99.5% 정확도 및 98% 자동화율로 높은 비즈니스 신뢰성 제공.",
+      "모듈러·확장성 - Blocks/Flows 아키텍처로 유연한 커스터마이징과 새로운 문서 유형에 빠른 적응 가능.",
+      "인프라 유연성 및 규제준수 - 멀티클라우드·온프레미스 지원과 SOC2·FedRAMP High 등 규제 산업 지원.",
+      "GenAI 특화 - 백오피스 문서를 LLM/RAG 데이터로 변환해 에이전트 AI 애플리케이션 가속화."
+    ],
+    "weaknesses": [
+      "복잡한 초기 설정 - no-code 트레이너가 있어도 고급 모델 최적화는 전문 지식과 리소스 필요.",
+      "가격 비공개 및 엔터프라이즈 중심 - 스타트업·소규모 조직에는 비용·도입 장벽이 될 수 있음.",
+      "특정 하드웨어 의존 가능성 - ORCA 모델의 GPU 최적화로 고성능 인프라 요구(확인필요)."
+    ],
+    "use_cases": [
+      "대기업·규제 산업의 고볼륨 비정형 문서 처리(청구서, 보험 청구서, 의료 보고서, 법률 문서) 자동화",
+      "백오피스 하이퍼오토메이션과 GenAI 통합(예: 청구 상태 요약·승인 추천)으로 업무 효율화"
+    ],
+    "deployment_type": [
+      "On-premise",
+      "Cloud",
+      "SaaS",
+      "Hybrid"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": "확인필요",
+      "price_range": "별도문의",
+      "pricing_model": "별도문의"
+    },
+    "target_company_size": [
+      "Enterprise"
+    ],
+    "tech_layer": "Infrastructure",
+    "functional_role": "문서AI",
+    "mad_category": "Infrastructure - Integrate & Operate",
+    "mad_subcategory": "Unstructured & Vector ETL",
+    "support_korean": "확인필요",
+    "has_api": "확인필요"
+  },
+  "company": {
+    "id": "comp_hyperscience",
+    "name": "Hyperscience",
+    "description": "Hyperscience는 AI 기반 문서 자동화 플랫폼을 제공하는 기업이다."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Abbyy FlexiCapture",
+        "comparison": "OCR 중심 문서 캡처에 강점이나 GenAI 및 모듈러 아키텍처 측면에서 Hypercell 대비 약점이 있음."
+      },
+      {
+        "name": "Kofax Intelligent Automation",
+        "comparison": "RPA 통합에서 강점을 보이지만 99.5% 정확도 및 VLM 지원에서는 Hypercell이 우위."
+      },
+      {
+        "name": "Rossum",
+        "comparison": "AI 기반 IDP 기능을 제공하나 멀티클라우드 및 FedRAMP 준수 면에서 Hypercell에 미달."
+      }
+    ],
+    "complements": [
+      {
+        "name": "Kubernetes",
+        "direction": "upstream",
+        "use_case": "Platform 계층에서 스케일링 및 컨테이너 오케스트레이션 연동"
+      },
+      {
+        "name": "Google Cloud Platform",
+        "direction": "upstream",
+        "use_case": "멀티클라우드 배포 및 규제 준수를 위한 인프라 제공"
+      },
+      {
+        "name": "Mistral Large LLM",
+        "direction": "downstream",
+        "use_case": "Application 계층 GenAI 파이프라인에서 RAG용 LLM으로 활용"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_hyperscience_hypercell_20251229_154543.json",
+    "converted_at": "2025-12-29T16:33:14.512767",
+    "original_collected_at": "2025-12-29T15:45:43.175832"
+  }
+}

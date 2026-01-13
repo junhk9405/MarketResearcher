@@ -1,0 +1,117 @@
+{
+  "solution": {
+    "id": "sol_databricks_notebooks",
+    "name": "Databricks Notebooks",
+    "description": "Databricks 플랫폼 내의 인터랙티브 코딩 캔버스로, 여러 언어(Python/SQL/Scala/R)로 코드 작성·실행·시각화·문서화를 하나의 노트북에서 통합 수행합니다. 데이터 탐색에서 모델링·오케스트레이션까지 협업 워크플로를 지원해 팀 기반 ML/데이터 사이언스 생산성을 향상시킵니다. 맥락 인식 AI 어시스턴트와 자동 버전 관리로 반복 작업과 보일러플레이트를 줄이고, Databricks 데이터 인텔리전스 플랫폼과 원활히 연동됩니다.",
+    "features": [
+      {
+        "name": "실시간 협업 편집",
+        "detail": "여러 사용자가 동시 편집 가능하며 인라인 댓글과 멘션으로 공동 작업을 지원합니다."
+      },
+      {
+        "name": "셀 기반 인터랙티브 실행",
+        "detail": "Markdown 셀과 코드 셀을 독립 실행해 텍스트·표·플롯 출력을 즉시 확인할 수 있습니다."
+      },
+      {
+        "name": "자동 버전 관리",
+        "detail": "모든 변경 사항을 추적하고 이전 버전 미리보기 및 복원으로 코드 무결성을 유지합니다."
+      },
+      {
+        "name": "내장 시각화 및 AI 어시스턴트",
+        "detail": "차트/대시보드 자동 렌더링과 Databricks Assistant로 자연어 쿼리·코드 생성을 지원합니다."
+      },
+      {
+        "name": "자동화 및 스케줄링",
+        "detail": "Jobs UI를 통해 Cron 기반 주기적 실행 또는 이벤트 트리거로 워크플로 자동화가 가능합니다."
+      },
+      {
+        "name": "Git 통합 및 모듈화",
+        "detail": "외부 리포지토리 연동과 %run 명령어로 재사용 가능한 코드 스니펫을 모듈화할 수 있습니다."
+      },
+      {
+        "name": "디버깅 및 UI 향상",
+        "detail": "인터랙티브 디버거, Focus Mode, Split View, Find-and-Replace 등으로 개발 효율성을 높입니다."
+      }
+    ],
+    "strengths": [
+      "협업 및 생산성 우위 - 실시간 공동 편집과 AI 어시스턴트로 팀 기반 작업 효율이 높고 데이터 여정 전체를 지원함",
+      "통합 데이터 인텔리전스 - 데이터 라인니지/인기 테이블 제안 및 내장 시각화로 분석 속도 향상",
+      "확장성 및 자동화 - 클러스터 동적 연결과 Jobs로 대규모 ML 워크플로를 쉽게 스케일링 및 스케줄링 가능",
+      "사용성 향상 - 최신 UI(Interactive Debugger, Web Terminal)로 디버깅과 탐색이 직관적임"
+    ],
+    "weaknesses": [
+      "셀 용량 제한 - 각 셀 입력 10MB, 출력 20MB로 대용량 데이터 처리에 제약이 있음",
+      "플랫폼 종속성 - Databricks 환경에 최적화되어 독립 실행(Jupyter로 완전 이전)이나 온프레미스 단독 사용이 어려움",
+      "비용 관리 필요 - 컴퓨트 사용량 기반 과금으로 장기 실행 시 비용이 증가할 수 있음"
+    ],
+    "use_cases": [
+      "대규모 팀의 데이터 탐색(EDA) 및 협업 기반 분석",
+      "ML 모델 개발·검증·배포 워크플로 우선화",
+      "SQL 기반 분석 파이프라인 및 팀 공유 대시보드 구축"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "수백~수만 달러/월 (확인필요)",
+      "pricing_model": "사용량 기반"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "ML플랫폼",
+    "mad_category": "Machine Learning & Artificial Intelligence - Operate & Supply",
+    "mad_subcategory": "Data Science",
+    "support_korean": true,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_databricks",
+    "name": "Databricks",
+    "description": "데이터 엔지니어링·데이터 분석·ML 워크로드를 위한 통합 데이터 인텔리전스 플랫폼 제공업체."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Jupyter Notebook",
+        "comparison": "오픈소스 기반의 노트북 환경으로 범용성이 높지만 실시간 협업, 기업용 버전 관리 및 대규모 스케일링 측면에서 Databricks 대비 열위."
+      },
+      {
+        "name": "Google Colab",
+        "comparison": "무료 GPU 제공 등 개인·연구자 친화적이나 Git 통합 및 자동화, 엔터프라이즈 협업 기능은 Databricks보다 약함."
+      },
+      {
+        "name": "Amazon SageMaker Studio Notebooks",
+        "comparison": "AWS 중심 통합 개발 환경으로 노트북 기능을 제공하나 데이터 라인니지 및 AI 어시스턴트 통합 측면에서 Databricks와 차별점 존재."
+      }
+    ],
+    "complements": [
+      {
+        "name": "Databricks Clusters",
+        "direction": "downstream",
+        "use_case": "노트북 실행을 위한 컴퓨트 자원 동적 할당 및 실행 환경 제공"
+      },
+      {
+        "name": "MLflow",
+        "direction": "parallel",
+        "use_case": "노트북 기반 실험 추적 및 모델 관리 연동"
+      },
+      {
+        "name": "Unity Catalog",
+        "direction": "upstream",
+        "use_case": "데이터 거버넌스·라인니지 제공으로 노트북 내 데이터 접근 및 보안 최적화"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_databricks_notebooks_20251229_151418.json",
+    "converted_at": "2025-12-29T16:20:10.790834",
+    "original_collected_at": "2025-12-29T15:14:18.035493"
+  }
+}

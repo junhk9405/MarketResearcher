@@ -1,0 +1,118 @@
+{
+  "solution": {
+    "id": "sol_elevenlabs",
+    "name": "ElevenLabs",
+    "description": "ElevenLabs는 AI 기반 음성 합성 및 음성 에이전트 플랫폼으로, 텍스트를 인간처럼 자연스럽고 감정 표현이 풍부한 음성으로 변환합니다. 콘텐츠 제작 시간 단축과 브랜드 음성 일관성 유지, 실시간 대화형 음성 에이전트 구현을 목표로 합니다. 핵심 가치는 초현실적 표현력과 초저지연(100ms 미만) 실시간 상호작용으로, 크리에이터·기업 고객 서비스·언어 장애인을 위한 새로운 소통 기회를 제공합니다.",
+    "features": [
+      {
+        "name": "초현실적 TTS 생성",
+        "detail": "70+ 언어, 5000+ 자연스러운 AI 음성 지원; 감정·억양·리듬을 세밀하게 제어하여 매우 인간적인 음성 합성 제공."
+      },
+      {
+        "name": "Instant Voice Cloning",
+        "detail": "1분 음성 샘플로 제로샷 즉시 목소리 복제 기능 제공, 브랜드·콘텐츠용 음성 일관성 유지에 활용."
+      },
+      {
+        "name": "오디오 태그(Audio Tags)",
+        "detail": "Eleven v3의 [whispers], [laughs] 등 태그로 텍스트 내에서 속삭임·웃음 등 비언어적 표현 직접 제어."
+      },
+      {
+        "name": "AI 음성 에이전트 플랫폼",
+        "detail": "100ms 미만 초저지연 실시간 대화 지원 및 LLM(OpenAI 등)과 모듈식 연동으로 음성 에이전트 구축 가능."
+      },
+      {
+        "name": "Speech-to-Text (ASR) API",
+        "detail": "98% 수준의 정확도 주장, 스피커 분리 및 문자 단위 타임스탬프 지원."
+      },
+      {
+        "name": "Voice Changer 및 Sound Effects",
+        "detail": "1000+ 음성으로 타이밍·억양·감정 변형 가능 및 AI 기반 음향 효과 생성 기능 제공."
+      },
+      {
+        "name": "API 및 SDK 제공",
+        "detail": "TTS/STT/Voice Changer/Agents API와 Python/TypeScript SDK로 통합·배포 지원."
+      }
+    ],
+    "strengths": [
+      "표현력 우위 - 감정·비언어적 표현(속삭임·기침 등) 구현으로 매우 인간다운 음성 제공 및 Eleven v3 오디오 태그 혁신.",
+      "초저지연 실시간 처리 - 100ms 미만 지연으로 자연스러운 대화형 에이전트 구현 가능하고 LLM 연동에 적합한 모듈식 아키텍처.",
+      "다국어·복제 기술 - 한 목소리로 여러 언어 구사 가능성 및 1분 샘플로 즉시 목소리 복제하여 브랜드 일관성 유지.",
+      "접근성·확장성 - GDPR/SOC II 등 준수 여부로 기업 배포 용이성과 콘텐츠 접근성 향상 지원."
+    ],
+    "weaknesses": [
+      "오남용 위험 - 음성 복제 기술은 딥페이크 등 악용 우려가 있으며 윤리적·정책적 제약 존재.",
+      "가격 의존성 - 대량 생성·에이전트 등 고급 기능은 사용량 기반 과금으로 비용 증가 가능, 무료 티어는 제한적.",
+      "한국어 품질 불확실 - 70+ 언어 지원을 표기하나 한국어 세부 품질은 확인필요."
+    ],
+    "use_cases": [
+      "오디오북·영상 내레이션 제작 시간 단축 및 대량 음성 콘텐츠 생성",
+      "AI 고객 서비스 음성 에이전트(ARS 대체) 및 실시간 전화 상담 로봇",
+      "브랜드 CEO 등 특정 인물 음성 복제 기반 마케팅·브랜딩 콘텐츠",
+      "콘텐츠 접근성 향상을 위한 음성 제공(언어 장애인 지원 포함)"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "$0.22/시간(ASR 비즈니스 플랜 기준) 및 플랜별 상이 - 상세 확인필요",
+      "pricing_model": "사용량"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "음성AI",
+    "mad_category": "Applications - Horizontal",
+    "mad_subcategory": "Audio & Voice Agents",
+    "support_korean": "확인필요",
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_elevenlabs",
+    "name": "ElevenLabs",
+    "description": "AI 기반 음성 합성 및 음성 에이전트 플랫폼을 제공하는 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Respeecher",
+        "comparison": "ElevenLabs는 표현력·감정 표현에서 우위, Respeecher는 실시간 변조 특화로 경쟁 관계"
+      },
+      {
+        "name": "Altered",
+        "comparison": "ElevenLabs는 풍부한 표현력과 에이전트 플랫폼 강점, Altered는 실시간 음성 변형 및 고음질 특화"
+      },
+      {
+        "name": "Speechelo",
+        "comparison": "Speechelo는 마케팅 영상용 AI 음성에 특화된 반면 ElevenLabs는 보다 풍부한 표현력과 에이전트 기능 제공"
+      }
+    ],
+    "complements": [
+      {
+        "name": "OpenAI GPT",
+        "direction": "upstream",
+        "use_case": "LLM 기반 대화·응답 생성으로 음성 에이전트의 '두뇌' 역할"
+      },
+      {
+        "name": "Anthropic Claude",
+        "direction": "upstream",
+        "use_case": "LLM 답변 생성 및 모듈식 통합을 통한 에이전트 응답 향상"
+      },
+      {
+        "name": "Kubernetes",
+        "direction": "parallel",
+        "use_case": "플랫폼 계층에서 에이전트 배포 및 스케일링 지원(확인필요)"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_eleven_labs_20251229_150233.json",
+    "converted_at": "2025-12-29T16:27:03.648475",
+    "original_collected_at": "2025-12-29T15:02:33.480234"
+  }
+}

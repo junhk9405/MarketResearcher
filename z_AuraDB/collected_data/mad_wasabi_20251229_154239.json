@@ -1,0 +1,14 @@
+{
+  "company_name": "Wasabi",
+  "parent_category": "Infrastructure - Store & Stream",
+  "sub_category": "Storage",
+  "extra_context": {
+    "founded_year": 2017.0,
+    "headquarters": "United States",
+    "investment": "$546.47M",
+    "website": "https://wasabi.com/"
+  },
+  "collected_at": "2025-12-29T15:42:39.619608",
+  "raw_response": null,
+  "status": "failed"
+}

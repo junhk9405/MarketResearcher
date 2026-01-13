@@ -1,0 +1,123 @@
+{
+  "solution": {
+    "id": "sol_neo4j",
+    "name": "Neo4j",
+    "description": "Neo4j는 네이티브 그래프 데이터베이스 관리 시스템으로, 노드와 관계를 이용해 데이터 간 복잡한 연결성을 저장·관리합니다. 생성형 AI 강화, 사기 탐지, 고객 360, 추천 시스템 등 관계 중심 문제 해결에 특화되어 있습니다. 대규모 그래프에서 숨겨진 패턴을 빠르게 식별하고 고성능 탐색을 제공하는 것이 핵심 가치입니다.",
+    "features": [
+      {
+        "name": "네이티브 그래프 저장소",
+        "detail": "그래프 데이터 모델 기반 아키텍처로 저장·처리를 최적화해 대용량 그래프에서 일관된 성능을 유지합니다."
+      },
+      {
+        "name": "Cypher 쿼리 언어",
+        "detail": "선언형 패턴 매칭 기반 언어로 노드 및 관계 탐색·조작을 직관적으로 지원합니다."
+      },
+      {
+        "name": "ACID 트랜잭션 지원",
+        "detail": "원자성·일관성·독립성·지속성 보장을 통해 데이터 무결성을 확보하고 엔터프라이즈 요구를 충족합니다."
+      },
+      {
+        "name": "고성능 검색 및 확장성",
+        "detail": "인덱스-프리 인접성(index-free adjacency)으로 초당 높은 처리량을 제공하고 수평/수직 확장을 지원합니다."
+      },
+      {
+        "name": "유연한 스키마리스 모델링",
+        "detail": "속성 그래프 모델로 스키마 제약이 적어 데이터 변경 및 새로운 관계 추가에 유연합니다."
+      },
+      {
+        "name": "지식 그래프 및 AI 통합",
+        "detail": "구조화·비구조화 데이터를 그래프로 통합해 지식 그래프를 구축하고 생성형 AI와 연동해 자연어 탐색을 지원합니다."
+      },
+      {
+        "name": "시각화 및 분석 도구",
+        "detail": "그래프 데이터를 직관적으로 시각화하고 복잡한 패턴 분석을 지원하는 도구를 제공합니다."
+      }
+    ],
+    "strengths": [
+      "복잡한 관계 처리 우위 - 다중 홉 탐색과 패턴 매칭에서 RDBMS 대비 밀리초 단위의 고속 성능을 제공하여 대규모 연결 데이터에 최적화되어 있음",
+      "생성형 AI 통합 차별화 - 지식 그래프와 연동해 벡터DB 대체 가능성 제공 및 클라우드 AI 플랫폼과 결합해 자동화된 지식 그래프 구축 지원",
+      "확장성 및 안정성 - 엔터프라이즈급 보안과 ACID 준수, 성숙한 생태계로 대기업 환경에서의 안정적 운영 가능",
+      "개발자 친화성 - Cypher 언어와 스키마리스 모델로 모델링 및 쿼리 생산성이 높음"
+    ],
+    "weaknesses": [
+      "비관계형 데이터 처리 제한 - 순수 그래프 중심 설계로 연결성이 낮은 대용량 비연결 데이터(예: 로그 스트림)에는 비효율적일 수 있음",
+      "학습 곡선 - 기존 RDBMS 사용자에게 Cypher 및 그래프 패러다임 학습이 초기 부담으로 작용함",
+      "대규모 분산 환경 복잡성 - 수평 확장 시 클러스터 관리 오버헤드와 복잡성이 증가할 수 있음"
+    ],
+    "use_cases": [
+      "사기 탐지",
+      "고객 360",
+      "추천 시스템",
+      "지식 그래프 및 자연어 질의",
+      "공급망 최적화",
+      "소셜 네트워크 분석",
+      "IoT 네트워크 관리"
+    ],
+    "deployment_type": [
+      "On-premise",
+      "Cloud",
+      "SaaS",
+      "Hybrid"
+    ],
+    "license_type": "오픈소스",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "별도문의",
+      "pricing_model": "별도문의"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "그래프DB",
+    "mad_category": "Infrastructure - Store & Stream",
+    "mad_subcategory": "Graph Databases",
+    "support_korean": false,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_neo4j",
+    "name": "Neo4j",
+    "description": "Neo4j는 네이티브 그래프 데이터베이스 소프트웨어를 개발 및 제공하는 기업입니다."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Amazon Neptune",
+        "comparison": "AWS 네이티브 멀티모델 서비스로 관리형 편의성은 높으나 Neo4j의 네이티브 그래프 성능과 Cypher 직관성에서는 차이가 있음"
+      },
+      {
+        "name": "JanusGraph",
+        "comparison": "오픈소스 분산 그래프에 특화되어 대규모 분산처리에 유리하나 Neo4j의 ACID 지원 및 통합 시각화 도구는 부족함"
+      },
+      {
+        "name": "ArangoDB",
+        "comparison": "멀티모델 유연성을 제공하지만 Neo4j 대비 관계 탐색 성능과 생태계 성숙도에서 열위일 수 있음"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Kubernetes",
+        "direction": "parallel",
+        "use_case": "컨테이너 오케스트레이션 및 클러스터 확장 관리"
+      },
+      {
+        "name": "Google Cloud Vertex AI",
+        "direction": "downstream",
+        "use_case": "생성형 AI와 지식 그래프 연동 및 자연어 기반 질의/응답 지원"
+      },
+      {
+        "name": "Kafka",
+        "direction": "upstream",
+        "use_case": "실시간 데이터 스트리밍과 그래프 업데이트 연동"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_neo4j_20251229_152421.json",
+    "converted_at": "2025-12-29T16:42:52.580810",
+    "original_collected_at": "2025-12-29T15:24:21.701100"
+  }
+}

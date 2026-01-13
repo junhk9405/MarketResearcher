@@ -1,0 +1,121 @@
+{
+  "solution": {
+    "id": "sol_chatgpt_openai",
+    "name": "ChatGPT",
+    "description": "ChatGPT는 OpenAI의 GPT 계열 대규모 언어·멀티모달 모델을 기반으로 하는 대화형 생성 AI 어시스턴트로, 자연어 질의응답·문서 작업·코드 작성 등 다양한 텍스트 기반 업무를 자동화해 생산성을 향상시킨다. 멀티모달 입력(텍스트·이미지·오디오)을 처리하여 회의 요약, 문서 검색·요약, 고객지원 자동화 등 폭넓은 비즈니스 문제를 해결한다. 사용자는 추가 질문·정정 요청을 통해 응답을 점진적으로 개선할 수 있고, OpenAI는 안전 정책과 튜닝을 통해 부적절한 요청을 거부하거나 모델 한계를 설명하는 등 보다 안전한 상호작용을 지향한다.",
+    "features": [
+      {
+        "name": "고급 자연어 대화 및 질의응답",
+        "detail": "맥락을 이해하고 다단계 추론을 수행해 대화형으로 응답하며 후속 질문을 통해 답변을 개선한다."
+      },
+      {
+        "name": "텍스트 생성·편집·요약 자동화",
+        "detail": "보고서·이메일·마케팅 카피 등 다양한 형식의 텍스트 생성, 긴 문서 요약과 톤/스타일 변경, 편집·재작성 기능을 제공한다."
+      },
+      {
+        "name": "코드 작성·디버깅 지원",
+        "detail": "다양한 프로그래밍 언어로 코드 스니펫 생성, 리팩터링, 버그 추정 및 기술 질의응답을 지원해 개발 생산성을 높인다."
+      },
+      {
+        "name": "멀티모달 입력/출력",
+        "detail": "텍스트뿐 아니라 이미지 설명, 이미지 기반 질의응답, 오디오 전사 및 응답 등을 지원해 복합 작업을 수행한다."
+      },
+      {
+        "name": "지식·문서 기반 에이전트 활용",
+        "detail": "사용자 제공 문서·데이터와 연동해 질의응답, 요약, 정책 검토, FAQ 자동화 등 맞춤형 지식 어시스턴트를 구축할 수 있다."
+      },
+      {
+        "name": "개인화 및 메모리",
+        "detail": "메모리·연결된 앱·사용자 피드백을 결합해 사용자 맞춤형 요약과 제안 제공(예: Pulse 기능) 방향으로 발전 중이다."
+      },
+      {
+        "name": "안전장치 및 콘텐츠 필터링",
+        "detail": "부적절한 요청 차단, 유해 콘텐츠 제한을 위한 정책·튜닝이 적용되어 있으며 모델의 불확실성을 명시하도록 설계되었다."
+      }
+    ],
+    "strengths": [
+      "최상위급 언어 이해·생성 품질 - GPT 계열 최신 모델은 높은 정확도와 자연스러운 텍스트 생성을 제공",
+      "멀티모달·멀티태스크 통합 - 텍스트, 코드, 이미지, 오디오를 하나의 어시스턴트로 처리해 다양한 워크플로 통합 가능",
+      "폭넓은 생태계와 API 확장성 - OpenAI API를 통해 다양한 앱·서비스와 쉽게 통합할 수 있는 생태계 보유",
+      "사용자 친화적 인터페이스와 빠른 채택 - 직관적 웹/모바일 UI로 별도 개발 없이도 즉시 활용 가능"
+    ],
+    "weaknesses": [
+      "사실 오류·환각 가능성 - 매우 그럴듯하지만 틀린 정보를 생성할 수 있어 고위험 영역에서는 인간 검증 필요",
+      "프라이버시·보안·규제 이슈 - 클라우드 기반 서비스로 민감 데이터 처리 시 데이터 주권·규제 준수 이슈 발생(온프렘 제공 제한)",
+      "비용 예측의 어려움(대규모 사용 시) - 사용량 기반 과금으로 대규모 배포 시 비용 관리가 복잡"
+    ],
+    "use_cases": [
+      "지식 검색·FAQ 응답, 사내 정책 Q&A 에이전트",
+      "회의록·보고서·계약서 요약 및 검토 보조",
+      "마케팅 카피·블로그·SNS 콘텐츠 생성",
+      "다국어 번역 및 현지화 지원",
+      "개발자 코드 보조(샘플 코드, 디버깅 조언)",
+      "고객지원 챗봇 백엔드 지능엔진(API 연동)"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS",
+      "Hybrid"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "확인필요",
+      "pricing_model": "사용량 / 시트 / 별도문의"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "문서AI",
+    "mad_category": "Applications - Horizontal",
+    "mad_subcategory": "Text, Docs & Knowledge Agents",
+    "support_korean": true,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_openai",
+    "name": "OpenAI",
+    "description": "인공지능 연구 및 제품 개발을 하는 기업으로 GPT 계열 대규모 언어 모델을 개발·상용화함"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Microsoft Copilot",
+        "comparison": "Microsoft 365 및 Windows와 깊게 통합된 생산성 AI로 오피스 워크플로우 통합에서 강점이 있어 업무용 통합성 측면에서 차별화"
+      },
+      {
+        "name": "Google Gemini",
+        "comparison": "Google의 LLM 기반 대화형 AI로 검색·Google Workspace와의 연동성이 강점이며 웹 검색 통합성에서 경쟁"
+      },
+      {
+        "name": "Anthropic Claude",
+        "comparison": "안전성·장기 추론에 초점을 둔 대화형 모델로, 안전성 정책과 긴 컨텍스트 처리에서 차별화"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Pinecone",
+        "direction": "downstream",
+        "use_case": "사내 문서를 임베딩해 저장하고 ChatGPT와 결합해 RAG 기반 지식 검색/문서 QA 에이전트 구현"
+      },
+      {
+        "name": "Zapier",
+        "direction": "downstream",
+        "use_case": "ChatGPT 응답을 트리거로 이메일 발송, 티켓 생성, CRM 업데이트 등 워크플로 자동화"
+      },
+      {
+        "name": "Notion",
+        "direction": "downstream",
+        "use_case": "문서 저장·협업 도구와 연동해 문서 요약, 회의록 생성, 지식 검색 자동화"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_openai_chatgpt_20251229_154450.json",
+    "converted_at": "2025-12-29T16:45:52.257281",
+    "original_collected_at": "2025-12-29T15:44:50.987545"
+  }
+}

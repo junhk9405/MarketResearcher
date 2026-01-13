@@ -1,0 +1,119 @@
+{
+  "solution": {
+    "id": "sol_pendo",
+    "name": "Pendo",
+    "description": "Pendo는 웹·모바일 제품의 사용 데이터와 정성적 피드백을 수집·분석해 제품 개선 인사이트를 제공하는 제품 분석 및 경험(PLG) 플랫폼입니다. 코드 변경 없이 자동으로 주요 클릭, 페이지 방문, 여정, 잔존율 등을 추적하고 어떤 기능이 가치와 리텐션에 영향을 주는지 파악합니다. 분석 결과를 바탕으로 인앱 가이드·온보딩·설문·피드백·로드맵 우선순위까지 연결해 데이터→인사이트→실행을 원스톱으로 지원하는 것이 핵심 가치입니다. 또한 AI 기반 Pendo Insights로 행동 패턴의 중요성 분석과 권장 액션을 제안해 제품 주도 성장(Product-led Growth)을 돕습니다.",
+    "features": [
+      {
+        "name": "자동 제품 분석",
+        "detail": "스니펫/SDK 설치 후 별도 수동 이벤트 태깅 없이 주요 페이지·기능 사용 데이터를 자동 수집하여 사용량, 기능 채택률, 경로, 잔존율을 분석."
+      },
+      {
+        "name": "사용자 여정(패스)·퍼널 분석",
+        "detail": "Paths & Funnels로 사용자의 이동 경로와 이탈 지점을 시각화해 마찰 구간과 전환 병목 식별."
+      },
+      {
+        "name": "리텐션·Product Engagement Score(PES)",
+        "detail": "기간별 액티브 유저와 코호트 비교를 지원하며 PES로 제품 건강도(Adoption, Stickiness, Growth)를 종합적으로 추적."
+      },
+      {
+        "name": "세분화 및 코호트 분석",
+        "detail": "속성·행동 기반 세그먼트를 생성해 그룹별 사용 패턴·리텐션을 비교하고 타겟팅에 활용."
+      },
+      {
+        "name": "인앱 가이드·온보딩·메시징",
+        "detail": "노코드로 모달, 툴팁, 체크리스트, 제품 투어 등을 구성해 온보딩·기능 교육·공지·프로모션에 활용 가능."
+      },
+      {
+        "name": "피드백 수집 및 NPS/설문",
+        "detail": "앱 내 설문·NPS·피드백 위젯으로 정성적 의견을 수집하고 사용 데이터와 연계 분석하여 로드맵에 반영."
+      },
+      {
+        "name": "AI 기반 인사이트 및 정성 데이터 분석",
+        "detail": "Pendo Insights로 행동 패턴과 리텐션 영향을 도출하고, 세션 리플레이·피드백 텍스트를 AI로 요약·태깅하여 권장 액션 제공."
+      }
+    ],
+    "strengths": [
+      "정량 분석 + 인앱 실행 + 피드백 + 로드맵을 하나의 플랫폼에서 제공해 제품 주도 성장 사이클을 닫을 수 있음 - 별도 툴 적은 통합된 워크플로우 제공",
+      "노코드 기반으로 빠른 도입과 자동 데이터 캡처가 가능해 개발 의존도와 초기 구축 비용이 낮음",
+      "정성(피드백·세션 리플레이)과 정량(행동 데이터)을 통합해 AI로 의미 있는 패턴과 다음 액션을 제안하는 점이 강점",
+      "Salesforce, Segment, Intercom, Slack 등 풍부한 통합으로 엔터프라이즈 환경에서 활용도 높음"
+    ],
+    "weaknesses": [
+      "가격이 사용자 수·모듈 확장 시 빠르게 증가해 스타트업·중소기업에 부담이 될 수 있음",
+      "기능이 방대하고 UI가 복잡해 비전문 사용자에게 초기 학습 곡선이 존재함",
+      "고급 실험(A/B 테스팅)·정교한 데이터 사이언스 기능은 전문 분석 플랫폼 대비 제한적일 수 있음"
+    ],
+    "use_cases": [
+      "온보딩 및 핵심 기능 채택률 개선",
+      "제품 내 이탈 구간 분석 및 리텐션 향상",
+      "고객 피드백 기반 로드맵 우선순위 결정",
+      "인앱 메시지·튜토리얼로 지원 티켓 감소 및 셀프 서포트 강화",
+      "기능 출시 후 채택률 모니터링 및 실시간 가이드/설문 연계"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "수백~수천 달러/월 또는 별도문의",
+      "pricing_model": "계정/시트 수 + 추적 사용자/이벤트 규모 + 모듈 기반 번들(별도문의)"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "BI분석",
+    "mad_category": "Analytics",
+    "mad_subcategory": "Product Analytics",
+    "support_korean": false,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_pendo",
+    "name": "Pendo",
+    "description": "제품 사용 데이터와 피드백을 통합해 제품 경험을 개선하는 SaaS 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Amplitude",
+        "comparison": "고급 이벤트 기반 분석·실험 측면에서 강점이 있으며, 분석·실험 깊이는 Amplitude가 우수하나 인앱 가이드·피드백·로드맵 통합은 Pendo가 더 넓은 범위를 제공"
+      },
+      {
+        "name": "Heap",
+        "comparison": "자동 캡처 기반 이벤트 수집으로 유사성을 가지나 Heap은 순수 제품 분석에 더 집중하고 Pendo는 인앱 실행·피드백·로드맵 모듈이 통합된 차별점이 있음"
+      },
+      {
+        "name": "Userpilot",
+        "comparison": "인앱 경험·온보딩에 특화되어 있으며, Pendo는 인앱 경험뿐만 아니라 풀스택 제품 분석과 피드백·로드맵 기능까지 제공하는 점이 차이"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Salesforce",
+        "direction": "downstream",
+        "use_case": "CRM의 고객·계정 정보와 제품 사용 데이터를 결합해 고객 가치·이탈 위험·업셀 기회 분석"
+      },
+      {
+        "name": "Segment",
+        "direction": "parallel",
+        "use_case": "데이터 파이프라인 역할로 Segment에서 수집한 이벤트를 Pendo로 전송하거나 Pendo 데이터를 다른 툴로 전달"
+      },
+      {
+        "name": "Slack",
+        "direction": "downstream",
+        "use_case": "특정 제품 사용 이벤트나 피드백을 Slack 채널로 알림해 제품·CS·세일즈 팀의 협업 워크플로우 강화"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_pendo_20251229_153630.json",
+    "converted_at": "2025-12-29T16:51:16.135470",
+    "original_collected_at": "2025-12-29T15:36:30.897610"
+  }
+}

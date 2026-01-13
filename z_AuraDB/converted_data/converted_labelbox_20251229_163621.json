@@ -1,0 +1,113 @@
+{
+  "solution": {
+    "id": "sol_labelbox",
+    "name": "Labelbox",
+    "description": "Labelbox는 이미지·비디오·텍스트·오디오·지리공간 등 멀티모달 데이터를 위한 데이터 라벨링 플랫폼으로, 정밀한 주석 작업을 통해 고품질 훈련 데이터셋을 생성합니다. 수동 라벨링의 비효율성과 품질 불균일 문제를 해결하고 AI 자동화 및 협업 워크플로우로 생산성을 향상시킵니다. 핵심 가치는 엔터프라이즈급 보안, 실시간 품질 관리 및 확장 가능한 데이터 인프라를 제공하여 스타트업부터 대기업까지 중앙 데이터 공장 역할을 수행하는 것입니다.",
+    "features": [
+      {
+        "name": "유연한 주석 도구 & 사용자 정의 온톨로지",
+        "detail": "Bounding box, polygon, 키포인트, 텍스트 라벨링 등 다양한 주석 유형을 지원하고 온톨로지를 프로젝트 간 복제·수정해 일관성 확보"
+      },
+      {
+        "name": "AI 기반 자동화 & 모델 지원 라벨링",
+        "detail": "모델 어시스트 선라벨링, 자동 라벨링, 내장 LLM 검토 도구로 수동 작업을 줄이고 워크플로우 가속화"
+      },
+      {
+        "name": "품질 보증 시스템",
+        "detail": "실시간 분석, 합의 점수, 골드 스탠다드 벤치마킹, 리더보드로 라벨 정확도와 일관성 모니터링"
+      },
+      {
+        "name": "협업 & 워크플로우 관리",
+        "detail": "역할 기반 권한, 작업 라우팅, 실시간 성과 대시보드로 내부·외부 라벨러 협업 지원"
+      },
+      {
+        "name": "API/SDK 및 데이터 형식 연동",
+        "detail": "API·SDK를 통해 ML 파이프라인과 통합되며 COCO·VOC·TFRecord 등으로 데이터셋 export 가능"
+      },
+      {
+        "name": "모델 평가 스위트",
+        "detail": "감독 미세조정, RLHF, 레드 팀 테스트 및 인간 평가 기능으로 모델 성능 평가 지원"
+      }
+    ],
+    "strengths": [
+      "멀티모달 커버리지 우수 - 이미지·비디오·텍스트·오디오 등 광범위 데이터 지원으로 유연성 제공",
+      "협업 및 품질 관리 체계 - 실시간 리더보드와 AI 검수로 고품질 데이터 확보 및 팀 확장성 보장",
+      "엔터프라이즈 보안·통합성 - SSO, 감사기록, 데이터 암호화 및 풍부한 API 연동으로 대기업 환경 최적화",
+      "생산성 향상 - AI 자동화로 라벨링 속도 대폭 향상(회사측 주장 최대 10배)"
+    ],
+    "weaknesses": [
+      "비용 부담 - 라벨 단위 과금(LBU) 구조로 대규모 프로젝트에서 비용 상승 우려",
+      "초기 도입 비용 및 온보딩 필요 - 온톨로지 설계 등 초기 설정과 학습에 시간 소요",
+      "3D 지원 제한 - 3D 데이터 라벨링에서 제약이 있어 이미지·비디오 중심 프로젝트에 더 적합"
+    ],
+    "use_cases": [
+      "대규모 멀티모달 AI 모델 훈련 데이터셋 구축",
+      "AI 보조 품질 관리가 필요한 라벨링 파이프라인",
+      "팀 협업 워크플로우 기반의 라벨링 운영(예: 생성형 AI, 컴퓨터 비전 프로젝트)"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": "확인필요",
+      "price_range": "확인필요",
+      "pricing_model": "사용량"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "ML플랫폼",
+    "mad_category": "Machine Learning & Artificial Intelligence - Operate & Supply",
+    "mad_subcategory": "Data Generation & Labelling",
+    "support_korean": "확인필요",
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_labelbox",
+    "name": "Labelbox",
+    "description": "AI 및 머신러닝 팀을 위한 멀티모달 데이터 라벨링 플랫폼 제공 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Prodigy",
+        "comparison": "NLU/NER 중심의 액티브러닝에 강점, Labelbox보다 협업 기능은 약하나 비용 효율적"
+      },
+      {
+        "name": "Scale AI",
+        "comparison": "대규모 고정밀 라벨링 및 전문가 검수 강점, Labelbox보다 멀티모달 범위는 좁을 수 있음"
+      },
+      {
+        "name": "SuperAnnotate",
+        "comparison": "이미지·비디오·3D 정밀 라벨링 특화, Labelbox의 협업·API 통합성에 비해 제한적일 수 있음"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Databricks",
+        "direction": "upstream",
+        "use_case": "비구조적 데이터 준비 및 레이크하우스 연동으로 AI 훈련 데이터 파이프라인 구축"
+      },
+      {
+        "name": "Kubernetes",
+        "direction": "parallel",
+        "use_case": "플랫폼 계층에서 확장성 있는 인프라 관리 및 Labelbox 워크플로우 배포"
+      },
+      {
+        "name": "LangSmith",
+        "direction": "downstream",
+        "use_case": "AI 선라벨링 및 LLM 검토 통합으로 모델 어시스트 기능 강화"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_labelbox_20251229_150959.json",
+    "converted_at": "2025-12-29T16:36:21.095918",
+    "original_collected_at": "2025-12-29T15:09:59.984780"
+  }
+}

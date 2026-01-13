@@ -1,0 +1,119 @@
+{
+  "solution": {
+    "id": "sol_dbt_semantic_layer",
+    "name": "dbt Semantic Layer",
+    "description": "dbt Semantic Layer는 dbt Cloud 상에서 운영되는 중앙 집중형 메트릭·시맨틱 정의 계층으로, 비즈니스 핵심 지표를 코드(YAML)로 정의해 다양한 BI·애널리틱스·AI 도구에서 일관되게 조회하도록 해준다. MetricFlow 엔진을 통해 자동으로 조인·집계·필터를 포함한 SQL을 생성하므로 중복 SQL 작성과 OLAP 큐브/롤업 테이블 관리 부담을 줄인다. 조직 전체에서 동일한 지표 정의를 사용하게 해 지표 불일치와 데이터 신뢰도 문제를 완화하고, 거버넌스와 계보를 유지하면서 비기술 사용자에게 셀프서비스 메트릭 접근을 제공한다.",
+    "features": [
+      {
+        "name": "Metrics-as-code (중앙 집중형 메트릭 정의)",
+        "detail": "메트릭과 시맨틱 모델을 YAML 파일로 정의하고 Git 기반 버전관리·코드리뷰·테스트·문서화·계보를 통해 표준화된 지표 관리를 제공한다."
+      },
+      {
+        "name": "MetricFlow 기반 자동 SQL 생성",
+        "detail": "MetricFlow 엔진이 요청 시점에 필요한 조인·집계·필터를 자동으로 생성하여 복잡한 SQL을 수동으로 작성할 필요를 줄이고 성능 최적화를 지원한다."
+      },
+      {
+        "name": "복잡한 메트릭 타입 및 동적 계산",
+        "detail": "누적, 비율, 윈도우 기반 지표 등 고급 계산을 질의 시점에 자동으로 계산하여 롤업 테이블 없이도 다양한 분석 요구를 충족한다."
+      },
+      {
+        "name": "다양한 BI/애널리틱스 도구 통합",
+        "detail": "Tableau, Google Sheets, Hex, Lightdash, Mode 등과 공식 연동을 제공해 여러 도구에서 동일한 메트릭을 직접 조회·사용할 수 있다."
+      },
+      {
+        "name": "AI/LLM 가드레일",
+        "detail": "LLM·에이전트가 쿼리를 생성할 때 허용된 메트릭과 비즈니스 로직만 질의하도록 제어하여 잘못된 테이블 조합이나 부정확한 계산으로 인한 AI 응답 품질 저하를 줄인다."
+      },
+      {
+        "name": "데이터 거버넌스·계보 통합",
+        "detail": "시맨틱 정의가 dbt 프로젝트 내에 있어 모델·소스·테스트와 연결된 계보 그래프·문서로 변경 이력과 영향 범위를 추적할 수 있다."
+      }
+    ],
+    "strengths": [
+      "dbt와 완전 통합된 모델+메트릭 워크플로우 - 기존 dbt 프로젝트·리포지토리에서 메트릭 정의까지 관리 가능해 운영 복잡도가 낮음",
+      "코드 기반 시맨틱 레이어와 MetricFlow 기반 자동 SQL 생성으로 유연성과 유지보수성이 높음",
+      "광범위한 통합 생태계 - Tableau, Sheets 등 주요 BI/분석 도구와 공식 연동 제공",
+      "AI/BI/임베디드까지 아우르는 단일 메트릭 소스 오브 트루스 제공으로 조직 전체 데이터 신뢰도 향상"
+    ],
+    "weaknesses": [
+      "dbt Cloud 및 현대 클라우드 데이터 플랫폼 의존 - dbt를 사용하지 않는 레거시 환경에서는 도입 이점이 제한적임",
+      "YAML/SQL 및 Git 기반 워크플로우에 익숙하지 않은 비개발 조직에는 초기 도입 장벽이 있을 수 있음",
+      "핵심 기능이 상용 dbt Cloud에 묶여 있어 오픈소스/온프레미스 전용 환경을 원하는 조직에는 부적합할 수 있음"
+    ],
+    "use_cases": [
+      "여러 BI 도구에서 동일 KPI/메트릭을 강제해 지표 불일치를 제거하려는 조직",
+      "LLM/에이전트가 데이터 웨어하우스에 질의할 때 승인된 메트릭만 사용하도록 가드레일을 적용하려는 경우",
+      "제품 내 임베디드 애널리틱스나 고객 대시보드에서 다수 앱·테넌트가 공통 메트릭을 공유해야 하는 B2B SaaS",
+      "데이터 팀이 지표 변경을 한 곳에서 관리하고 수십~수백 개 리포트에 자동 반영시키려는 경우"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": "확인필요",
+      "price_range": "확인필요",
+      "pricing_model": "시트 라이선스 + 작업 런 리소스 기반 (확인필요)"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "BI분석",
+    "mad_category": "Analytics",
+    "mad_subcategory": "Headless / Embedded BI & Semantic Layer",
+    "support_korean": "확인필요",
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_dbtlabs",
+    "name": "dbt Labs",
+    "description": "데이터 모델링과 분석 워크플로우를 코드 기반으로 제공하는 플랫폼 기업으로, dbt(Core/Cloud) 생태계를 운영한다."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Looker Semantic Model",
+        "comparison": "Looker는 LookML을 통해 시맨틱 계층과 BI 시각화가 강하게 결합된 접근을 제공하는 반면, dbt Semantic Layer는 dbt 프로젝트 기반으로 여러 외부 BI 도구에서 동일 메트릭을 사용하도록 하는 데 강점이 있다."
+      },
+      {
+        "name": "Cube",
+        "comparison": "Cube는 API/캐시 중심의 헤드리스 BI 플랫폼에 강점이 있고 임베디드·API 제공에 최적화되어 있는 반면, dbt Semantic Layer는 dbt 및 MetricFlow 통합과 다양한 BI 커넥터를 통해 여러 엔드포인트에서 일관된 메트릭 제공에 강점이 있다."
+      },
+      {
+        "name": "AtScale",
+        "comparison": "AtScale 등 전통적 엔터프라이즈 OLAP·시맨틱 솔루션은 대규모 OLAP/엔터프라이즈 기능에 강점을 가지며, dbt Semantic Layer는 현대 클라우드 DW와 dbt 워크플로우에 최적화된 경량·코드기반 접근을 제공한다."
+      }
+    ],
+    "complements": [
+      {
+        "name": "BigQuery",
+        "direction": "downstream",
+        "use_case": "메트릭 계산의 저장·연산 엔진으로 사용"
+      },
+      {
+        "name": "Snowflake",
+        "direction": "downstream",
+        "use_case": "메트릭 쿼리 및 연산을 수행하는 데이터 플랫폼으로 연동"
+      },
+      {
+        "name": "Tableau",
+        "direction": "parallel",
+        "use_case": "공식 커넥터를 통해 중앙 정의된 메트릭을 시각화 툴에서 직접 사용"
+      },
+      {
+        "name": "Hex",
+        "direction": "parallel",
+        "use_case": "분석가가 노트북 환경에서 동일 메트릭을 셀프서비스로 조회·분석"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_dbt_labs_semantic_layer_20251229_152520.json",
+    "converted_at": "2025-12-29T16:24:53.456889",
+    "original_collected_at": "2025-12-29T15:25:20.569351"
+  }
+}

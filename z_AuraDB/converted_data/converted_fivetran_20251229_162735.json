@@ -1,0 +1,117 @@
+{
+  "solution": {
+    "id": "sol_fivetran",
+    "name": "Fivetran",
+    "description": "Fivetran은 완전관리형 클라우드 ELT 데이터 통합 플랫폼으로 다양한 SaaS, 데이터베이스, 파일 소스의 데이터를 자동으로 추출·적재해 데이터 웨어하우스/레이크하우스로 동기화해 주는 서비스다. 수백 개의 사전 구축된 커넥터와 자동 스키마 감지 기능으로 파이프라인 유지보수 부담을 줄이고 빠른 도입을 지원한다. ELT 아키텍처를 채택해 웨어하우스의 연산 성능을 활용한 적재 후 변환을 권장하며, 모니터링·오토메이션을 통해 데이터 팀이 인프라 운영 대신 분석에 집중할 수 있게 해 주는 것이 핵심 가치다.",
+    "features": [
+      {
+        "name": "완전관리형 ELT 데이터 파이프라인",
+        "detail": "추출과 적재를 자동화하고 변환은 대상 웨어하우스에서 수행하는 ELT 방식으로 인프라·스크립트 관리 없이 파이프라인 구성 가능"
+      },
+      {
+        "name": "500개+ 사전 구축 커넥터",
+        "detail": "CRM, ERP, 광고 플랫폼, DB, 파일 등 500개 이상의 커넥터를 제공해 별도 개발 없이 다양한 소스 연결 지원"
+      },
+      {
+        "name": "자동 스키마 감지 및 변경 대응",
+        "detail": "소스의 스키마 변경을 자동으로 감지·동기화해 파이프라인 중단 및 수동 수정 작업을 최소화"
+      },
+      {
+        "name": "증분 동기화 및 CDC 지원",
+        "detail": "초기 전체 로딩 후 변경분만 추출·적재하는 증분 동기화와 로그 기반 CDC로 원본 시스템 부하를 줄이고 효율적 동기화 제공"
+      },
+      {
+        "name": "주요 클라우드 DWH/레이크하우스 연동",
+        "detail": "Snowflake, BigQuery, Databricks, Redshift 등으로의 최적화된 적재 방식을 제공해 분석/BI/ML 워크로드로 손쉽게 연결"
+      },
+      {
+        "name": "보안·컴플라이언스 및 감사 로깅",
+        "detail": "역할 기반 접근 제어, 활동 로깅 등 엔터프라이즈급 보안·감사 기능을 제공"
+      },
+      {
+        "name": "모니터링 및 자동화된 장애 대응",
+        "detail": "동기화 상태·오류·지연 모니터링과 실패 시 재시도·알림 등 자동화된 운영 기능 제공"
+      }
+    ],
+    "strengths": [
+      "풍부한 사전 구축 커넥터와 낮은 도입 장벽 - 500개 이상의 커넥터와 노코드 UI로 개발 리소스가 적은 팀도 빠르게 파이프라인 구축 가능",
+      "완전관리형·자동화 중심 설계 - 스키마 변경 자동 처리, 증분 동기화, 모니터링 등으로 운영 부담 최소화",
+      "클라우드 DWH 중심 ELT 최적화 - Snowflake, BigQuery, Databricks 등 현대적 분석 플랫폼과 높은 호환성으로 모던 데이터 스택 신속 구성 가능",
+      "엔터프라이즈 보안 및 확장성 - 글로벌 고객 기반과 기업용 보안·가용성 지원으로 대규모 환경에 적합"
+    ],
+    "weaknesses": [
+      "소비 기반 가격 모델의 비용 부담 - 커넥터 수 및 처리량 기반 과금이 특정 시나리오에서 비용 증가로 이어질 수 있음",
+      "플랫폼 내부 동작의 블랙박스화 - 문제 진단·디버깅 시 투명성이 낮아 저수준 제어가 필요한 팀에는 제약이 될 수 있음",
+      "복잡한 변환·오케스트레이션의 한계 - 복잡한 변환 로직이나 워크플로 제어는 dbt, Airflow 같은 별도 도구와 조합 필요"
+    ],
+    "use_cases": [
+      "마케팅·세일즈·제품 분석을 위해 Salesforce, 광고 플랫폼, 앱 이벤트 로그 등을 하나의 DWH로 통합하는 분석용 데이터 통합",
+      "온프레미스 Oracle 등 DB를 클라우드 DWH/레이크하우스로 마이그레이션해 클라우드 분석 환경 구축",
+      "여러 SaaS(ERP, CRM, CS 툴 등)의 데이터를 통합해 고객 360·재무·운영 리포팅 데이터 허브 구성"
+    ],
+    "deployment_type": [
+      "SaaS",
+      "Cloud"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "별도문의",
+      "pricing_model": "사용량"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "데이터파이프라인",
+    "mad_category": "Infrastructure - Integrate & Operate",
+    "mad_subcategory": "ETL/ELT/Data Transformation",
+    "support_korean": "확인필요",
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_fivetran_inc",
+    "name": "Fivetran Inc.",
+    "description": "클라우드 기반 완전관리형 데이터 통합(ELT) 플랫폼을 제공하는 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Stitch",
+        "comparison": "간단한 ELT와 Singer 기반 오픈소스 커넥터 중심으로 가격이 상대적으로 저렴하나 커넥터 품질·엔터프라이즈 기능에서는 Fivetran이 우수하다는 평가"
+      },
+      {
+        "name": "Matillion",
+        "comparison": "Matillion은 시각적 변환 설계와 복잡한 ETL/ELT 변환에 강점이 있어, Fivetran이 추출·적재에 초점을 둔 반면 변환 측면에서 경쟁"
+      },
+      {
+        "name": "Integrate.io",
+        "comparison": "Integrate.io는 시각적 파이프라인 설계와 유연성을 강조하며, Fivetran은 노코드·자동화·커넥터 품질에 중점이라는 차이점"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Snowflake",
+        "direction": "downstream",
+        "use_case": "Fivetran으로 데이터를 적재한 후 Snowflake에서 분석·쿼리·저장 계층으로 사용"
+      },
+      {
+        "name": "dbt",
+        "direction": "downstream",
+        "use_case": "Fivetran이 적재한 원시 데이터를 dbt로 변환·모델링하여 분석용 데이터 마트를 구성"
+      },
+      {
+        "name": "Looker",
+        "direction": "downstream",
+        "use_case": "Fivetran으로 통합된 웨어하우스 데이터를 Looker로 시각화·리포팅"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_fivetran_20251229_151612.json",
+    "converted_at": "2025-12-29T16:27:35.689863",
+    "original_collected_at": "2025-12-29T15:16:12.061396"
+  }
+}

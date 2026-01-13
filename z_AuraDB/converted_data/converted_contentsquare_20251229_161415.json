@@ -1,0 +1,116 @@
+{
+  "solution": {
+    "id": "sol_contentsquare",
+    "name": "Contentsquare Product Analytics",
+    "description": "Contentsquare Product Analytics는 웹과 모바일 앱에서 사용자 행동을 자동으로 캡처하여 다중 세션 및 크로스 디바이스 여정을 분석하는 제품 분석 도구입니다. 사용자 상호작용과 드롭오프 지점을 파악하고 전환 최적화 문제를 해결하며 AI 기반 인사이트로 제품 성과를 개선합니다. 수동 태깅 없이 포괄적 행동 데이터를 수집해 실시간 인사이트로 데이터 기반 의사결정을 지원합니다.",
+    "features": [
+      {
+        "name": "자동 데이터 캡처 (Autocapture)",
+        "detail": "웹과 앱에서 클릭, 스크롤, 세션 시간 등 모든 사용자 상호작용을 수동 태깅 없이 자동 수집하여 포괄적 행동 데이터 구축"
+      },
+      {
+        "name": "크로스 세션/디바이스 여정 분석",
+        "detail": "여러 세션과 디바이스 간 사용자 경로를 추적해 실제 드롭오프와 디바이스 전환을 구분하고 최적화 지점 식별"
+      },
+      {
+        "name": "AI 기반 인사이트 (Sense)",
+        "detail": "자연어 질문으로 차트 생성, 요약 및 후속 제안 제공, 이상 패턴과 고영향 세그먼트 자동 탐지"
+      },
+      {
+        "name": "히트맵 및 존 기반 분석",
+        "detail": "페이지 요소별 상호작용을 시각화하고 수익 귀속을 통해 가치 높은 영역 우선순위화"
+      },
+      {
+        "name": "세션 리플레이",
+        "detail": "특정 행동이나 드롭오프 기반으로 사용자 세션을 재생하며 퍼널 분석과 연동"
+      },
+      {
+        "name": "오디언스 세그먼테이션",
+        "detail": "사용자 그룹을 생성해 맞춤 경험을 분석하고 참여도 및 만족도 향상"
+      },
+      {
+        "name": "실시간 모니터링 (Pulse)",
+        "detail": "주요 메트릭을 실시간 추적하여 문제를 사전 감지"
+      }
+    ],
+    "strengths": [
+      "자동화된 데이터 수집 - 엔지니어링 자원 없이 모든 상호작용을 캡처해 빠른 인사이트 도출, 자원 효율적",
+      "통합 AI 및 멀티모달 분석 - Sense AI의 자연어 처리와 자동 작업으로 비전문가도 활용 가능하며 세션 리플레이와 깊이 연동",
+      "엔터프라이즈 스케일링 - 크로스 디바이스/세션 지원과 클라우드 통합으로 확장성 높음",
+      "사용성 중심 - 비기술자도 접근 가능한 시각화로 제품/마케팅 팀의 데이터 민주화"
+    ],
+    "weaknesses": [
+      "수동 이벤트 추적 미지원 강조 - 고도로 커스텀 이벤트가 필요한 경우 세밀한 제어에 한계",
+      "가격 불투명 및 엔터프라이즈 중심 - 공개 가격이 없어 스타트업 도입 장벽이 높음",
+      "특정 제품 개발 워크플로우 미초점 - 실험/피처 플래그 중심 도구에 비해 A/B 테스트 및 엔지니어링 통합 약함"
+    ],
+    "use_cases": [
+      "대기업/엔터프라이즈의 디지털 여정 최적화",
+      "전자상거래 및 디지털 제품의 드롭오프 식별과 전환율 향상",
+      "고객 생애 가치(LTV) 극대화를 위한 행동 기반 인사이트 도출"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": false,
+      "price_range": "별도문의",
+      "pricing_model": "사용량/세션 기반(추정) / 별도문의"
+    },
+    "target_company_size": [
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "BI분석",
+    "mad_category": "Analytics",
+    "mad_subcategory": "Product Analytics",
+    "support_korean": "확인필요",
+    "has_api": "확인필요"
+  },
+  "company": {
+    "id": "comp_contentsquare",
+    "name": "Contentsquare",
+    "description": "디지털 경험 인사이트 및 제품 분석 플랫폼 제공 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Heap",
+        "comparison": "자동 캡처 중심이지만 Contentsquare만큼의 AI 인사이트 및 세션 리플레이 통합은 부족"
+      },
+      {
+        "name": "Hotjar",
+        "comparison": "저비용 히트맵/세션 리플레이 제공하나 크로스 디바이스 여정과 AI 심층 분석은 제한적"
+      },
+      {
+        "name": "Statsig",
+        "comparison": "실험/피처 관리에 특화되어 제품 개발 워크플로우 측면에서 우위"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Braze",
+        "direction": "downstream",
+        "use_case": "고객 세그먼트 코호트 내보내기 및 타겟 메시징 캠페인 연동"
+      },
+      {
+        "name": "AWS Marketplace",
+        "direction": "upstream",
+        "use_case": "클라우드 인프라 확장 및 데이터 스토리지 연동"
+      },
+      {
+        "name": "Google Analytics (GA4)",
+        "direction": "parallel",
+        "use_case": "트래픽 및 퍼널 보완 분석 연동"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_contentsquare_20251229_153537.json",
+    "converted_at": "2025-12-29T16:14:15.932556",
+    "original_collected_at": "2025-12-29T15:35:37.530260"
+  }
+}

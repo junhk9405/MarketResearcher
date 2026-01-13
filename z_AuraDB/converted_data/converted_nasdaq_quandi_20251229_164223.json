@@ -1,0 +1,56 @@
+{
+  "solution": {
+    "id": "sol_nasdaq_quandi",
+    "name": "Nasdaq Quandi",
+    "description": "공식 검색 결과로는 'Nasdaq Quandi'에 대한 정보가 확인되지 않습니다. 입력명은 오타이거나 비표준 명칭일 가능성이 높고, 'Nasdaq Quandl' 또는 'Nasdaq Data Link'를 의도했을 수 있습니다. 현재로서는 해당 명칭의 Data Sources & APIs 솔루션으로서의 핵심 가치나 기능을 확인할 수 없습니다. 정확한 제품명을 재검색하는 것을 권장합니다.",
+    "features": [],
+    "strengths": [
+      "확인필요",
+      "확인필요"
+    ],
+    "weaknesses": [
+      "확인필요",
+      "확인필요"
+    ],
+    "use_cases": [
+      "확인필요"
+    ],
+    "deployment_type": [
+      "확인필요"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": "확인필요",
+      "price_range": "확인필요",
+      "pricing_model": "확인필요"
+    },
+    "target_company_size": [
+      "확인필요"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "데이터파이프라인",
+    "mad_category": "Data Sources & APIs",
+    "mad_subcategory": "Financial & Alternative Data",
+    "support_korean": "확인필요",
+    "has_api": "확인필요"
+  },
+  "company": {
+    "id": "comp_nasdaq",
+    "name": "Nasdaq",
+    "description": "글로벌 금융 시장 데이터와 인덱스, 거래소 서비스를 제공하는 기업."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "nasdaq_data_link",
+        "comparison": "입력명이 오타로 보이며 'Nasdaq Data Link (이전 Quandl)'가 의도된 경쟁/대체 솔루션일 가능성이 높음 — 확인필요"
+      }
+    ],
+    "complements": []
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_nasdaq_quandi_20251229_152147.json",
+    "converted_at": "2025-12-29T16:42:23.572079",
+    "original_collected_at": "2025-12-29T15:21:47.755375"
+  }
+}

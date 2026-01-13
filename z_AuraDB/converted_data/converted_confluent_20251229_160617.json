@@ -1,0 +1,116 @@
+{
+  "solution": {
+    "id": "sol_confluent",
+    "name": "Confluent Platform / Confluent Cloud",
+    "description": "Confluent는 Apache Kafka 기반의 분산 이벤트 스트리밍 플랫폼으로 실시간 스트리밍 데이터를 저장, 관리, 처리하여 애플리케이션 간 메시지 교환과 이벤트 기반 아키텍처 구현을 지원한다. 엔터프라이즈급 보안, 관측성, 관리 도구와 풍부한 커넥터 및 스트림 처리 기능(ksqlDB, Kafka Streams)을 제공하여 운영 복잡성을 줄이고 개발 생산성을 높인다. 자체 구축형(Confluent Platform)과 완전관리형 SaaS(Confluent Cloud)를 모두 제공해 온프레미스·클라우드·하이브리드 환경에서 통합 스트리밍 데이터 허브를 구축하도록 돕는다.",
+    "features": [
+      {
+        "name": "완전관리형 Kafka 서비스 (Confluent Cloud)",
+        "detail": "클라우드 네이티브 Kafka 엔진(Kora 기반)을 통한 자동 확장·자동 복구·버전 관리로 인프라 운영 없이 스트리밍 파이프라인 운영 가능."
+      },
+      {
+        "name": "고가용성·확장성·내결함성",
+        "detail": "Kafka의 분산 아키텍처 기반으로 고처리량 처리, 파티션 기반 수평 확장 및 브로커 장애 시 자동 복구 등을 제공."
+      },
+      {
+        "name": "풍부한 커넥터 생태계 (Kafka Connect)",
+        "detail": "120개 이상 사전 구축된 커넥터(이 중 80개 이상은 완전관리형)로 DB, DWH, 데이터 레이크, SaaS와 손쉬운 연동 지원."
+      },
+      {
+        "name": "실시간 스트림 처리 (ksqlDB, Kafka Streams)",
+        "detail": "SQL 유사 문법의 ksqlDB와 Kafka Streams를 통해 실시간 필터링, 집계, 조인, 변환 및 애플리케이션 내 스트림 처리 구현 가능."
+      },
+      {
+        "name": "Cluster Linking 및 멀티클라우드/하이브리드 지원",
+        "detail": "Cluster Linking으로 온프레미스와 여러 클라우드 리전 간 스트림 복제·동기화를 지원해 글로벌 데이터 플레인 구성 가능."
+      },
+      {
+        "name": "보안·거버넌스·운영 관리",
+        "detail": "역할 기반 접근 제어, 암호화, 감사 로깅, 스키마 레지스트리, 모니터링·알림 도구 등 엔터프라이즈 운영 기능 제공."
+      }
+    ],
+    "strengths": [
+      "Kafka 핵심 개발자들이 설립한 회사로 Kafka 관련 기능·운영 노하우가 제품에 깊이 반영되어 있어 대규모 Kafka 운영 경험이 부족한 조직에 유리함.",
+      "원스톱 관리형 서비스와 도구 생태계(커넥터, 스키마 레지스트리, 관리 콘솔 등)로 자체 구축 대비 TCO 절감 가능성 제시.",
+      "멀티클라우드·하이브리드 지원과 Cluster Linking으로 글로벌 확장 및 리전 간 데이터 동기화가 용이함.",
+      "다양한 산업 레퍼런스와 엔터프라이즈 수준의 SLA·지원 체계를 갖추어 검증된 안정성 제공."
+    ],
+    "weaknesses": [
+      "비용 부담: 오픈소스 Kafka 대비 라이선스 및 관리형 서비스 비용이 높아 소규모 또는 단순 메시징 용도에는 과투자가 될 수 있음.",
+      "Kafka 학습 곡선 및 운영 복잡성(자체 구축 시): 토픽·파티션·오프셋·컨슈머 그룹 등 개념의 전문성이 요구됨.",
+      "벤더 종속성: Confluent 고유 기능에 의존하면 타 Kafka 배포판으로의 마이그레이션이 어려워질 수 있음."
+    ],
+    "use_cases": [
+      "실시간 로그/이벤트 수집 및 중앙 분석(Observability, SIEM, 모니터링)",
+      "결제·주문·물류·거래 이벤트 기반의 실시간 대시보드·알림·사기 탐지",
+      "데이터 레이크/웨어하우스로의 스트리밍 ETL 파이프라인 구성",
+      "IoT/센서 데이터 스트리밍 및 AI/ML 피처 파이프라인 구축",
+      "기존 MQ/ESB 기반 시스템의 이벤트 기반 아키텍처(EDA)로의 현대화"
+    ],
+    "deployment_type": [
+      "On-premise",
+      "Cloud",
+      "SaaS",
+      "Hybrid"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "확인필요",
+      "pricing_model": "사용량 기반"
+    },
+    "target_company_size": [
+      "Startup",
+      "Enterprise"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "스트리밍",
+    "mad_category": "Infrastructure - Store & Stream",
+    "mad_subcategory": "Event Brokers & Messaging",
+    "support_korean": true,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_confluent",
+    "name": "Confluent",
+    "description": "Apache Kafka 기반의 엔터프라이즈 이벤트 스트리밍 플랫폼과 완전관리형 Kafka 클라우드 서비스를 제공하는 회사."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "apache kafka",
+        "comparison": "커뮤니티 오픈소스 버전으로 무료 사용 가능하지만 엔터프라이즈 기능·관리 도구·관리형 서비스는 별도 구축 필요; Confluent는 이를 통합 제공."
+      },
+      {
+        "name": "amazon msk",
+        "comparison": "AWS 전용 완전관리형 Kafka 서비스로 AWS 통합에 유리하나 Confluent가 제공하는 멀티클라우드 지원, ksqlDB, 풍부한 커넥터 생태계는 상대적으로 제한적일 수 있음."
+      },
+      {
+        "name": "redpanda",
+        "comparison": "Kafka 대체 스트리밍 엔진으로 성능 또는 운영 단순성 측면의 장점이 있으나 생태계·레퍼런스 측면에서 Confluent/Kafka보다 제한적일 수 있음."
+      }
+    ],
+    "complements": [
+      {
+        "name": "snowflake",
+        "direction": "downstream",
+        "use_case": "Confluent 커넥터를 통해 스트리밍 데이터를 실시간으로 DWH에 적재하여 BI·분석에 활용"
+      },
+      {
+        "name": "elasticsearch",
+        "direction": "downstream",
+        "use_case": "애플리케이션·시스템 로그를 Confluent로 수집 후 Elasticsearch로 전송해 Kibana에서 실시간 모니터링·검색 구현"
+      },
+      {
+        "name": "apache flink",
+        "direction": "parallel",
+        "use_case": "Confluent를 스트리밍 데이터 허브로 사용하고 Flink로 고급 스트림 처리·복잡한 분석 파이프라인 실행"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_confluent_20251229_151835.json",
+    "converted_at": "2025-12-29T16:06:17.651533",
+    "original_collected_at": "2025-12-29T15:18:35.950216"
+  }
+}

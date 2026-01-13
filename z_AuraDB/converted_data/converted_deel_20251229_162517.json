@@ -1,0 +1,114 @@
+{
+  "solution": {
+    "id": "sol_deel",
+    "name": "Deel",
+    "description": "Deel은 전 세계 분산된 인력을 한 플랫폼에서 채용·급여·HR·컴플라이언스까지 통합 관리하는 글로벌 HCM/HR SaaS 솔루션이다. 법인 설립 없이 150개국 이상에서 EOR, 직접 고용자, 프리랜서·컨트랙터를 규정 준수 방식으로 채용·지급·관리할 수 있도록 설계되어 있다. AI 기반 분석과 컴플라이언스 허브, 자동화된 워크플로로 수작업과 리스크를 줄이며 분산팀 운영 비용을 절감하는 것이 핵심 가치이다.",
+    "features": [
+      {
+        "name": "글로벌 고용(EOR) 및 컨트랙터 관리",
+        "detail": "150+개국에서 EOR 직원, 직접 고용자, 프리랜서를 단일 플랫폼에서 계약·온보딩·급여·오프보딩까지 규정 준수 방식으로 관리하며 각국 표준 계약 템플릿과 법규를 반영한다."
+      },
+      {
+        "name": "국제 급여(Payroll) 및 다통화 지급",
+        "detail": "다국가·다통화 급여 계산, 세금·사회보장 공제 및 신고 자동화, 다양한 지급 수단(통화·은행·지갑) 지원으로 글로벌 급여 집행을 단일 인터페이스에서 제공한다."
+      },
+      {
+        "name": "컴플라이언스 허브 및 이민 관리",
+        "detail": "각국 노동법·세법 규정의 지속 업데이트와 규칙 엔진으로 HR 이벤트 시 리스크 체크를 자동화하고, 비자·이민 신청·추적을 위한 Deel Immigration 모듈을 제공한다."
+      },
+      {
+        "name": "풀스택 HRIS/HCM 기능",
+        "detail": "온보딩·근태·성과·보상·주식관리·직원 참여 등 HRIS 기능을 포함한 HCM 모듈을 제공하며 모듈식으로 조직 구조와 워크플로우를 맞춤 구성할 수 있다."
+      },
+      {
+        "name": "AI 기반 분석 및 자동화",
+        "detail": "HR·급여 데이터를 통합 분석해 실시간 인사이트·사전경고·자동 보고서를 제공하고, AI Assistant로 반복 업무(문서 생성·승인 등)를 자동화한다."
+      },
+      {
+        "name": "통합 API 및 생태계 연결",
+        "detail": "회계·ERP·ATS 등 기존 시스템과의 통합 커넥터와 API를 제공해 데이터 싱크와 커스텀 워크플로우 구성이 가능하다."
+      }
+    ],
+    "strengths": [
+      "진정한 글로벌 커버리지 + 컴플라이언스 내재화 - 150+개국에서 법인 없이 EOR·직접고용·프리랜서를 규정준수 방식으로 관리할 수 있는 점",
+      "올인원 플랫폼(HRIS+Payroll+EOR+Immigration+Benefits) - HRIS부터 급여·비자·복지·주식관리까지 한 벤더로 통합 제공",
+      "AI 및 자동화 중심 설계로 운영 효율성 - AI 기반 급여 엔진·Compliance Hub·워프로 자동화로 반복 업무·리스크 감소",
+      "24/7 다국어 지원과 현지 전문성 - 다국어 지원과 로컬 HR/법무 네트워크로 현지 수준의 지원 제공"
+    ],
+    "weaknesses": [
+      "비용 구조의 복잡성 및 상대적 비용 부담 - 국가·옵션별 per-head 기반 과금으로 대규모 저임금 구조에는 비용 부담 가능 (확인필요)",
+      "온프레미스/자체 호스팅 미지원 - 완전 SaaS 모델로 온프레미스 배치가 불가하여 규제 환경에서 제약이 있음",
+      "특정 국가 로컬 HR 기능의 세밀함 제한 가능성 - 일부 국가별 매우 세부적인 현지 HR 제도에 대해 전용 로컬 솔루션 대비 UX/기능이 부족할 수 있음 (확인필요)"
+    ],
+    "use_cases": [
+      "법인 없이 해외 인재를 신속히 고용하려는 스타트업·스케일업의 EOR 채용",
+      "여러 국가에 분산된 프리랜서·컨트랙터의 계약·지급·세무 처리를 중앙화",
+      "다국적 지사들의 글로벌 급여 통합·리포팅 및 HRIS 표준화",
+      "글로벌 인재의 비자·이민 스폰서십 및 관리"
+    ],
+    "deployment_type": [
+      "SaaS",
+      "Cloud"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": "확인필요",
+      "price_range": "별도문의",
+      "pricing_model": "시트 | 별도문의"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "BI분석",
+    "mad_category": "Applications - Enterprise",
+    "mad_subcategory": "Human Capital & Talent",
+    "support_korean": true,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_deel",
+    "name": "Deel",
+    "description": "글로벌 분산 인력의 채용·급여·HR·컴플라이언스를 통합 관리하는 HCM SaaS 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Remote",
+        "comparison": "유사한 EOR·글로벌 급여·컨트랙터 관리 기능을 제공하나, Deel은 더 폭넓은 HCM 기능과 AI 기반 급여 엔진을 차별점으로 제시"
+      },
+      {
+        "name": "Rippling",
+        "comparison": "Rippling은 IT 자산·권한 관리와 깊은 통합이 강점이며, Deel은 더 넓은 국가 커버리지와 EOR 중심 기능으로 차별화"
+      },
+      {
+        "name": "Papaya Global",
+        "comparison": "Papaya는 글로벌 급여·EOR에 특화된 경쟁사로, Deel은 풀스택 HRIS/HCM과 AI·자동화로 차별화 포인트를 가짐"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Workday",
+        "direction": "upstream",
+        "use_case": "기업의 핵심 HCM(마스터 인사)를 유지하면서 해외 EOR·급여·컴플라이언스 보완"
+      },
+      {
+        "name": "NetSuite",
+        "direction": "downstream",
+        "use_case": "급여·비용 데이터를 회계·재무 시스템과 연동해 자동 전표 및 재무 리포팅에 활용"
+      },
+      {
+        "name": "Greenhouse",
+        "direction": "parallel",
+        "use_case": "채용 ATS와 연동해 채용 완료 시 자동으로 계약·EOR·급여 생성 워크플로우 구현"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_deel_20251229_152653.json",
+    "converted_at": "2025-12-29T16:25:17.924311",
+    "original_collected_at": "2025-12-29T15:26:53.980597"
+  }
+}

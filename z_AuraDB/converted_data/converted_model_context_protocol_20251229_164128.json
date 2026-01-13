@@ -1,0 +1,111 @@
+{
+  "solution": {
+    "id": "sol_model_context_protocol",
+    "name": "Model Context Protocol (MCP)",
+    "description": "Model Context Protocol(MCP)는 LLM/에이전트와 외부 시스템(데이터베이스, SaaS, 내부 API 등)을 연결하는 오픈 표준 JSON‑RPC 기반 클라이언트‑서버 프로토콜로, 에이전트가 안전하고 일관되게 외부 도구와 데이터를 호출하도록 설계되었다. 각 서비스별 커스텀 통합 코드를 대체하는 표준화된 인터페이스를 제공해 통합 비용과 복잡성을 줄이며, 다양한 모델과 에이전트 프레임워크에서 재사용 가능한 통합 레이어를 만든다. 이를 통해 코드 어시스턴트, 엔터프라이즈 챗봇, 워크플로 자동화 에이전트 등이 라이브 데이터와 외부 액션에 안전하게 접근해 실제 업무를 수행할 수 있게 한다.",
+    "features": [
+      {
+        "name": "표준화된 통합(Open Standard Integration)",
+        "detail": "LLM이 외부 API·툴·데이터 소스와 통신하는 방식을 표준화하여 서비스별 커스텀 커넥터 필요성을 줄이고, 동일한 MCP 서버를 여러 모델/에이전트에서 재사용 가능하게 한다."
+      },
+      {
+        "name": "클라이언트–서버 아키텍처 및 JSON‑RPC",
+        "detail": "호스트 애플리케이션은 MCP 클라이언트를 포함하고, 각 통합은 MCP 서버로 동작하며 JSON‑RPC 메시징으로 기능 협상, 인증, 스키마 검증, 도구 실행 등을 수행한다."
+      },
+      {
+        "name": "Tools / Resources / Prompts 추상화",
+        "detail": "외부 기능을 Tools(함수/액션), Resources(데이터 리소스), Prompts(프롬프트 템플릿)로 모델링해 복잡한 워크플로와 문맥 제공을 구조적으로 표현한다."
+      },
+      {
+        "name": "동적 도구 발견 및 툴 레지스트리",
+        "detail": "연결된 MCP 서버들의 사용 가능한 도구 목록을 통합해 LLM에 제공하고, 대화 중 자동으로 적절한 도구 호출을 생성·라우팅할 수 있다."
+      },
+      {
+        "name": "보안·인증 및 거버넌스",
+        "detail": "OAuth 기반 인증, JSON 스키마 검증, 로깅 및 도구 권한 제어 등을 지원해 민감한 엔터프라이즈 시스템 접근 시 권한·범위 제어와 오용 방지를 돕는다."
+      },
+      {
+        "name": "양방향 상호작용 및 장기 실행 작업 지원",
+        "detail": "서버는 사용자 입력 요청, 진행 상태 업데이트, 알림 전송 등 양방향 상호작용과 장기 실행 작업의 프로그레스 트래킹을 지원한다."
+      }
+    ],
+    "strengths": [
+      "강한 표준성·상호운용성 - 벤더 중립의 오픈 표준으로 다양한 LLM·에이전트 프레임워크에서 공통으로 사용 가능하며 플랫폼별 분열을 줄임",
+      "개발 생산성 및 유지보수성 향상 - 클라이언트 추상화로 통합 로직 단순화, 디버깅·모니터링 용이, 새로운 툴 추가 시 영향 범위 축소",
+      "엔터프라이즈 친화적 설계 - 인증, 로깅, 스키마 검증, 권한 제어 등 엔터프라이즈 요구사항을 반영해 민감 시스템과의 안전한 연결을 지원",
+      "에이전트 역량 확장 - LLM이 외부 시스템에 액션을 수행하고 다수의 데이터 소스를 조합해 다단계 워크플로를 실행할 수 있게 함"
+    ],
+    "weaknesses": [
+      "생태계 초기 단계 - 2024년에 공개된 비교적 새로운 표준으로 폭넓은 서버/툴 생태계는 아직 형성 중이며 일부 플랫폼 지원은 제한적일 수 있음(확인필요)",
+      "프로토콜·인프라 설계의 러닝 커브 - JSON‑RPC, 스키마 정의, 인증·거버넌스 모델 등 개념 이해가 필요해 소규모 단발성 통합에는 오버엔지니어링일 수 있음",
+      "성능·지연 시간은 구현 품질 의존 - 실제 응답 속도와 확장성은 각 MCP 서버 구현과 인프라에 따라 달라짐"
+    ],
+    "use_cases": [
+      "엔터프라이즈 지식 검색·분석 챗봇: 여러 DB·문서 저장소를 MCP로 통합해 사내 데이터 활용",
+      "IT/업무 프로세스 자동화 에이전트: 티켓 시스템, CRM, ERP 등 다양한 시스템에 액션을 수행하는 워크플로 에이전트",
+      "개발자 도구·IDE 어시스턴트: 코드 저장소, 이슈 트래커, CI/CD 등을 MCP로 연결해 개발 환경과 상호작용",
+      "도메인 특화 에이전트(금융·헬스케어·제조): 도메인 API·데이터를 안전하게 노출하여 규정 준수 환경에서 에이전트 기능 제공"
+    ],
+    "deployment_type": [
+      "On‑premise",
+      "Cloud",
+      "Hybrid"
+    ],
+    "license_type": "오픈소스",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "무료",
+      "pricing_model": "무료 / 오픈 스탠다드"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "에이전트인프라",
+    "mad_category": "Machine Learning & Artificial Intelligence - Build",
+    "mad_subcategory": "Agent Infra / Tooling",
+    "support_korean": true,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_anthropic",
+    "name": "Anthropic",
+    "description": "Anthropic은 안전하고 신뢰성 있는 대형 언어 모델과 관련 표준·도구를 개발하는 AI 기업이다."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "OpenAI ChatGPT Plugins",
+        "comparison": "유사하게 LLM이 외부 API·툴을 호출하기 위한 스키마 기반 인터페이스를 제공하지만, OpenAI는 특정 플랫폼 종속적이고 MCP는 벤더 중립 오픈 표준이라는 점에서 차별화됨"
+      },
+      {
+        "name": "LangChain",
+        "comparison": "LangChain은 라이브러리·프레임워크 중심으로 특정 런타임에 종속되는 반면, MCP는 프로토콜 표준으로 언어·런타임 독립적인 통합 레이어를 지향함"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Kubernetes",
+        "direction": "upstream",
+        "use_case": "여러 MCP 서버를 컨테이너로 배포·오케스트레이션해 확장성과 안정성을 제공"
+      },
+      {
+        "name": "pgvector",
+        "direction": "downstream",
+        "use_case": "벡터 데이터베이스를 MCP의 Resources로 노출해 RAG(검색증강생성)용 문서·지식 소스로 활용"
+      },
+      {
+        "name": "OpenTelemetry",
+        "direction": "parallel",
+        "use_case": "MCP JSON‑RPC 메시지와 도구 호출 로그를 수집·분석해 거버넌스·디버깅·모니터링 지원"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_model_context_protocol_20251229_150006.json",
+    "converted_at": "2025-12-29T16:41:28.614125",
+    "original_collected_at": "2025-12-29T15:00:06.749629"
+  }
+}

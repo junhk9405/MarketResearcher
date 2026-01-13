@@ -1,0 +1,116 @@
+{
+  "solution": {
+    "id": "sol_ramp",
+    "name": "Ramp",
+    "description": "Ramp는 기업 지출 관리와 FinOps(클라우드 재무 운영)를 위한 올인원 SaaS 플랫폼으로, 기업 카드 발급, 경비 자동화, 청구서 결제 및 지출 분석을 통합 제공합니다. 수동 작업을 줄이고 실시간 가시성을 제공하여 재무팀의 운영 효율을 높이며 정책 준수와 비용 통제를 강화합니다. AI 기반 자동화로 영수증 매칭, 분류, 최적화 권장 등을 수행해 클라우드 비용 절감과 리스크 관리를 지원합니다.",
+    "features": [
+      {
+        "name": "자동 경비 보고",
+        "detail": "Ramp 카드 사용 시 영수증 자동 매칭, 회계 코드 적용 및 규칙 기반 승인 라우팅으로 수동 입력 없이 실시간 처리"
+      },
+      {
+        "name": "청구서 결제 자동화",
+        "detail": "AI로 송장 데이터 추출 및 구매 주문 매칭, 임계값 이하 자동 승인과 회계 소프트웨어와의 동기화 기능 제공"
+      },
+      {
+        "name": "실시간 지출 대시보드",
+        "detail": "클라우드 자원 지출 추적 및 FinOps KPI(단위 비용, 예산 편차) 모니터링으로 비용 최적화 기회 식별"
+      },
+      {
+        "name": "AI 기반 비용 최적화",
+        "detail": "유휴 자원 감지 및 권장 사항 제공, 태깅 준수 자동화로 클라우드 비용 절감 지원"
+      },
+      {
+        "name": "커스터마이징 정책 제어",
+        "detail": "지출 한도 설정, 승인 워크플로우 구성 및 다중 통화 지원으로 글로벌 정책 준수 관리"
+      },
+      {
+        "name": "다중 클라우드 통합",
+        "detail": "AWS, Google Cloud 등 주요 클라우드 제공자와의 통합으로 통합 재무 관리 지원"
+      },
+      {
+        "name": "API 우선 아키텍처",
+        "detail": "QuickBooks, NetSuite 등 회계 시스템과 양방향 동기화로 데이터 일관성 유지"
+      }
+    ],
+    "strengths": [
+      "통합 플랫폼 - 경비, 카드, AP, FinOps를 단일 시스템에서 관리해 도구 전환 없이 운영 효율 극대화",
+      "AI 자동화 우위 - 실시간 분류와 추천으로 재무팀 시간 절감 및 개발자 생산성 향상",
+      "글로벌 확장성 - 다중 리전/통화 지원과 저지연 캐싱으로 고가용성 제공",
+      "FinOps 특화 - 클라우드 비용 KPI 실시간 추적 및 최적화로 엔지니어링과 재무 간 협업 강화"
+    ],
+    "weaknesses": [
+      "클라우드 중심 - 온프레미스나 비클라우드 지출 관리에는 제한적일 수 있음",
+      "대규모 커스터마이징 한계 - 고도로 맞춤형 요구 시 추가 개발(주로 API 활용) 필요",
+      "가격 투명성 부족 - 공개 요금제 부재로 초기 도입 시 협상 부담"
+    ],
+    "use_cases": [
+      "빠르게 성장하는 스타트업부터 글로벌 대기업의 지출 통제 및 경비 자동화",
+      "클라우드 비용 최적화 및 FinOps 구현을 통한 비용 절감",
+      "고트랜잭션(거래량 많은) 환경에서 경비 및 청구서 자동화 필요 시"
+    ],
+    "deployment_type": [
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": "확인필요",
+      "price_range": "확인필요",
+      "pricing_model": "사용량 기반 및 시트 혼합(추정)"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "BI분석",
+    "mad_category": "Applications - Enterprise",
+    "mad_subcategory": "FinOps & Risk",
+    "support_korean": true,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_ramp_financial_inc",
+    "name": "Ramp Financial, Inc.",
+    "description": "기업 지출 관리 및 FinOps를 위한 올인원 SaaS 플랫폼을 제공하는 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Brex",
+        "comparison": "기업 카드 중심의 솔루션으로 카드 및 경비 기능은 유사하나 Ramp보다 FinOps 통합과 클라우드 비용 추적 기능이 약함"
+      },
+      {
+        "name": "Expensify",
+        "comparison": "경비 보고에 특화되어 있으나 전체 지출 자동화 및 클라우드 KPI 지원은 제한적"
+      },
+      {
+        "name": "Tropic",
+        "comparison": "SpendOps 유사 솔루션이나 Ramp의 AI 기반 실시간 대시보드 및 통합 범위만큼 포괄적이지 않을 수 있음"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Amazon Aurora",
+        "direction": "downstream",
+        "use_case": "데이터베이스 저장 및 고속 캐싱을 통한 지출/트랜잭션 데이터 성능 가속"
+      },
+      {
+        "name": "QuickBooks",
+        "direction": "downstream",
+        "use_case": "회계 동기화를 통해 지출 데이터의 회계 일관성 유지"
+      },
+      {
+        "name": "AWS Fargate",
+        "direction": "parallel",
+        "use_case": "서버리스 컨테이너로 개발자 생산성 향상 및 Ramp의 기능과 병행 사용하여 확장성 제공"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_ramp_20251229_152036.json",
+    "converted_at": "2025-12-29T16:52:20.067533",
+    "original_collected_at": "2025-12-29T15:20:36.526920"
+  }
+}

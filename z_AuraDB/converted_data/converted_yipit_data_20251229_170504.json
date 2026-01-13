@@ -1,0 +1,114 @@
+{
+  "solution": {
+    "id": "sol_yipitdata",
+    "name": "YipitData",
+    "description": "YipitData는 영수증, 카드 거래, 웹 데이터 등 대체 데이터를 수집·정제·분석해 시장 인사이트를 제공하는 플랫폼입니다. 대규모 샘플과 투명한 방법론을 통해 시장 점유율, 소비자 행동, 경쟁 인텔리전스를 거의 실시간으로 전달해 투자 및 비즈니스 의사결정을 지원합니다. 맞춤형 데이터 피드와 대시보드, 연구보고서를 통해 기업과 투자자에게 심층 분석을 제공합니다.",
+    "features": [
+      {
+        "name": "영수증 데이터 분석",
+        "detail": "2백만 패널리스트 기반의 아이템·카테고리 수준 소매·브랜드 판매 데이터를 통해 시장 추이와 소비자 행동을 진단."
+      },
+      {
+        "name": "카드 거래 데이터",
+        "detail": "전체 주문 수준의 견고한 샘플로 시장 점유율 및 평균 주문 가치(AOV) 분석 지원."
+      },
+      {
+        "name": "웹 데이터 수집",
+        "detail": "웹 트래픽, 클릭스트림, 아마존 구매 등 다수 사이트에서 실시간 데이터 추출로 경쟁 인텔리전스 생성."
+      },
+      {
+        "name": "대시보드 플랫폼",
+        "detail": "KPI 및 세부 데이터셋을 인터랙티브 UI로 시각화하고 지역·인구통계별 시장 점유율 분해 제공."
+      },
+      {
+        "name": "데이터 피드",
+        "detail": "원시 및 가공 데이터를 피드 형태로 제공해 고객 모델 입력 및 Snowflake 등과 연동 가능."
+      },
+      {
+        "name": "연구 및 분석 보고서",
+        "detail": "상위 지표부터 심층 비즈니스 성과 분석까지 포함한 90+ 보고서를 통해 추가 인사이트 제공."
+      },
+      {
+        "name": "소비자 인사이트",
+        "detail": "크로스 쇼핑, 고객 획득 빈도, 할인·품절 분석 등으로 카테고리별 경쟁·가격 분석 지원."
+      }
+    ],
+    "strengths": [
+      "높은 정확성 및 투명성 - 10년 경험, 대규모 샘플과 방법론 공개로 신뢰성 우위",
+      "다양한 독점 데이터 소스 - 영수증·카드·웹 등 40+ 데이터셋으로 광범위 산업 커버",
+      "실시간성 및 맞춤화 - 거의 실시간 데이터 전달과 전담 애널리스트 지원으로 빠른 의사결정 지원",
+      "대규모 고객 기반 - 500+ 고객(포춘500 포함)과 2,000+ 회사 커버리지로 입증된 신뢰"
+    ],
+    "weaknesses": [
+      "가격 불투명 및 고비용 - 커스텀 계약 중심으로 스타트업 접근 어려움, 공개 가격 없음",
+      "데이터 의존성 - 독점 데이터에 의한 샘플 편향 가능성 및 일부 산업(주로 TMT·소비재)에 편중된 커버리지",
+      "기술 커브 - 고급 분석 도구로 초보자 사용성 낮음 (확인필요)"
+    ],
+    "use_cases": [
+      "헤지펀드·PE·VC 등 투자 기관의 시장 점유율 및 소비자 행동 추적",
+      "포춘500 등 대기업의 경쟁 인텔리전스 및 B2B 성장 모니터링",
+      "제품·카테고리별 가격·재고·프로모션 효과 분석을 통한 운영 최적화"
+    ],
+    "deployment_type": [
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": false,
+      "price_range": "별도문의",
+      "pricing_model": "별도문의"
+    },
+    "target_company_size": [
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "데이터파이프라인",
+    "mad_category": "Data Sources & APIs",
+    "mad_subcategory": "Financial & Alternative Data",
+    "support_korean": false,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_yipitdata",
+    "name": "YipitData",
+    "description": "대체 데이터를 기반으로 기업 및 투자자를 위한 시장 인사이트와 분석 서비스를 제공하는 상용 데이터 플랫폼 기업."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "SimilarWeb",
+        "comparison": "웹 트래픽 중심의 디지털 인텔리전스 제공, 영수증 데이터는 미지원."
+      },
+      {
+        "name": "Nielsen",
+        "comparison": "전통적인 시장 조사 강자이나 실시간성 및 샘플 규모 측면에서 YipitData보다 약함."
+      },
+      {
+        "name": "Earnest Research",
+        "comparison": "카드·영수증 데이터 유사 분야 경쟁자이나 산업 커버리지와 분석 깊이에서 차별화 요소 존재 (확인필요)."
+      }
+    ],
+    "complements": [
+      {
+        "name": "Snowflake",
+        "direction": "downstream",
+        "use_case": "데이터 피드를 통합·저장해 대규모 분석 및 쿼리 플랫폼으로 활용."
+      },
+      {
+        "name": "Tableau",
+        "direction": "downstream",
+        "use_case": "YipitData의 데이터로 대시보드 및 커스텀 리포팅 강화."
+      },
+      {
+        "name": "Kubernetes",
+        "direction": "upstream",
+        "use_case": "데이터 피드의 스케일링 및 인프라 운영 지원 (확인필요)."
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_yipit_data_20251229_152141.json",
+    "converted_at": "2025-12-29T17:05:04.381563",
+    "original_collected_at": "2025-12-29T15:21:41.700782"
+  }
+}

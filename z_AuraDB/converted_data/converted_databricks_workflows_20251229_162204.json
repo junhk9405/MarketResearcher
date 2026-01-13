@@ -1,0 +1,116 @@
+{
+  "solution": {
+    "id": "sol_databricks_workflows",
+    "name": "Databricks Workflows",
+    "description": "Databricks Workflows는 Databricks 플랫폼 내에서 데이터 처리 워크플로우의 자동화와 오케스트레이션을 제공하는 서비스입니다. 복잡한 ETL/ELT 파이프라인과 배치 작업을 DAG 기반으로 관리하여 태스크 의존성, 스케줄링, 실패 처리 문제를 해결합니다. 서버리스 컴퓨트 지원과 AI 어시스턴트, 데이터 기반 트리거 등으로 확장성과 생산성을 제공하며 Databricks Lakehouse와의 네이티브 통합이 핵심 가치입니다.",
+    "features": [
+      {
+        "name": "DAG 기반 오케스트레이션",
+        "detail": "태스크를 Directed Acyclic Graph 형태로 시각화하고 복잡한 의존성 및 조건부 로직을 관리할 수 있음."
+      },
+      {
+        "name": "다양한 태스크 타입 지원",
+        "detail": "노트북 실행, Delta Live Tables, Python 스크립트, SQL 작업 등을 하나의 잡 내에서 조합하여 파이프라인 구성 가능."
+      },
+      {
+        "name": "트리거 및 스케줄링",
+        "detail": "데이터 기반 트리거(새 데이터 도착 시 자동 실행), cron 스케줄, 매개변수 전달을 통한 유연한 자동화 제공."
+      },
+      {
+        "name": "서버리스 컴퓨트",
+        "detail": "인프라 관리 없이 자동 스케일링으로 워크로드에 따라 컴퓨트 자원을 조정하여 운영 오버헤드 감소."
+      },
+      {
+        "name": "실패 처리 및 알림",
+        "detail": "재시도 정책, 이메일/Slack/웹훅 알림, 시스템 테이블을 통한 성능 및 상태 모니터링 제공."
+      },
+      {
+        "name": "AI 어시스턴트 통합",
+        "detail": "워크플로 생성과 최적화를 지원하는 AI 기반 도구와 타임라인 뷰로 실행 흐름 시각화 제공."
+      },
+      {
+        "name": "인프라 as 코드(IaC)",
+        "detail": "PyDABs, Terraform 및 Git 통합을 통해 워크플로를 코드로 관리하고 버전 컨트롤 가능."
+      }
+    ],
+    "strengths": [
+      "통합 Lakehouse 아키텍처 - Apache Spark 최적화와 MLflow 연동으로 데이터 처리와 ML 워크플로 통합 제공",
+      "서버리스 및 병렬 처리 - 자동 스케일링과 병렬 태스크 실행으로 대규모 워크플로 처리 성능 우수",
+      "AI/ML 중심 혁신 - 데이터 기반 트리거와 AI Assistant로 워크플로 자동화 및 생산성 향상",
+      "모니터링 및 확장성 - 시스템 테이블과 타임라인 뷰로 실시간 진단 및 빠른 기능 진화"
+    ],
+    "weaknesses": [
+      "Databricks 종속성 - Databricks 플랫폼 외 독립 사용 불가하여 멀티클라우드/온프레미스 유연성 제한",
+      "학습 곡선 - 대규모 DAG 및 복잡한 워크플로 구성 시 초보자에게 진입 장벽 존재",
+      "가격 변동성 - 사용량 기반 과금으로 비용 예측이 어려워 소규모 워크로드에서 비용 효율성 낮음"
+    ],
+    "use_cases": [
+      "대규모 데이터 레이크하우스 ETL/ELT 오케스트레이션",
+      "스트리밍 파이프라인 및 실시간 처리(Kafka 기반) 연동",
+      "복잡한 배치 잡 자동화 및 ML 배포 파이프라인 운영"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": false,
+      "price_range": "확인필요",
+      "pricing_model": "사용량 기반"
+    },
+    "target_company_size": [
+      "Enterprise",
+      "SMB"
+    ],
+    "tech_layer": "Infrastructure",
+    "functional_role": "데이터파이프라인",
+    "mad_category": "Infrastructure - Integrate & Operate",
+    "mad_subcategory": "ETL/ELT/Data Transformation",
+    "support_korean": false,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_databricks",
+    "name": "Databricks",
+    "description": "Apache Spark 기반의 데이터 분석 및 AI 플랫폼을 제공하는 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Apache Airflow",
+        "comparison": "오픈소스 DAG 오케스트레이터로 무료이지만 인프라 관리 부담이 크고 Databricks와의 네이티브 통합은 약함"
+      },
+      {
+        "name": "Prefect",
+        "comparison": "클라우드 네이티브 워크플로 도구로 유연하지만 Databricks의 Lakehouse 및 ML 통합 수준에는 미치지 못함"
+      },
+      {
+        "name": "Dagster",
+        "comparison": "데이터 자산 중심 오케스트레이션을 제공하나 Databricks의 서버리스 및 AI 통합 기능이 부족함"
+      }
+    ],
+    "complements": [
+      {
+        "name": "MLflow",
+        "direction": "upstream",
+        "use_case": "모델 추적·관리 및 배포 파이프라인과 연동되어 ML 라이프사이클 통합"
+      },
+      {
+        "name": "Delta Lake",
+        "direction": "parallel",
+        "use_case": "데이터 레이크의 트랜잭션 및 스토리지 계층으로 ETL/ELT 파이프라인의 신뢰성 향상"
+      },
+      {
+        "name": "Databricks SQL",
+        "direction": "downstream",
+        "use_case": "SQL 기반 파이프라인과 대시보드 연동을 통해 분석 및 리포팅 지원"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_databricks_workflows_20251229_151536.json",
+    "converted_at": "2025-12-29T16:22:04.437023",
+    "original_collected_at": "2025-12-29T15:15:36.571238"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "solution": {
+    "id": "sol_modern_treasury",
+    "name": "Modern Treasury",
+    "description": "Modern Treasury는 기업의 결제 운영을 자동화하는 플랫폼으로 ACH, wire, RTP 등 다양한 결제 레일을 단일 API 및 웹 대시보드를 통해 관리합니다. 수동 스프레드시트와 복잡한 워크플로우로 인한 오류·지연·투명성 부족 문제를 해결하며 은행 직접 통합, 승인 워크플로우, 실시간 추적 및 자동 대사 기능을 제공합니다. 개발자 중심의 API 인프라로 대규모 결제 처리 시 신뢰성, 속도, 확장성을 제공하여 핀테크·마켓플레이스·대기업의 운영 효율을 높이는 것이 핵심 가치입니다.",
+    "features": [
+      {
+        "name": "다중 결제 레일 지원",
+        "detail": "ACH, wire, FedNow, RTP, stablecoin 등 여러 결제 수단을 단일 API로 발행·관리하여 코드 한 번으로 다중 은행/수단 처리 가능"
+      },
+      {
+        "name": "실시간 거래 추적",
+        "detail": "송금부터 정산까지 단일 데이터베이스에서 상태 모니터링, 감사 추적 및 대시보드 제공으로 운영 투명성 확보"
+      },
+      {
+        "name": "자동 대사 및 장부 관리",
+        "detail": "은행 피드와 ERP 연동으로 수천 건 거래를 초 단위로 자동 매칭하고 장부에 자동 기록"
+      },
+      {
+        "name": "승인 워크플로우",
+        "detail": "역할 기반 승인 프로세스와 감사 로그를 제공해 규제 준수 및 내부 통제 강화"
+      },
+      {
+        "name": "은행 직접 통합",
+        "detail": "J.P. Morgan, U.S. Bank 등 주요 은행과의 API/SFTP 연결로 개발 시간 단축 및 KYC·규정 준수 지원"
+      },
+      {
+        "name": "대규모 확장성",
+        "detail": "$300B+ 결제 처리 실적 기반의 안정적 인프라와 실시간 자격 확인 및 폴백 지원"
+      },
+      {
+        "name": "Request for Payment 지원",
+        "detail": "RTP/FedNow 상의 지불 요청 및 즉시 확인 기능으로 B2B/B2C 결제 경험 개선"
+      }
+    ],
+    "strengths": [
+      "개발자 우선 API - 은행 통합이 빠르고 간단해 엔지니어링 리소스 절감 및 통합 시간 단축",
+      "종합 운영 시스템 - 결제 발행, 추적, 대사, 장부까지 단일 플랫폼으로 운영 효율화",
+      "높은 신뢰성 및 규모 - $300B+ 처리 실적으로 고거래량 환경에서 안정적 운영 보장",
+      "파트너 생태계 - 주요 은행과의 사전 통합으로 규제 준수 및 제품 출시 가속화"
+    ],
+    "weaknesses": [
+      "미국 중심 기능 - ACH·RTP 등 US 레일 위주로 유럽(SEPA) 등 지역 레일 지원은 제한적",
+      "가격 불투명성 - 공개 가격이 없어 초기 도입 비용 예측이 어려움 (확인필요)",
+      "AI/예측 기능 미흡 - 현금 예측·위험관리 등 AI 기반 고급 기능은 제한적"
+    ],
+    "use_cases": [
+      "핀테크·마켓플레이스·대출사 등 고거래량 B2B/B2C 결제 자동화 및 운영 효율화",
+      "대규모 페이아웃·디렉트 데빗, 자금 흐름 추적 및 다중 은행 연결 관리"
+    ],
+    "deployment_type": [
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": false,
+      "price_range": "확인필요",
+      "pricing_model": "사용량 기반 (확인필요)"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "데이터파이프라인",
+    "mad_category": "Applications - Industry",
+    "mad_subcategory": "Finance",
+    "support_korean": false,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_modern_treasury",
+    "name": "Modern Treasury",
+    "description": "기업의 결제 운영을 자동화하는 API 및 웹 기반 플랫폼을 제공하는 상용 소프트웨어 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Paystand",
+        "comparison": "블록체인/crypto 특화 B2B 결제 자동화로 Modern Treasury보다 crypto 쪽 특화되나 은행 통합 강점은 약함"
+      },
+      {
+        "name": "Numeral",
+        "comparison": "유럽 중심의 API-first 대사 도구로 지역 특화성이 있으나 US 레일 지원은 제한적"
+      },
+      {
+        "name": "MineralTree",
+        "comparison": "결제 자동화 기능이 중복되나 개발자 API 및 종합 운영 측면에서 Modern Treasury가 우위"
+      }
+    ],
+    "complements": [
+      {
+        "name": "J.P. Morgan Banking",
+        "direction": "upstream",
+        "use_case": "은행 계좌 연결 및 treasury 서비스 연동으로 결제 인프라 강화"
+      },
+      {
+        "name": "Salesforce",
+        "direction": "downstream",
+        "use_case": "CRM/ERP 연동으로 고객 데이터와 결제 워크플로우 동기화"
+      },
+      {
+        "name": "SAP",
+        "direction": "downstream",
+        "use_case": "재무 시스템 통합을 통해 자동 대사 및 보고서 생성"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_modern_treasury_20251229_152052.json",
+    "converted_at": "2025-12-29T16:41:54.004360",
+    "original_collected_at": "2025-12-29T15:20:52.380370"
+  }
+}

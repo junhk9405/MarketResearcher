@@ -1,0 +1,169 @@
+{
+    "solutions": [
+        {
+            "id": "sol_001",
+            "name": "CogniVision Pro",
+            "vendor": "VisionTech",
+            "category": "스마트팩토리",
+            "subcategory": "머신비전",
+            "use_cases": ["불량 검출", "PCB 검사", "외관 검사"],
+            "specs": {
+                "accuracy": 99.7,
+                "processing_speed": "0.3초/장",
+                "deep_learning": true
+            },
+            "pricing": {
+                "range": "1-2억",
+                "min": 10000,
+                "max": 20000
+            },
+            "implementation_weeks": 8,
+            "difficulty": "중",
+            "references": ["삼성전자", "LG전자"],
+            "tags": ["딥러닝", "PCB특화", "실시간"],
+            "description": "딥러닝 기반 PCB 검사 특화 솔루션. 미세 결함까지 99.7% 검출률."
+        },
+        {
+            "id": "sol_002",
+            "name": "AICheck Edge",
+            "vendor": "SmartFactory Co.",
+            "category": "스마트팩토리",
+            "subcategory": "머신비전",
+            "use_cases": ["불량 검출", "제품 분류", "실시간 모니터링"],
+            "specs": {
+                "accuracy": 98.2,
+                "processing_speed": "0.1초/장",
+                "deep_learning": true
+            },
+            "pricing": {
+                "range": "1억 미만",
+                "min": 5000,
+                "max": 10000
+            },
+            "implementation_weeks": 4,
+            "difficulty": "하",
+            "references": ["현대자동차"],
+            "tags": ["엣지AI", "확장성", "빠른도입"],
+            "description": "엣지 컴퓨팅 기반 비전 검사. 빠른 도입과 확장성이 강점."
+        },
+        {
+            "id": "sol_003",
+            "name": "QualityVision",
+            "vendor": "Kolon BenIT",
+            "category": "스마트팩토리",
+            "subcategory": "머신비전",
+            "use_cases": ["불량 검출", "품질 분석", "리포팅"],
+            "specs": {
+                "accuracy": 99.1,
+                "processing_speed": "0.5초/장",
+                "deep_learning": true
+            },
+            "pricing": {
+                "range": "1-2억",
+                "min": 15000,
+                "max": 25000
+            },
+            "implementation_weeks": 12,
+            "difficulty": "상",
+            "references": ["코오롱 그룹사"],
+            "tags": ["자체솔루션", "커스텀", "유지보수"],
+            "description": "자체 보유 솔루션. 맞춤 커스터마이징과 유지보수 용이."
+        },
+        {
+            "id": "sol_004",
+            "name": "PredictMaster",
+            "vendor": "DataWorks",
+            "category": "스마트팩토리",
+            "subcategory": "예지보전",
+            "use_cases": ["설비 고장 예측", "이상 감지", "잔여 수명 예측"],
+            "specs": {
+                "accuracy": 95.0,
+                "prediction_horizon": "7일 전 예측",
+                "sensors_supported": 50
+            },
+            "pricing": {
+                "range": "1-2억",
+                "min": 12000,
+                "max": 18000
+            },
+            "implementation_weeks": 10,
+            "difficulty": "중",
+            "references": ["포스코", "LG화학"],
+            "tags": ["예지보전", "센서연동", "AI분석"],
+            "description": "AI 기반 설비 고장 예측. 7일 전 사전 경고로 다운타임 최소화."
+        },
+        {
+            "id": "sol_005",
+            "name": "SmartRPA Pro",
+            "vendor": "AutomateX",
+            "category": "업무자동화",
+            "subcategory": "RPA",
+            "use_cases": ["문서 처리", "데이터 입력", "보고서 생성"],
+            "specs": {
+                "bots_included": 10,
+                "processes_supported": "무제한",
+                "ai_ocr": true
+            },
+            "pricing": {
+                "range": "1억 미만",
+                "min": 3000,
+                "max": 8000
+            },
+            "implementation_weeks": 4,
+            "difficulty": "하",
+            "references": ["KB금융", "신한은행"],
+            "tags": ["RPA", "문서자동화", "빠른ROI"],
+            "description": "AI OCR 탑재 RPA. 문서 처리 업무 80% 자동화."
+        },
+        {
+            "id": "sol_006",
+            "name": "DataInsight 360",
+            "vendor": "AnalyticsPro",
+            "category": "데이터분석",
+            "subcategory": "BI",
+            "use_cases": ["대시보드", "리포팅", "데이터 시각화"],
+            "specs": {
+                "data_connectors": 100,
+                "real_time": true,
+                "ai_insights": true
+            },
+            "pricing": {
+                "range": "1억 미만",
+                "min": 5000,
+                "max": 9000
+            },
+            "implementation_weeks": 6,
+            "difficulty": "하",
+            "references": ["CJ제일제당", "농심"],
+            "tags": ["BI", "대시보드", "셀프서비스"],
+            "description": "셀프서비스 BI 플랫폼. AI 기반 인사이트 자동 생성."
+        }
+    ],
+    "categories": [
+        {
+            "id": "cat_001",
+            "name": "스마트팩토리",
+            "subcategories": ["머신비전", "예지보전", "공정최적화", "로봇자동화"]
+        },
+        {
+            "id": "cat_002",
+            "name": "업무자동화",
+            "subcategories": ["RPA", "문서자동화", "워크플로우"]
+        },
+        {
+            "id": "cat_003",
+            "name": "데이터분석",
+            "subcategories": ["BI", "빅데이터", "AI/ML"]
+        },
+        {
+            "id": "cat_004",
+            "name": "클라우드",
+            "subcategories": ["IaaS", "PaaS", "SaaS"]
+        },
+        {
+            "id": "cat_005",
+            "name": "보안",
+            "subcategories": ["네트워크보안", "엔드포인트", "데이터보안"]
+        }
+    ]
+}

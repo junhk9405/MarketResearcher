@@ -1,0 +1,116 @@
+{
+  "solution": {
+    "id": "sol_datastax_cassandra",
+    "name": "DataStax Enterprise (Cassandra)",
+    "description": "DataStax Enterprise는 Apache Cassandra 기반의 상용 분산 NoSQL 데이터베이스로, 대규모 쓰기 중심 워크로드와 실시간 애플리케이션을 위해 설계되었습니다. Kubernetes 및 API 통합과 CDC 스트리밍을 통해 클라우드 및 하이브리드 환경에서 NoSQL 워크로드를 운영하고 여러 데이터센터 간 복제를 제공합니다. 핵심 가치는 단일 장애 지점 없는 지속적 가용성, 페타바이트 규모의 데이터 처리 능력, 선형 확장성입니다.",
+    "features": [
+      {
+        "name": "Gossip Protocol",
+        "detail": "노드 간 상태와 위치 정보를 주기적으로 교환하여 데이터 분산과 장애 극복을 자동화하고 클러스터 토폴로지를 유지합니다."
+      },
+      {
+        "name": "Commit Log / Memtable / SSTable 쓰기 경로",
+        "detail": "쓰기 작업을 순차적으로 기록(append-only)하고 Memtable 임계점 도달 시 SSTable로 플러시해 빠른 쓰기 성능과 데이터 보호를 제공합니다."
+      },
+      {
+        "name": "Peer-to-Peer (Multi-Master) 아키텍처",
+        "detail": "마스터리스 구조로 수평 확장이 용이하며 DHT 기반 링 토폴로지를 통해 노드 간 로드 분산을 수행합니다."
+      },
+      {
+        "name": "복제 및 Multi-DC 지원",
+        "detail": "여러 데이터센터 간 복제를 지원해 고가용성과 재해 복원(Geo-replication)을 제공하며 로컬 읽기 성능을 향상합니다."
+      },
+      {
+        "name": "탄력적 확장성",
+        "detail": "노드 추가/제거 시 클러스터 재구성 없이 선형적 성능 확장이 가능해 대규모 확장에 적합합니다."
+      },
+      {
+        "name": "변경 데이터 캡처(CDC)와 스트리밍 연동",
+        "detail": "Cassandra 변경사항을 실시간으로 캡처해 Apache Pulsar 등으로 스트리밍하여 다운스트림 시스템으로 전달합니다."
+      },
+      {
+        "name": "유연한 스키마 모델",
+        "detail": "동적 스키마와 쿼리 중심 모델링을 통해 비정형 데이터와 애자일 개발에 유리합니다."
+      }
+    ],
+    "strengths": [
+      "No Single Point of Failure - Peer-to-Peer 구조로 단일 장애 지점 없이 지속적 가용성과 자동 Failover를 제공",
+      "고성능 쓰기 처리 - 모든 디스크 쓰기를 순차적 append-only로 처리해 높은 쓰기 처리량과 페타바이트급 데이터 처리 가능",
+      "선형 확장성 - 노드 추가 시 성능 저하 없이 수평 확장 가능하여 대규모 트래픽 분산에 적합",
+      "유연한 데이터 모델 - 동적 스키마로 비정형 데이터와 빠른 개발 주기에 적합"
+    ],
+    "weaknesses": [
+      "복잡한 쿼리 제한 - Join을 지원하지 않아 복잡한 관계형 쿼리에 부적합하고 데이터 모델을 쿼리에 맞게 설계해야 함",
+      "읽기 성능 상대적 약점 - 쓰기 중심으로 최적화되어 대규모 조회/lookup 워크로드에서 상대적으로 느릴 수 있음",
+      "운영 복잡성 - 분산 메커니즘(Gossip 등)으로 초기 설정과 튜닝이 필요해 소규모 환경에는 부적합"
+    ],
+    "use_cases": [
+      "페타바이트급의 쓰기 중심 실시간 빅데이터 워크로드",
+      "대규모 IoT 디바이스 데이터 수집 및 관리",
+      "쓰기 중심의 인터넷 규모 애플리케이션(대량 동시 쓰기) 및 여러 데이터센터 간 복제"
+    ],
+    "deployment_type": [
+      "On-premise",
+      "Cloud",
+      "Hybrid"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": "확인필요",
+      "price_range": "확인필요",
+      "pricing_model": "확인필요"
+    },
+    "target_company_size": [
+      "Enterprise"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "데이터레이크",
+    "mad_category": "Infrastructure - Store & Stream",
+    "mad_subcategory": "NoSQL Databases",
+    "support_korean": "확인필요",
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_datastax",
+    "name": "DataStax",
+    "description": "DataStax는 Apache Cassandra 기반의 상용 데이터베이스 솔루션을 제공하는 기업입니다."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "MongoDB",
+        "comparison": "문서지향 DB로 유연한 쿼리와 중앙집중식 구조를 제공하지만 Cassandra에 비해 분산 쓰기 성능과 Multi-DC 복제 측면에서 열위."
+      },
+      {
+        "name": "Elasticsearch",
+        "comparison": "검색 중심의 엔진으로 강력한 검색 기능을 제공하지만 쓰기 중심 워크로드와 Multi-DC 복제에서는 Cassandra가 더 높은 가용성과 확장성을 제공."
+      },
+      {
+        "name": "MySQL",
+        "comparison": "관계형 DB로 엄격한 스키마와 복잡한 쿼리에 강하나 대규모 분산 및 장애 내성, 쓰기 처리량 측면에서는 Cassandra보다 부적합."
+      }
+    ],
+    "complements": [
+      {
+        "name": "Kubernetes",
+        "direction": "parallel",
+        "use_case": "NoSQL 워크로드의 배포·오케스트레이션 및 클러스터 관리"
+      },
+      {
+        "name": "Apache Pulsar",
+        "direction": "downstream",
+        "use_case": "CDC로 캡처한 변경 데이터를 스트리밍하고 다운스트림 시스템으로 전달"
+      },
+      {
+        "name": "Bloom Filter",
+        "direction": "upstream",
+        "use_case": "SSTable 읽기 성능 향상을 위한 보조 기술"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_datastax_(cassandra)_20251229_153319.json",
+    "converted_at": "2025-12-29T16:23:35.967271",
+    "original_collected_at": "2025-12-29T15:33:19.695643"
+  }
+}

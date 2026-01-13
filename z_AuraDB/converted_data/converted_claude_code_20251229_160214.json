@@ -1,0 +1,114 @@
+{
+  "solution": {
+    "id": "sol_claude_code",
+    "name": "Claude Code",
+    "description": "Claude Code는 Anthropic이 개발한 터미널 기반 AI 코딩 도우미로, 기존 에디터를 대체하지 않고 CLI에서 보조자로 동작하며 코드베이스 전체를 분석·수정·실행하는 코드 에이전트입니다. 반복적이고 귀찮은 작업(디버깅, 리팩토링, 테스트 자동화)을 자율적으로 처리해 개발 생산성을 향상시키고 장기 태스크를 관리합니다. 핵심 가치는 로컬 보안 중심의 CLI 워크플로 통합과 에이전트 수준의 자율성입니다.",
+    "features": [
+      {
+        "name": "코드베이스 전체 분석",
+        "detail": "Git 히스토리, 디렉토리 구조, 파일 내용을 인식해 프로젝트 요약, 함수 설명 등 전체 코드베이스 문맥을 파악합니다."
+      },
+      {
+        "name": "자동 작업 자동화",
+        "detail": "docstring 추가, 디버그 로그 정리, 미사용 import 제거, 커밋 메시지 생성 등 반복적 작업을 자동화합니다."
+      },
+      {
+        "name": "테스트 기반 반복 개선",
+        "detail": "Playwright 등 CLI 툴과 연동해 UI 빌드·테스트·수정 사이클을 반복하면서 스크린샷 비교 등으로 정답에 도달합니다."
+      },
+      {
+        "name": "컨텍스트 파일 및 파일 지시자",
+        "detail": "claude.md로 프로젝트 설명을 설정하고 @파일명으로 특정 파일/디렉토리를 지정해 정확한 문맥을 제공합니다."
+      },
+      {
+        "name": "이미지 분석",
+        "detail": "Shift 드래그로 이미지 업로드해 UI를 분석하고 관련 코드를 생성합니다."
+      },
+      {
+        "name": "서브 에이전트 생성",
+        "detail": "리팩토링 등 특정 작업에 대해 전문 서브 에이전트를 생성하고 맞춤 시스템 프롬프트로 효율적으로 문제를 해결합니다."
+      }
+    ],
+    "strengths": [
+      "자율 에이전트 기능 - 요구사항 분석부터 테스트 작성, 디버깅, 배포까지 장기 태스크를 자율적으로 수행합니다.",
+      "터미널 네이티브 통합 - 기존 CLI 워크플로에 자연스럽게 녹아들어 에디터 독립적으로 동작하며 확장 가능성이 높습니다.",
+      "로컬 보안 및 컨텍스트 유지 - 로컬 코드 처리 중심으로 보안 고려 및 지속적 컨텍스트 활용이 가능합니다.",
+      "생산성 극대화 - 자동 커밋, 코드 리뷰 지원 등으로 개발자 생산성을 크게 향상시킵니다."
+    ],
+    "weaknesses": [
+      "토큰 사용량 과다 - 고급 기능 사용 시 토큰 소비가 커져 비용이 증가할 수 있습니다.",
+      "CLI 숙련자 중심 - 터미널에 익숙하지 않은 사용자에게는 사용성이 낮아 GUI 개발자에게 부적합할 수 있습니다.",
+      "모델 의존성 - Anthropic Claude 모델 성능에 의존하며 오프라인 완전 지원 여부는 확인필요합니다."
+    ],
+    "use_cases": [
+      "스타트업 및 중소기업의 빠른 프로토타이핑과 리팩토링 워크플로우 자동화",
+      "숙련 개발자를 위한 코드베이스 탐색, 디버깅 및 테스트 자동화",
+      "기획 문서 기반 개발 및 UI 테스트 자동화"
+    ],
+    "deployment_type": [
+      "SaaS",
+      "On-premise",
+      "Hybrid"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": "확인필요",
+      "price_range": "월 $20~$30(Anthropic Claude Pro/Team 기준 추정) / 상세요금 확인필요",
+      "pricing_model": "사용량 | 고정(플랜) - 구체 방식 확인필요"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "코드AI",
+    "mad_category": "Applications - Horizontal",
+    "mad_subcategory": "Code AI & Agents",
+    "support_korean": false,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_anthropic",
+    "name": "Anthropic",
+    "description": "Anthropic은 안전하고 강력한 AI 모델을 개발하는 기업입니다."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Cursor",
+        "comparison": "AI-First IDE로 코드베이스 이해와 다중 파일 수정에 강점이 있으나 IDE 중심이며 Claude Code는 터미널 네이티브 자율 에이전트에 초점이 맞춰져 있음."
+      },
+      {
+        "name": "GitHub Copilot",
+        "comparison": "코드 완성에 특화되어 비용·기능 측면에서 Claude Code의 자율 에이전트 기능과 경쟁하지만, Copilot은 에디터 통합 중심임."
+      },
+      {
+        "name": "Replit AI",
+        "comparison": "브라우저 기반 협업과 프로토타이핑에 강점이 있으나 장기 태스크 자율화 측면에서는 Claude Code가 우위가 있음."
+      }
+    ],
+    "complements": [
+      {
+        "name": "VS Code",
+        "direction": "parallel",
+        "use_case": "에디터 통합으로 터미널 기반 보조를 보완하여 개발 워크플로우 강화"
+      },
+      {
+        "name": "AWS Bedrock",
+        "direction": "downstream",
+        "use_case": "Claude 모델의 안전한 배포 및 IAM·로그 관리 연동"
+      },
+      {
+        "name": "Playwright",
+        "direction": "downstream",
+        "use_case": "UI 테스트 자동화 워크플로우 지원 및 반복적인 테스트-수정 사이클 연동"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_claude_code_20251229_150539.json",
+    "converted_at": "2025-12-29T16:02:14.502022",
+    "original_collected_at": "2025-12-29T15:05:39.380735"
+  }
+}

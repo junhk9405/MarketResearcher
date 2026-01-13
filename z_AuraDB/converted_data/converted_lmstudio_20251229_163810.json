@@ -1,0 +1,113 @@
+{
+  "solution": {
+    "id": "sol_lmstudio",
+    "name": "LM Studio",
+    "description": "LM Studio는 로컬 PC에서 다양한 오픈소스 LLM을 쉽게 검색·다운로드·실행하고 채팅할 수 있게 해주는 크로스플랫폼 데스크톱 애플리케이션이다. 사용자는 복잡한 런타임 구성 없이 클릭 몇 번으로 모델을 설치하고, 오프라인 환경에서 프롬프트와 응답을 장비 내에서만 처리하여 개인정보 보호 요구를 충족할 수 있다. 내장된 추론 엔진, 채팅 UI 및 OpenAI 호환 로컬 서버를 통해 비개발자는 챗봇처럼, 개발자는 로컬 LLM API 서버처럼 활용할 수 있는 것이 핵심 가치다.",
+    "features": [
+      {
+        "name": "모델 검색·다운로드·관리",
+        "detail": "앱 내 모델 카탈로그에서 LLaMA, Mistral, Gemma, Falcon 등 GGUF 모델을 검색·필터링·선택해 설치·삭제·업데이트를 관리할 수 있음"
+      },
+      {
+        "name": "내장 채팅 인터페이스",
+        "detail": "ChatGPT 유사 대화형 UI를 제공하며 프롬프트 히스토리, 대화별 설정, 코드 블록 지원 등 대화 최적화 기능을 포함"
+      },
+      {
+        "name": "오프라인 실행 및 로컬 데이터 처리",
+        "detail": "모델 다운로드 이후 완전 오프라인에서 LLM 실행이 가능하며 프롬프트와 응답이 장비 밖으로 나가지 않음"
+      },
+      {
+        "name": "OpenAI 호환 로컬 서버(API)",
+        "detail": "Developer mode에서 OpenAI 호환 HTTP API를 제공해 기존 OpenAI 기반 코드와 엔드포인트/키 교체만으로 연동 가능"
+      },
+      {
+        "name": "성능·리소스 최적화 설정",
+        "detail": "스레드 수, 컨텍스트 길이, 토큰 생성 속도 등 모델별 자원 및 성능 파라미터를 조정 가능"
+      },
+      {
+        "name": "크로스플랫폼 데스크톱 앱",
+        "detail": "macOS, Windows, Linux(베타)를 지원하는 독립형 데스크톱 애플리케이션"
+      }
+    ],
+    "strengths": [
+      "낮은 진입장벽의 GUI 기반 도구 - 채팅 중심 UI와 직관적 모델 마켓으로 비개발자도 손쉽게 사용 가능",
+      "강력한 개인정보 보호 및 오프라인 사용성 - 모든 연산과 데이터가 사용자의 장비 내에서 처리됨",
+      "OpenAI 호환 API 제공으로 높은 호환성 - 기존 OpenAI 기반 앱과 낮은 마이그레이션 비용으로 연동 가능",
+      "광범위한 모델·벤더 지원(GGUF 생태계) - 용도별로 최적의 모델을 선택해 사용할 수 있음"
+    ],
+    "weaknesses": [
+      "상대적으로 높은 하드웨어 요구사항 - 고성능 LLM을 쾌적히 사용하려면 최신 CPU/GPU와 충분한 RAM 필요",
+      "클라우드·팀 협업 기능 제한 - 브라우저 기반 멀티유저 협업 및 중앙화된 엔터프라이즈 관리 기능은 부족",
+      "상용 정책·엔터프라이즈 지원 정보 부족 - 공식 기업용 라이선스, SLA, 보안 인증 등 문서가 제한적이며 확인필요"
+    ],
+    "use_cases": [
+      "로컬 코파일럿: 개발자의 코드 생성·리팩토링·리뷰를 위한 오프라인 도구",
+      "민감 데이터 처리: 기밀 문서나 소스코드를 클라우드에 올리지 않고 QA/요약 수행",
+      "클라우드 비용 절감: 로컬 대체/보조 모델로서 OpenAI API 사용량을 줄이는 용도",
+      "연구·실험 환경: LLM 파라미터 튜닝 및 프롬프트 실험용 로컬 환경"
+    ],
+    "deployment_type": [
+      "On-premise"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "확인필요",
+      "pricing_model": "확인필요"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "모델서빙",
+    "mad_category": "Machine Learning & Artificial Intelligence - Build",
+    "mad_subcategory": "Local / On-Device LLM Runtimes",
+    "support_korean": true,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_lmstudio",
+    "name": "LM Studio",
+    "description": "로컬 PC에서 오픈소스 LLM을 다운로드·실행·채팅할 수 있게 해주는 데스크톱 애플리케이션 개발사(스타트업/개인 프로젝트 성격)"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Ollama",
+        "comparison": "CLI 중심의 로컬 LLM 런타임으로 API 제공은 유사하나 LM Studio보다 GUI/채팅 UX가 단순하고 터미널 친화적"
+      },
+      {
+        "name": "AnythingLLM",
+        "comparison": "문서 기반 RAG 파이프라인·워크스페이스에 특화된 솔루션으로, LM Studio는 모델 실행·채팅·로컬 API에 집중"
+      },
+      {
+        "name": "Open WebUI",
+        "comparison": "브라우저 기반 UI로 백엔드와 연결해 사용하는 방식이며, LM Studio는 UI·추론엔진·모델 관리를 통합한 독립형 앱이라는 점에서 차별화"
+      }
+    ],
+    "complements": [
+      {
+        "name": "LangChain",
+        "direction": "downstream",
+        "use_case": "LM Studio의 OpenAI 호환 로컬 API를 LLM 엔진으로 지정해 RAG 파이프라인·에이전트 워크플로우를 구성"
+      },
+      {
+        "name": "Qdrant",
+        "direction": "downstream",
+        "use_case": "벡터DB에서 문서 임베딩·검색을 처리하고 생성은 LM Studio 로컬 LLM으로 수행하는 RAG 시스템 구축"
+      },
+      {
+        "name": "Claude",
+        "direction": "parallel",
+        "use_case": "클라우드 LLM과 하이브리드 워크플로우 구성 시 LM Studio-MCP 서버를 통해 로컬 모델을 도구처럼 호출하는 연동"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_lmstudio_20251229_152905.json",
+    "converted_at": "2025-12-29T16:38:10.951114",
+    "original_collected_at": "2025-12-29T15:29:05.599578"
+  }
+}

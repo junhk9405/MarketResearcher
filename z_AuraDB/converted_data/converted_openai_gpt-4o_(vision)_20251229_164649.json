@@ -1,0 +1,118 @@
+{
+  "solution": {
+    "id": "sol_openai_gpt4o_vision",
+    "name": "OpenAI GPT-4o (Vision)",
+    "description": "OpenAI GPT-4o (Vision)은 텍스트와 시각 데이터를 동시에 처리하는 멀티모달 대규모 언어 모델로, 이미지와 비디오 등 시각 콘텐츠를 실시간으로 분석하고 자연어 질의에 응답한다. 기존 텍스트 중심 모델의 한계를 넘어 자연어 이해와 시각 인식을 통합하여 문서 처리, 교육, 의료 등 분야에서 자동화와 창의적 콘텐츠 생성을 지원한다. 핵심 가치는 실시간 멀티모달 처리와 높은 정확도로 복잡한 문제 해결을 촉진하는 것이다.",
+    "features": [
+      {
+        "name": "이미지 분석 및 객체 식별",
+        "detail": "이미지 내 객체, 텍스트, 사람 등을 식별하고 설명을 생성하며 이미지 분류 및 태깅을 지원한다."
+      },
+      {
+        "name": "이미지 기반 질문 답변",
+        "detail": "업로드된 이미지에 대해 자연어 질문에 응답하여 시각적 콘텐츠를 해석하고 설명한다."
+      },
+      {
+        "name": "실시간 비전 처리",
+        "detail": "이미지와 동영상을 실시간으로 인식·분석하여 외모, 표정, 상황 등을 통합 판단한다."
+      },
+      {
+        "name": "멀티모달 학습",
+        "detail": "텍스트와 이미지를 동시에 처리해 이미지 설명 생성 및 텍스트 기반 이미지 이해를 수행한다."
+      },
+      {
+        "name": "스트리밍 응답",
+        "detail": "Assistants API를 통한 실시간 대화 및 중간 입력 처리(스트리밍 응답)를 지원한다."
+      },
+      {
+        "name": "글자 인식 및 수학 풀이",
+        "detail": "이미지 속 텍스트 인식(OCR)과 수학 문제 해석 및 풀이를 수행한다."
+      },
+      {
+        "name": "대규모 컨텍스트 처리",
+        "detail": "최대 128k 토큰 수준의 대규모 컨텍스트를 지원해 긴 문서나 동영상 프레임 전체를 분석할 수 있다."
+      }
+    ],
+    "strengths": [
+      "실시간 응답 속도 - 사람과 대등한 속도로 멀티모달 대화·비전 처리가 가능하며 중간 끊김 상황에서도 연속성 유지",
+      "멀티모달 통합 우수 - 텍스트·이미지·음성 융합으로 높은 벤치마크 성능(추론·코딩·멀티모달)",
+      "비용 효율성 - 이전 GPT-4 대비 상대적으로 저렴하고 빠른 처리로 대규모 애플리케이션에 적합",
+      "안전성 강화 - 위험 응답 감소 및 전문가 필터 적용으로 신뢰성 향상"
+    ],
+    "weaknesses": [
+      "복잡 추론 한계 - 전문 모델(o1-preview 등)에 비해 복잡한 추론에서 적응성 및 성능이 떨어질 수 있음",
+      "비전 기능 제한 - 일부 버전에서 비디오·오디오 기능이 제한적이며 추가 지원은 향후 예정(확인필요)",
+      "대규모 데이터 처리 비용 - 토큰 기반 과금 체계로 장시간 동영상 등 대규모 컨텐츠 분석 시 비용 증가"
+    ],
+    "use_cases": [
+      "이미지 기반 문서 자동화(예: 영수증·계약서 분석 및 요약)",
+      "실시간 멀티모달 챗봇을 통한 고객 지원",
+      "교육 및 의료 이미지 분석(예: 교육 자료 해설, 의료 영상 보조 분석)",
+      "시각 콘텐츠 설명 및 창작 지원(콘텐츠 생성·설명 자동화)"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "토큰 기반 과금(예: 입력 100만 토큰당 약 $2.5~$5, 확인필요)",
+      "pricing_model": "사용량"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "LLM추론엔진",
+    "mad_category": "Machine Learning & Artificial Intelligence - Modalities & Research",
+    "mad_subcategory": "Computer Vision",
+    "support_korean": true,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_openai",
+    "name": "OpenAI",
+    "description": "인공지능 연구·제품 개발 회사로, 대규모 언어 모델과 API 기반 AI 서비스를 제공한다."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Google Gemini",
+        "comparison": "멀티모달 지원을 제공하나 실시간 대화 속도 및 안전 필터 측면에서 GPT-4o와 비교해 열위(확인필요)"
+      },
+      {
+        "name": "Anthropic Claude 3.5 Sonnet",
+        "comparison": "추론 성능이 경쟁적이나 비전 통합 및 실시간 처리 능력에서 GPT-4o가 우위로 평가됨"
+      },
+      {
+        "name": "GPT-4o Mini",
+        "comparison": "비용이 더 저렴하지만 복잡한 작업 적응성 및 처리 능력에서 GPT-4o보다 낮음"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Kubernetes",
+        "direction": "infrastructure",
+        "use_case": "모델 배포 및 스케일링을 위한 플랫폼 계층 연동"
+      },
+      {
+        "name": "Azure OpenAI",
+        "direction": "upstream",
+        "use_case": "엔터프라이즈급 호스팅 및 보안 연동(클라우드 호스팅 옵션)"
+      },
+      {
+        "name": "PostgreSQL with pgvector",
+        "direction": "downstream",
+        "use_case": "벡터 임베딩 저장 및 검색 연동(확인필요)"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_openai_gpt-4o_(vision)_20251229_150726.json",
+    "converted_at": "2025-12-29T16:46:49.386843",
+    "original_collected_at": "2025-12-29T15:07:26.865023"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "solution": {
+    "id": "sol_databricks_mosaic_ai",
+    "name": "Databricks Mosaic AI",
+    "description": "Databricks Mosaic AI는 Databricks의 생성형 AI 및 엔터프라이즈급 머신러닝 플랫폼으로, RAG 기반 애플리케이션과 자율 AI 에이전트를 엔드투엔드로 구축·배포·운영할 수 있도록 한다. 플랫폼은 데이터 거버넌스, 보안 가드레일, 모델 평가 기능을 통합해 실서비스 수준의 안정성과 규정 준수를 지원한다. 핵심 가치는 단일 통합 환경에서 데이터 인텔리전스와 AI 워크플로우를 결합하여 자동화와 비용 최적화를 실현하는 것이다.",
+    "features": [
+      {
+        "name": "AI 에이전트 프레임워크",
+        "detail": "다양한 LLM과 도구(API 호출, SQL 함수, 웹 검색 등)를 통합해 RAG 포함 자율 멀티턴 에이전트를 손쉽게 개발·배포·오케스트레이션할 수 있다."
+      },
+      {
+        "name": "Mosaic AI Model Serving",
+        "detail": "실시간 및 배치 추론용 REST API 제공, 초당 수만 건 처리와 50ms 미만 지연을 목표로 하는 고성능 모델 서빙 기능을 지원한다."
+      },
+      {
+        "name": "Vector Search",
+        "detail": "텍스트·이미지·비디오 등 비정형 데이터를 자동 색인화하고 밀리초 단위 검색을 제공해 RAG 성능을 극대화한다."
+      },
+      {
+        "name": "모델 평가 및 거버넌스",
+        "detail": "규칙 기반 검사, LLM 판사, 인간 피드백을 통한 정확성·안전성 평가와 Unity Catalog 연동을 통한 엔드투엔드 가드레일을 제공한다."
+      },
+      {
+        "name": "Mosaic AI Gateway",
+        "detail": "모든 LLM 엔드포인트를 중앙에서 관리하며 사용 제한, 모니터링, 보안 계층을 통해 조직 내 AI 트래픽을 제어한다."
+      },
+      {
+        "name": "기능 저장소 통합",
+        "detail": "개인 데이터로 모델을 파인튜닝하고 상황별 데이터 삽입을 통해 예측 정확도를 향상시키는 기능을 지원한다."
+      },
+      {
+        "name": "AI Playground",
+        "detail": "LLM 테스트 및 프롬프트 비교 환경 제공으로 에이전트 성능을 실시간으로 검증할 수 있다."
+      }
+    ],
+    "strengths": [
+      "엔드투엔드 통합 - 데이터·분석·AI를 단일 플랫폼에서 처리하며 Unity Catalog로 포괄적 거버넌스를 제공해 데이터 공유와 보안에서 우위에 있음",
+      "프로덕션 안정성 - 대규모 실시간 서빙(초당 수만 건, 저지연) 및 자동 재시도·배치 최적화로 고가용성과 비용 효율성 확보",
+      "자율 에이전트 개발 용이성 - 적은 코드로 멀티턴 에이전트를 구축 가능하며 LangChain 등 생태계와 호환돼 개발 생산성 향상",
+      "관리·모니터링 중앙화 - Gateway와 통합 UI로 엔드포인트 관리, 유해 콘텐츠 방지 및 준수 추적 기능 제공"
+    ],
+    "weaknesses": [
+      "Databricks 플랫폼 종속성 - 플랫폼에 종속적이며 온프레미스 독립 배포에 제한이 있어 클라우드 전환 비용이 발생할 가능성",
+      "가격 투명성 부족 - 세부 과금 정보가 명확히 공개되지 않아 대규모 사용 시 비용 예측이 어려움",
+      "초보자 학습 곡선 - 고급 AI 워크플로우 중심으로 소규모 팀이나 초보자에게는 복잡할 수 있음 (확인필요)"
+    ],
+    "use_cases": [
+      "대기업의 RAG 기반 챗봇 및 자율 에이전트로 고객 지원 자동화",
+      "분석 워크플로우와 통합된 실시간 모델 유추 서비스",
+      "금융·헬스케어 등 규제 산업의 GenAI 애플리케이션 프로덕션 배포"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": "확인필요",
+      "price_range": "확인필요",
+      "pricing_model": "사용량 기반"
+    },
+    "target_company_size": [
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "ML플랫폼",
+    "mad_category": "Machine Learning & Artificial Intelligence - Operate & Supply",
+    "mad_subcategory": "Enterprise AI Platforms",
+    "support_korean": true,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_databricks",
+    "name": "Databricks",
+    "description": "데이터 엔지니어링과 AI 플랫폼을 제공하는 기업으로, 데이터 레이크와 분석 워크플로우를 통합한 클라우드 기반 플랫폼을 운영한다."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "LangChain",
+        "comparison": "오픈소스 에이전트 프레임워크로 유연한 체이닝 기능을 제공하나 거버넌스·모델 서빙 통합 측면에서는 Mosaic AI보다 기능이 제한적임"
+      },
+      {
+        "name": "Vertex AI",
+        "comparison": "구글의 엔드투엔드 ML 플랫폼으로 멀티클라우드 및 GCP 통합에서 강점을 가지나 Databricks의 데이터 레이크 통합 및 Unity Catalog 연동은 약할 수 있음"
+      },
+      {
+        "name": "SageMaker",
+        "comparison": "AWS 기반의 강력한 모델 배포·관리 기능을 제공하나 RAG 및 에이전트 평가·거버넌스 도구 면에서 Mosaic AI와 차별화됨"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Unity Catalog",
+        "direction": "upstream",
+        "use_case": "데이터 거버넌스 및 정책 적용을 통한 엔터프라이즈급 데이터 공유·접근 제어"
+      },
+      {
+        "name": "MLflow",
+        "direction": "parallel",
+        "use_case": "모델 추적·실험 관리 및 배포 연동을 통한 MLOps 워크플로우 보완"
+      },
+      {
+        "name": "Kubernetes",
+        "direction": "upstream",
+        "use_case": "클라우드 인프라 오케스트레이션 및 확장성 확보용 인프라 통합"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_databricks_mosaic_ai_20251229_151759.json",
+    "converted_at": "2025-12-29T16:18:54.093228",
+    "original_collected_at": "2025-12-29T15:17:59.758539"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "solution": {
+    "id": "sol_snowflake_cortex_analyst",
+    "name": "Snowflake Cortex Analyst",
+    "description": "Snowflake Cortex Analyst는 Snowflake 데이터 클라우드 위에서 동작하는 완전 관리형 LLM 기반 자연어 분석 에이전트로, 사용자가 SQL을 몰라도 자연어 질문으로 정형 데이터 분석 결과(요약·표·차트)를 얻을 수 있게 해준다. 서비스는 자동으로 적절한 SQL을 생성·실행하고 Snowflake의 RBAC 및 데이터 거버넌스를 준수해 안전한 데이터 접근을 보장한다. 핵심 가치는 RAG/LLM 인프라 관리 없이 셀프서비스 대화형 분석 앱을 빠르게 구축할 수 있도록 하는 데 있다.",
+    "features": [
+      {
+        "name": "자연어 질의 기반 셀프서비스 분석",
+        "detail": "비즈니스 사용자가 자연어로 질문하면 스키마를 이해해 적절한 테이블·조인·필터를 선택하고 SQL을 생성·실행해 요약 텍스트, 표, 차트 형태로 결과를 제공한다."
+      },
+      {
+        "name": "텍스트→SQL 에이전트",
+        "detail": "테이블 구조와 관계, 비즈니스 용어를 고려한 에이전트 기반 시스템으로 복잡한 조인·집계·필터 로직을 자동 구성하고 결과 해석을 제공한다."
+      },
+      {
+        "name": "멀티턴 대화 및 컨텍스트 유지",
+        "detail": "후속 질문에서 이전 대화 컨텍스트를 유지해 연속적인 데이터 탐색과 질의 재작성 처리로 대화형 UX를 제공한다."
+      },
+      {
+        "name": "데이터 소스 자동 선택",
+        "detail": "여러 데이터 소스를 연결한 경우 질의별로 어떤 데이터셋을 사용할지 자동으로 선택해 사용자가 테이블을 직접 지정할 필요를 줄인다."
+      },
+      {
+        "name": "Snowflake 보안·거버넌스 통합",
+        "detail": "모든 생성·실행되는 SQL은 Snowflake의 역할 기반 액세스 제어(RBAC), 마스킹, 정책을 그대로 준수하여 허용된 데이터만 노출된다."
+      },
+      {
+        "name": "REST API 기반 통합",
+        "detail": "API 우선 설계로 REST API를 통해 Streamlit, Slack/Teams, 내부 포털 등 어디서나 대화형 분석 기능을 임베딩할 수 있다."
+      },
+      {
+        "name": "최신 LLM 조합 자동 오케스트레이션",
+        "detail": "질의 특성에 따라 Snowflake Cortex AI가 적합한 최신 LLM 조합을 자동 선택·오케스트레이션하고 모델 업데이트를 관리한다."
+      }
+    ],
+    "strengths": [
+      "Snowflake 네이티브 통합 - 데이터 이동 없이 Snowflake 내부에서 직접 분석하고 기존 데이터 거버넌스와 보안 경계를 유지함",
+      "엔터프라이즈급 보안·거버넌스 상속 - RBAC, 마스킹, 감사 로깅 등 Snowflake 정책을 그대로 적용해 규정 준수가 수월함",
+      "완전 관리형 서비스 - GPU/모델/인프라 관리를 Snowflake가 담당하므로 고객은 프롬프트와 UX에 집중 가능",
+      "대화형 멀티턴 UX - 사전 정의된 대시보드 대신 자연어 대화로 유연한 탐색과 인사이트 도출을 지원"
+    ],
+    "weaknesses": [
+      "Snowflake 의존성 - Snowflake 계정과 내부 데이터에만 작동하므로 다른 데이터 웨어하우스에 직접 연결해 분석할 수 없음",
+      "가격·사용량 예측 불투명 - Cortex Analyst 전용 가격이 공개되지 않고 크레딧 기반 과금 구조여서 사용량이 많은 조직은 비용 예측이 어려움",
+      "전통 BI 기능 한계 - 복잡한 대시보드 레이아웃·스토리텔링 등 전통 BI의 풍부한 커스터마이징 기능은 제한적"
+    ],
+    "use_cases": [
+      "영업·마케팅·재무팀의 애드혹 분석(캠페인 성과, 지역별 매출 등) – 비기술 사용자 대상 셀프서비스 질의",
+      "운영/콜센터 지표의 대화형 조회 및 실시간 의사결정 지원",
+      "경영진의 신속한 리포팅 보조 – 데이터팀 개입 없이 핵심 지표 질의",
+      "기존 BI/대시보드에 대화형 Q&A 레이어 추가하여 리포트에서 즉석 후속 질문 처리"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": false,
+      "price_range": "별도문의",
+      "pricing_model": "사용량"
+    },
+    "target_company_size": [
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "BI분석",
+    "mad_category": "Analytics",
+    "mad_subcategory": "BI & Analytics Platforms",
+    "support_korean": true,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_snowflake",
+    "name": "Snowflake",
+    "description": "클라우드 기반 데이터 플랫폼으로 데이터 웨어하우스·데이터 레이크·데이터 애플리케이션을 제공하는 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Power BI Copilot",
+        "comparison": "Microsoft 생태계(Office365, Teams)와의 긴밀한 통합과 강력한 시각화 기능을 제공하며, Cortex Analyst는 Snowflake 네이티브 통합 및 RBAC 일관성에 강점이 있음"
+      },
+      {
+        "name": "BigQuery Data QnA",
+        "comparison": "BigQuery 기반 자연어 질의 기능으로 유사한 데이터웨어하우스 종속적 접근을 취함; Cortex Analyst는 Snowflake 내부 통합과 관리형 LLM 오케스트레이션에 초점을 둠"
+      },
+      {
+        "name": "Databricks Genie",
+        "comparison": "Databricks의 레이크하우스 및 ML 워크로드 통합 강점을 활용한 AI 보조 질의 솔루션으로, Cortex Analyst는 정형 데이터 기반 BI 워크로드와 대화형 UX에 최적화되어 있음"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Snowflake",
+        "direction": "upstream",
+        "use_case": "기저 데이터 플랫폼으로 정형 데이터 저장·조인·거버넌스 제공, Cortex Analyst가 직접 참조"
+      },
+      {
+        "name": "Cortex AI Functions",
+        "direction": "upstream",
+        "use_case": "비정형 데이터(콜로그, 티켓, 문서)를 요약·분류해 구조화된 테이블로 저장하면 Analyst가 이를 분석"
+      },
+      {
+        "name": "Streamlit",
+        "direction": "downstream",
+        "use_case": "Cortex Analyst의 REST API를 호출해 맞춤형 대화형 분석 UI/앱을 구현"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_snowflake_cortex_analyst_20251229_150425.json",
+    "converted_at": "2025-12-29T16:57:04.251268",
+    "original_collected_at": "2025-12-29T15:04:25.333898"
+  }
+}

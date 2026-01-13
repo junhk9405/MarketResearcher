@@ -1,0 +1,111 @@
+{
+  "solution": {
+    "id": "sol_confluent_kafka_connect_ksqldb",
+    "name": "Confluent Kafka Connect / ksqlDB",
+    "description": "Confluent Kafka Connect와 ksqlDB는 Apache Kafka 기반의 스트리밍 데이터 파이프라인을 구축하는 솔루션으로, Kafka와 외부 시스템 간 대규모 데이터 스트리밍 및 Kafka 토픽에서의 실시간 SQL 기반 스트림 처리를 지원한다. 데이터베이스 전체 수집, 메트릭 수집, 실시간 변환 및 집계 문제를 해결하여 데이터 이동과 처리 지연을 최소화하고 실시간 인사이트를 제공한다. 핵심 가치는 SQL 기반의 간단한 개발 경험, 높은 확장성, 그리고 Kafka 생태계와의 원활한 통합이다.",
+    "features": [
+      {
+        "name": "SQL 기반 스트림 처리",
+        "detail": "ksqlDB에서 SQL 문으로 스트림/테이블을 생성하고 실시간 필터링, 집계, 조인 등을 수행하며 Kafka Streams 토폴로지를 자동으로 빌드함"
+      },
+      {
+        "name": "데이터 수집/내보내기 커넥터",
+        "detail": "Kafka Connect의 Source 커넥터로 DB/메트릭 데이터를 Kafka로 ingest하고 Sink 커넥터로 Elasticsearch, Hadoop 등 외부 시스템으로 export 가능"
+      },
+      {
+        "name": "REST API 및 CLI 지원",
+        "detail": "ksqlDB 서버와 Kafka Connect는 REST API 및 CLI를 통해 SQL 실행, 쿼리 관리, 커넥터 관리를 지원하며 Confluent Control Center로 UI 관리를 제공"
+      },
+      {
+        "name": "커넥터 관리 통합",
+        "detail": "ksqlDB에서 Kafka Connect 커넥터를 생성/설명/삭제할 수 있고 JDBC 등 네이티브 템플릿을 제공하여 관리 편의성 제공"
+      },
+      {
+        "name": "스키마 및 데이터 형식 지원",
+        "detail": "Avro, Protobuf, JSON 등 다양한 데이터 형식과 Confluent Schema Registry 연동으로 스키마 관리 및 호환성 보장"
+      }
+    ],
+    "strengths": [
+      "SQL 친화적 개발 - Java/Scala 코딩 대신 SQL로 스트림 처리를 구현하여 빠른 프로토타입 및 개발 가능",
+      "확장성과 재사용성 - 분산 모드에서 노드 추가로 확장 가능하며 풍부한 커넥터 생태계로 데이터 파이프라인 신속 구축",
+      "Kafka 네이티브 통합 - Kafka Streams 기반으로 지연 최소화, Connect와 ksqlDB의 조합으로 수집과 처리 기능을 상호 보완",
+      "엔터프라이즈 기능 제공(Confluent Platform) - RBAC 등 보안 및 운영 기능으로 기업 요구사항 지원"
+    ],
+    "weaknesses": [
+      "커스텀 요구사항 제한 - 외부 서비스 심층 통합이나 Processor API 수준의 세밀한 제어가 필요할 경우 Kafka Streams 직접 사용 권장",
+      "오픈소스 한계 및 상용 의존성 - 일부 고급 기능은 Confluent 상용 버전 필요(풀 기능 사용 위해 상용 의존성 존재)",
+      "학습 곡선 - Kafka의 내부 동작 지식 전제가 필요하며 복잡한 커스텀 라이브러리 통합 시 어려움(확인필요)"
+    ],
+    "use_cases": [
+      "데이터베이스 변경 스트리밍(CDC)으로 실시간 인gest 및 파이프라인 구성",
+      "실시간 이상 탐지 및 집계(메트릭 수집 및 실시간 처리)",
+      "Elasticsearch로 실시간 색인하여 검색/분석 파이프라인 구성"
+    ],
+    "deployment_type": [
+      "On-premise",
+      "Cloud",
+      "SaaS",
+      "Hybrid"
+    ],
+    "license_type": "오픈소스",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "$0.1~수백달러/월 (확인필요)",
+      "pricing_model": "사용량"
+    },
+    "target_company_size": [
+      "SMB",
+      "Enterprise",
+      "Startup"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "스트리밍",
+    "mad_category": "Infrastructure - Store & Stream",
+    "mad_subcategory": "Stream Processing & Streaming ETL",
+    "support_korean": false,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_confluent",
+    "name": "Confluent",
+    "description": "Apache Kafka 기반의 스트리밍 플랫폼을 상용/오픈소스 형태로 제공하는 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Apache Flink",
+        "comparison": "상태 기반 스트림 처리에서 강력하나 주로 코드 중심이며 ksqlDB의 SQL 기반 간편성 대비 복잡도가 높음"
+      },
+      {
+        "name": "Kafka Streams",
+        "comparison": "저수준 JVM 라이브러리로 세밀한 제어 가능하나 ksqlDB가 제공하는 SQL/UI 기반 개발 경험은 제공하지 않음"
+      },
+      {
+        "name": "Apache NiFi",
+        "comparison": "데이터 플로우 중심의 UI 기반 도구로 사용성은 좋으나 Kafka 네이티브 통합 및 실시간 스트림 처리 능력은 ksqlDB 대비 약함"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Confluent Schema Registry",
+        "direction": "parallel",
+        "use_case": "스키마 관리 및 호환성 보장을 위해 함께 사용"
+      },
+      {
+        "name": "Kubernetes",
+        "direction": "upstream",
+        "use_case": "헤드리스 배포에서 리소스 격리 및 스케일링을 위해 사용"
+      },
+      {
+        "name": "Elasticsearch",
+        "direction": "downstream",
+        "use_case": "Sink 커넥터를 통해 실시간 색인 및 검색/분석 파이프라인 구성"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_confluent_kafka_connect___ksqldb_20251229_154315.json",
+    "converted_at": "2025-12-29T16:13:52.506217",
+    "original_collected_at": "2025-12-29T15:43:15.557425"
+  }
+}

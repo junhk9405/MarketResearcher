@@ -1,0 +1,118 @@
+{
+  "solution": {
+    "id": "sol_snowflake",
+    "name": "Snowflake",
+    "description": "Snowflake는 클라우드 기반의 완전 관리형 데이터 웨어하우스 플랫폼으로, 스토리지와 컴퓨팅을 분리한 아키텍처로 대규모 데이터 저장·처리·분석을 하나의 플랫폼에서 지원합니다. 데이터 사일로를 해소하고 부서 간 단일 진실의 원천(single source of truth)을 제공하며, 자동 스케일링과 실시간 데이터 공유로 비용 효율성과 협업을 강화합니다. 정형·반정형·비정형 데이터를 통합 처리하고 SQL 기반 분석과 내장된 ML 기능을 통해 데이터로부터 더 큰 가치를 추출하도록 돕습니다.",
+    "features": [
+      {
+        "name": "스토리지-컴퓨팅 분리",
+        "detail": "스토리지와 컴퓨트를 독립적으로 확장해 필요에 따라 자동으로 스케일 업/다운하므로 비용 효율성을 극대화함"
+      },
+      {
+        "name": "자동 스케일링 웨어하우스",
+        "detail": "쿼리 부하와 동시성에 따라 컴퓨트 리소스를 자동 조정하고 쿼리 큐잉으로 안정적 성능 보장"
+      },
+      {
+        "name": "다양한 데이터 형식 지원",
+        "detail": "정형 데이터는 물론 JSON/XML 같은 반정형 및 비정형 데이터의 저장·처리와 유연한 스키마 적용 지원"
+      },
+      {
+        "name": "데이터 공유 및 협업",
+        "detail": "보안된 실시간 데이터 공유 기능으로 외부 파트너 및 부서 간 데이터 교환과 협업을 지원"
+      },
+      {
+        "name": "제로 카피 클로닝",
+        "detail": "데이터를 복제하지 않고 즉시 클론을 생성해 개발·테스트 환경 효율화"
+      },
+      {
+        "name": "멀티 클라우드 지원",
+        "detail": "AWS, Azure, GCP 등 여러 클라우드에서 동일한 플랫폼으로 운영 가능"
+      },
+      {
+        "name": "SQL 기반 분석 및 ML 지원",
+        "detail": "표준 SQL로 고급 분석 수행이 가능하며 내장된 ML 기능으로 예측 모델링 지원"
+      }
+    ],
+    "strengths": [
+      "비용 효율적 확장성 - 스토리지와 컴퓨트 분리로 과잉 프로비저닝 없이 사용량 기반 과금이 가능해 대규모 워크로드에 유리함",
+      "관리 편의성 - 완전 관리형 SaaS로 인프라 운영·업데이트가 자동화되어 관리 부담 감소",
+      "데이터 공유 혁신 - 실시간 보안 공유 기능으로 협업 및 데이터 상업화 등 새로운 비즈니스 모델 지원",
+      "멀티 클라우드 호환 - 여러 클라우드에서 동일 플랫폼 운영으로 벤더 락인 완화 및 고가용성 제공"
+    ],
+    "weaknesses": [
+      "비용 관리 복잡성 - 컴퓨트 사용량이 과다하면 비용이 급증할 수 있어 쿼리 최적화 및 비용 모니터링 필요",
+      "온프레미스 미지원 - 클라우드 전용 서비스로 온프레미스나 규제상 클라우드 사용이 제한된 환경에는 부적합",
+      "초보자 학습 곡선 - 고급 기능과 최적화 활용을 위해 SQL 및 관련 지식이 요구되며 추가 교육 필요"
+    ],
+    "use_cases": [
+      "대용량 데이터 분석(BI·예측) 및 리포팅",
+      "부서 간 또는 외부 파트너와의 실시간 데이터 공유·협업",
+      "머신러닝 워크로드와 모델 학습/예측을 위한 데이터 준비 및 분석",
+      "멀티 클라우드 환경에서의 데이터 통합 및 중앙화"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "월 수백~수만 달러 (워크로드에 따라 다름, 확인필요)",
+      "pricing_model": "사용량 기반"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "데이터웨어하우스",
+    "mad_category": "Infrastructure - Store & Stream",
+    "mad_subcategory": "Data Warehouses",
+    "support_korean": true,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_snowflake",
+    "name": "Snowflake",
+    "description": "클라우드 기반의 완전 관리형 데이터 웨어하우스 플랫폼을 제공하는 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Amazon Redshift",
+        "comparison": "비용 측면에서 저렴할 수 있으나 컴퓨트-스토리지 결합으로 확장성에서 제약이 있으며 AWS에 종속되는 경향이 있음"
+      },
+      {
+        "name": "Google BigQuery",
+        "comparison": "서버리스 방식의 고성능 분석을 제공하지만 Snowflake는 데이터 공유 기능과 멀티클라우드 지원에서 강점이 있음"
+      },
+      {
+        "name": "Databricks",
+        "comparison": "Lakehouse 아키텍처에 강점이 있으나 Snowflake는 순수 데이터웨어하우스 성능과 SaaS 관리성에서 우위"
+      }
+    ],
+    "complements": [
+      {
+        "name": "dbt",
+        "direction": "downstream",
+        "use_case": "데이터 변환·모델링을 통해 Snowflake 내 ELT 파이프라인 구현"
+      },
+      {
+        "name": "Tableau",
+        "direction": "downstream",
+        "use_case": "Snowflake의 분석 결과를 시각화하고 대시보드로 리포팅"
+      },
+      {
+        "name": "Apache Kafka",
+        "direction": "upstream",
+        "use_case": "실시간 스트리밍 데이터 수집 및 Snowflake로의 인제스트 연동"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_snowflake_20251229_151520.json",
+    "converted_at": "2025-12-29T16:56:34.586521",
+    "original_collected_at": "2025-12-29T15:15:20.628782"
+  }
+}

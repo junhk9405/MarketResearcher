@@ -1,0 +1,112 @@
+{
+  "solution": {
+    "id": "sol_apollo",
+    "name": "Apollo",
+    "description": "Apollo는 B2B 영업 및 마케팅을 위한 데이터 플랫폼으로 기업 및 연락처 정보를 보강하고 AI 기반 인텐트 신호로 구매 의향이 높은 잠재 고객을 식별합니다. 영업팀의 리드 우선순위화, ABM, 맞춤형 아웃리치 문제를 해결해 영업 사이클을 단축하고 전환율을 향상시키는 것을 목표로 합니다. CRM 연동과 실시간 인사이트를 통해 데이터 기반 영업 전략을 강화합니다.",
+    "features": [
+      {
+        "name": "인텐트 데이터 분석",
+        "detail": "오픈 웹/행동 데이터를 AI로 분석해 구매 의향 수준을 분류하고 고인텐트 리드를 식별합니다."
+      },
+      {
+        "name": "리드 점수화 및 분류",
+        "detail": "인텐트 수준 및 기타 신호를 기반으로 리드에 점수를 매겨 우선순위를 자동화합니다."
+      },
+      {
+        "name": "ABM 타겟팅",
+        "detail": "구매 고려 단계에 있는 타깃 계정을 식별해 계정 기반 마케팅 캠페인을 정교화합니다."
+      },
+      {
+        "name": "맞춤형 아웃리치",
+        "detail": "관심 주제와 경쟁사 정보를 활용해 공감형 메시지를 생성하고 효율적인 접촉을 지원합니다."
+      },
+      {
+        "name": "CRM 워크플로우 강화",
+        "detail": "인텐트 점수와 주제를 CRM 계정/연락처에 연동하여 영업 대화의 깊이를 제공합니다."
+      },
+      {
+        "name": "데이터 보강 연동",
+        "detail": "기업·연락처 데이터 및 외부 웹/소셜 인사이트를 결합해 360도 계정 뷰를 구성합니다."
+      }
+    ],
+    "strengths": [
+      "AI 기반 실시간 인텐트 신호 - 오픈 웹 기반의 행동 신호로 구매 여정의 초기·중간 단계 포착 가능",
+      "대규모 맞춤화 및 사이클 단축 - 관심사 기반 맞춤 메시지로 응답률과 거래 속도 향상",
+      "자원 배분 최적화 - 고인텐트 계정에 우수 인력 배치하고 저인텐트는 자동화해 효율 극대화",
+      "오픈 웹 데이터 결합 용이 - Thunderbit 등 도구와의 연동으로 추가 웹/소셜 인사이트 확보"
+    ],
+    "weaknesses": [
+      "데이터 정확도 의존성 - 오픈 웹 기반 인텐트는 노이즈와 지연 발생 가능성으로 정확도 제한",
+      "대규모 기업 맞춤 부족 - 복잡한 엔터프라이즈 워크플로우에서 확장성·맞춤화에 한계",
+      "비용 부담 - 고급 기능 사용 시 사용자당 과금으로 예산 부담 발생 가능"
+    ],
+    "use_cases": [
+      "리소스가 제한된 스타트업/중소기업의 고효율 리드 관리",
+      "ABM 및 고인텐트 계정 대상의 정밀 마케팅과 CRM 연동 영업 자동화",
+      "맞춤형 아웃리치 캠페인 트리거 및 타이밍 최적화"
+    ],
+    "deployment_type": [
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "$49~$99/월",
+      "pricing_model": "사용량/시트 기반"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "데이터파이프라인",
+    "mad_category": "Data Sources & APIs",
+    "mad_subcategory": "Company / People / Entity Enrichment",
+    "support_korean": true,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_apollo",
+    "name": "Apollo.io",
+    "description": "B2B 영업 및 마케팅을 위한 기업·연락처 데이터 및 인텐트 인사이트 플랫폼 제공업체"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Clearbit",
+        "comparison": "기업 데이터 보강에 강하지만 인텐트 신호는 약해 정적 데이터 중심으로 차별화됨"
+      },
+      {
+        "name": "ZoomInfo",
+        "comparison": "광범위한 B2B 데이터 제공으로 경쟁하나 가격이 높고 Apollo만큼 AI 인텐트 특화는 아님"
+      },
+      {
+        "name": "6sense",
+        "comparison": "ABM 및 인텐트 전문 기능으로 유사하나 더 복잡하고 비용 부담이 큰 편"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Thunderbit",
+        "direction": "parallel",
+        "use_case": "오픈 웹/소셜 인사이트를 추가해 Apollo의 인텐트 신호 보강"
+      },
+      {
+        "name": "Salesforce",
+        "direction": "downstream",
+        "use_case": "인텐트 데이터 및 리드 정보를 CRM으로 연동해 통합 영업 워크플로우 구현"
+      },
+      {
+        "name": "Marketo",
+        "direction": "downstream",
+        "use_case": "고인텐트 계정 기반으로 마케팅 자동화 캠페인 트리거"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_apollo_20251229_150550.json",
+    "converted_at": "2025-12-29T15:58:50.204453",
+    "original_collected_at": "2025-12-29T15:05:50.957924"
+  }
+}

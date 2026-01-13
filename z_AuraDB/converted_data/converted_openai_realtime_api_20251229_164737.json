@@ -1,0 +1,112 @@
+{
+  "solution": {
+    "id": "sol_openai_realtime_api",
+    "name": "OpenAI Realtime API",
+    "description": "OpenAI Realtime API는 GPT-4o 기반의 저지연 실시간 음성-음성 상호작용을 지원하는 WebSocket API로, 오디오를 단일 모델로 직접 처리해 기존 음성-텍스트-음성 파이프라인보다 지연을 최소화합니다. 감정·톤 등 미묘한 뉘앙스를 보존하면서 실시간 음성 에이전트, 챗봇, 번역기 등 몰입형 AI 애플리케이션 구축을 지원합니다. 핵심 가치는 자연스럽고 즉각적인 대화 경험 제공과 멀티모달 입력 통합입니다.",
+    "features": [
+      {
+        "name": "저지연 WebSocket 스트리밍",
+        "detail": "WebSocket 기반 양방향 오디오 스트리밍으로 토큰 단위 실시간 응답을 제공하여 대화 지연을 최소화합니다."
+      },
+      {
+        "name": "음성-음성 상호작용 (Speech-to-Speech)",
+        "detail": "gpt-realtime 단일 모델이 오디오를 직접 처리하고 VAD 및 턴 감지(phrase endpointing)를 포함해 자연스러운 음성 응답을 생성합니다."
+      },
+      {
+        "name": "멀티모달 입력 지원",
+        "detail": "텍스트·오디오·이미지 입력을 모두 지원해 이미지 기반 질문(예: 스크린샷 질의)과 음성 동시 처리가 가능합니다."
+      },
+      {
+        "name": "고급 함수 호출 (Function Calling)",
+        "detail": "비동기 함수 호출을 통해 외부 도구·서비스 연동 및 대화 중 작업 트리거(예: 주문 처리)를 지원합니다."
+      },
+      {
+        "name": "긴 컨텍스트 처리",
+        "detail": "최대 60분 세션, 32,768 토큰 윈도우(입력 28,672 토큰 한도)와 자동 토큰 트렁케이션을 지원합니다."
+      },
+      {
+        "name": "프롬프트 및 트레이싱",
+        "detail": "호스티드 프롬프트로 세션 설정을 관리하고 콘솔 트레이싱으로 디버깅 이벤트 로그를 기록할 수 있습니다."
+      }
+    ],
+    "strengths": [
+      "최저 지연 음성 처리 - 단일 모델 처리로 기존 다단계 파이프라인 대비 latency 대폭 감소, 자연스러운 감정·톤 보존",
+      "멀티모달 통합 - 이미지·텍스트·음성을 동시에 처리해 더 풍부한 컨텍스트 이해 제공",
+      "비동기 함수 호출 - 대화 중 외부 함수 실행 시 세션 지속과 UX 향상 및 hallucination 감소",
+      "생산성 최적화 - GA 릴리스로 60분 세션·이미지 입력 등 안정성 강화 및 대규모 배포 지원"
+    ],
+    "weaknesses": [
+      "비용 부담 - 오디오 토큰 가격이 텍스트 대비 크게 높아 장시간·고빈도 사용 시 비용 증가",
+      "레이트 리밋 제한 - Tier 5 기준 동시 세션 한도(예: 100)로 대규모 초기 배포에 제약",
+      "모델 의존성 - gpt-realtime 모델에 의존하며 일부 비동기 기능 제한 시 기능 제약 발생"
+    ],
+    "use_cases": [
+      "실시간 음성 챗봇 및 고객 지원 에이전트",
+      "라이브 번역기 및 통역 서비스",
+      "VoIP 통합 협업 도구 및 음성 기반 이미지 질의응답"
+    ],
+    "deployment_type": [
+      "SaaS"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": false,
+      "price_range": "텍스트 입력 $5/1M 토큰, 텍스트 출력 $20/1M 토큰; 오디오 입력 $100/1M 토큰, 오디오 출력 $200/1M 토큰 (사용량 기반, 변동 가능)",
+      "pricing_model": "사용량"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "음성AI",
+    "mad_category": "Applications - Horizontal",
+    "mad_subcategory": "Audio & Voice Agents",
+    "support_korean": true,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_openai",
+    "name": "OpenAI",
+    "description": "인공 지능 모델 및 API를 개발하는 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Google Speech-to-Text + Gemini",
+        "comparison": "다단계 처리(음성→텍스트→모델)로 레이턴시가 높고 멀티모달 통합 측면에서 OpenAI 대비 약함"
+      },
+      {
+        "name": "Anthropic Claude Voice",
+        "comparison": "음성 지원은 있으나 WebSocket 기반 실시간 스트리밍 및 이미지 입력 지원이 제한적이며 함수 호출 세부 제어가 덜 세밀함 (확인필요)"
+      },
+      {
+        "name": "ElevenLabs + Llama",
+        "comparison": "오디오 생성에 강점이 있으나 단일 모델 음성-음성(end-to-end) 처리와 실시간 지연 최적화 측면에서 열세 (확인필요)"
+      }
+    ],
+    "complements": [
+      {
+        "name": "LiveKit",
+        "direction": "upstream",
+        "use_case": "실시간 오디오/비디오 스트리밍 연동(WebRTC·SIP)으로 Realtime API와의 미디어 전송 및 연결 관리"
+      },
+      {
+        "name": "Kubernetes",
+        "direction": "parallel",
+        "use_case": "고동시성 세션 스케일링 및 배포 관리(플랫폼/인프라 측면에서 확장 지원)"
+      },
+      {
+        "name": "Redis",
+        "direction": "downstream",
+        "use_case": "캐싱 및 세션 상태 관리로 실시간 세션 정보와 빠른 상태 접근 지원"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_openai_realtime_api_20251229_150219.json",
+    "converted_at": "2025-12-29T16:47:37.128708",
+    "original_collected_at": "2025-12-29T15:02:19.356025"
+  }
+}

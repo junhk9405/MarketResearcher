@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Solution Advisor - UI Prototype</title>
+    <style>
+        :root {
+            --primary: #1a365d;
+            --primary-light: #2c5282;
+            --accent: #3182ce;
+            --accent-light: #63b3ed;
+            --bg-light: #f7fafc;
+            --bg-white: #ffffff;
+            --text-dark: #1a202c;
+            --text-gray: #718096;
+            --text-light: #a0aec0;
+            --border: #e2e8f0;
+            --success: #38a169;
+            --warning: #d69e2e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .scenario-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--primary);
+            padding: 12px 24px;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .nav-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s;
+            background: rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.8);
+        }
+
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+        }
+
+        .nav-btn.active {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        /* Scenario Sections */
+        .scenario {
+            display: none;
+            min-height: 100vh;
+            padding-top: 70px;
+        }
+
+        .scenario.active {
+            display: block;
+        }
+
+        /* Chat Container */
+        .chat-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+            min-height: calc(100vh - 70px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .chat-header {
+            background: var(--bg-white);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 24px;
+        }
+
+        .header-text h1 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .header-text p {
+            font-size: 13px;
+            color: var(--text-gray);
+        }
+
+        /* Messages Area */
+        .messages-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding-bottom: 100px;
+        }
+
+        /* Message Bubbles */
+        .message {
+            display: flex;
+            gap: 12px;
+            max-width: 85%;
+        }
+
+        .message.ai {
+            align-self: flex-start;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .message.ai .avatar {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: #fff;
+        }
+
+        .message.user .avatar {
+            background: var(--text-light);
+            color: #fff;
+        }
+
+        .bubble {
+            padding: 14px 18px;
+            border-radius: 16px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .message.ai .bubble {
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-top-left-radius: 4px;
+        }
+
+        .message.user .bubble {
+            background: var(--primary);
+            color: #fff;
+            border-top-right-radius: 4px;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .quick-btn {
+            padding: 8px 14px;
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            font-size: 13px;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quick-btn:hover {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        /* Input Area */
+        .input-area {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-white);
+            border-top: 1px solid var(--border);
+            padding: 16px 24px;
+        }
+
+        .input-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            gap: 12px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 14px 18px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .chat-input:focus {
+            border-color: var(--accent);
+        }
+
+        .send-btn {
+            padding: 14px 24px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .send-btn:hover {
+            background: var(--primary-light);
+        }
+
+        /* Summary Card */
+        .summary-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 12px;
+        }
+
+        .summary-card h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .summary-item {
+            display: flex;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .summary-label {
+            width: 120px;
+            font-size: 13px;
+            color: var(--text-gray);
+            flex-shrink: 0;
+        }
+
+        .summary-value {
+            font-size: 13px;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .confirm-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .btn-confirm {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-confirm.primary {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+        }
+
+        .btn-confirm.secondary {
+            background: var(--bg-white);
+            color: var(--text-dark);
+            border: 1px solid var(--border);
+        }
+
+        /* Solution Cards */
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .solution-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .solution-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 4px 12px rgba(49, 130, 206, 0.15);
+        }
+
+        .solution-card.recommended {
+            border-color: var(--accent);
+            position: relative;
+        }
+
+        .recommended-badge {
+            position: absolute;
+            top: -10px;
+            left: 16px;
+            background: var(--accent);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .solution-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .solution-logo {
+            width: 40px;
+            height: 40px;
+            background: var(--bg-light);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--primary);
+        }
+
+        .solution-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .solution-vendor {
+            font-size: 12px;
+            color: var(--text-gray);
+        }
+
+        .solution-desc {
+            font-size: 13px;
+            color: var(--text-gray);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .solution-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .tag {
+            padding: 4px 10px;
+            background: var(--bg-light);
+            border-radius: 12px;
+            font-size: 11px;
+            color: var(--text-gray);
+        }
+
+        .solution-meta {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        .meta-item {
+            text-align: center;
+        }
+
+        .meta-label {
+            font-size: 11px;
+            color: var(--text-light);
+        }
+
+        .meta-value {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .meta-value.price {
+            color: var(--accent);
+        }
+
+        /* Comparison Table */
+        .comparison-section {
+            margin-top: 20px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            background: var(--bg-white);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 14px 16px;
+            text-align: left;
+            font-size: 13px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comparison-table th {
+            background: var(--bg-light);
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .comparison-table th:first-child {
+            width: 140px;
+            color: var(--text-gray);
+        }
+
+        .comparison-table td {
+            color: var(--text-dark);
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .check-icon {
+            color: var(--success);
+        }
+
+        .rating {
+            display: flex;
+            gap: 2px;
+        }
+
+        .star {
+            color: var(--warning);
+        }
+
+        .star.empty {
+            color: var(--border);
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .action-btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .action-btn.primary {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+        }
+
+        .action-btn.outline {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        /* Progress Indicator */
+        .progress-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            padding: 16px;
+            background: var(--bg-white);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .progress-step {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .step-circle {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .step-circle.completed {
+            background: var(--success);
+            color: #fff;
+        }
+
+        .step-circle.active {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .step-circle.inactive {
+            background: var(--border);
+            color: var(--text-gray);
+        }
+
+        .step-label {
+            font-size: 12px;
+            color: var(--text-gray);
+        }
+
+        .step-label.active {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .step-connector {
+            width: 40px;
+            height: 2px;
+            background: var(--border);
+        }
+
+        .step-connector.completed {
+            background: var(--success);
+        }
+
+        /* Typing Indicator */
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 8px 0;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--text-light);
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 100% { opacity: 0.4; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(-4px); }
+        }
+
+        /* Scenario Title */
+        .scenario-title {
+            text-align: center;
+            padding: 12px;
+            background: rgba(49, 130, 206, 0.1);
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Scenario Navigation -->
+    <nav class="scenario-nav">
+        <button class="nav-btn active" onclick="showScenario(1)">1. 초기화면</button>
+        <button class="nav-btn" onclick="showScenario(2)">2. 니즈 파악</button>
+        <button class="nav-btn" onclick="showScenario(3)">3. 요구사항 확인</button>
+        <button class="nav-btn" onclick="showScenario(4)">4. 솔루션 추천</button>
+        <button class="nav-btn" onclick="showScenario(5)">5. 상세 비교</button>
+    </nav>
+
+    <!-- Scenario 1: Initial Screen -->
+    <section id="scenario1" class="scenario active">
+        <div class="chat-container">
+            <div class="scenario-title">📍 Scenario 1: 초기 화면 - 서비스 진입</div>
+            
+            <header class="chat-header">
+                <div class="logo-icon">🎯</div>
+                <div class="header-text">
+                    <h1>AI Solution Advisor</h1>
+                    <p>최적의 IT/AI 솔루션을 찾아드립니다</p>
+                </div>
+            </header>
+
+            <div class="messages-area">
+                <div class="message ai">
+                    <div class="avatar">AI</div>
+                    <div>
+                        <div class="bubble">
+                            안녕하세요! <strong>AI Solution Advisor</strong>입니다. 👋<br><br>
+                            귀사의 비즈니스 니즈에 맞는 최적의 IT/AI 솔루션을 찾아드릴게요.<br><br>
+                            어떤 분야에 관심이 있으신가요?
+                        </div>
+                        <div class="quick-actions">
+                            <button class="quick-btn">🏭 스마트팩토리</button>
+                            <button class="quick-btn">📊 데이터 분석</button>
+                            <button class="quick-btn">🤖 AI/ML</button>
+                            <button class="quick-btn">☁️ 클라우드</button>
+                            <button class="quick-btn">🔒 보안</button>
+                            <button class="quick-btn">💬 직접 입력</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-area">
+            <div class="input-wrapper">
+                <input type="text" class="chat-input" placeholder="궁금한 점이나 도입하고 싶은 기술을 말씀해주세요...">
+                <button class="send-btn">전송</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scenario 2: Needs Discovery -->
+    <section id="scenario2" class="scenario">
+        <div class="chat-container">
+            <div class="scenario-title">📍 Scenario 2: 니즈 파악 대화 - AI가 질문하며 요구사항 구체화</div>
+            
+            <header class="chat-header">
+                <div class="logo-icon">🎯</div>
+                <div class="header-text">
+                    <h1>AI Solution Advisor</h1>
+                    <p>최적의 IT/AI 솔루션을 찾아드립니다</p>
+                </div>
+            </header>
+
+            <!-- Progress -->
+            <div class="progress-indicator">
+                <div class="progress-step">
+                    <div class="step-circle completed">✓</div>
+                    <span class="step-label">시작</span>
+                </div>
+                <div class="step-connector completed"></div>
+                <div class="progress-step">
+                    <div class="step-circle active">2</div>
+                    <span class="step-label active">니즈 파악</span>
+                </div>
+                <div class="step-connector"></div>
+                <div class="progress-step">
+                    <div class="step-circle inactive">3</div>
+                    <span class="step-label">요구사항 확인</span>
+                </div>
+                <div class="step-connector"></div>
+                <div class="progress-step">
+                    <div class="step-circle inactive">4</div>
+                    <span class="step-label">솔루션 추천</span>
+                </div>
+            </div>
+
+            <div class="messages-area">
+                <div class="message user">
+                    <div class="avatar">U</div>
+                    <div class="bubble">공장에 비전 기술을 적용하고 싶어요</div>
+                </div>
+
+                <div class="message ai">
+                    <div class="avatar">AI</div>
+                    <div>
+                        <div class="bubble">
+                            공장에 비전 기술 도입을 고려하고 계시군요! 몇 가지 여쭤볼게요.<br><br>
+                            <strong>어떤 목적</strong>으로 비전 기술을 도입하려고 하시나요?
+                        </div>
+                        <div class="quick-actions">
+                            <button class="quick-btn">🔍 불량 검출</button>
+                            <button class="quick-btn">📦 제품 분류</button>
+                            <button class="quick-btn">📏 치수 측정</button>
+                            <button class="quick-btn">🏷️ 바코드/OCR</button>
+                            <button class="quick-btn">🚨 안전 모니터링</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="message user">
+                    <div class="avatar">U</div>
+                    <div class="bubble">불량 검출이요. PCB 기판 검사에 적용하고 싶습니다</div>
+                </div>
+
+                <div class="message ai">
+                    <div class="avatar">AI</div>
+                    <div>
+                        <div class="bubble">
+                            PCB 기판의 불량 검출이시군요! 조금 더 구체적으로 파악해볼게요.<br><br>
+                            <strong>현재 검사 방식</strong>은 어떻게 되나요?
+                        </div>
+                        <div class="quick-actions">
+                            <button class="quick-btn">👁️ 육안 검사</button>
+                            <button class="quick-btn">🔬 기존 비전 장비 있음</button>
+                            <button class="quick-btn">❌ 검사 안 함</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="message user">
+                    <div class="avatar">U</div>
+                    <div class="bubble">현재는 육안 검사로 하고 있는데, 놓치는 불량이 많아요</div>
+                </div>
+
+                <div class="message ai">
+                    <div class="avatar">AI</div>
+                    <div>
+                        <div class="bubble">
+                            이해했습니다. 마지막으로 몇 가지만 더 여쭤볼게요.<br><br>
+                            <strong>예상 예산 범위</strong>와 <strong>도입 시급성</strong>은 어느 정도인가요?
+                        </div>
+                        <div class="quick-actions">
+                            <button class="quick-btn">💰 1억 미만</button>
+                            <button class="quick-btn">💰 1-3억</button>
+                            <button class="quick-btn">💰 3억 이상</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="message user">
+                    <div class="avatar">U</div>
+                    <div class="bubble">예산은 1-2억 정도 생각하고 있고, 올해 안에 도입하고 싶어요</div>
+                </div>
+
+                <div class="message ai">
+                    <div class="avatar">AI</div>
+                    <div class="bubble">
+                        <div class="typing-indicator">
+                            <span class="typing-dot"></span>
+                            <span class="typing-dot"></span>
+                            <span class="typing-dot"></span>
+                        </div>
+                        요구사항을 정리하고 있습니다...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-area">
+            <div class="input-wrapper">
+                <input type="text" class="chat-input" placeholder="추가로 말씀해주실 내용이 있으시면 입력해주세요...">
+                <button class="send-btn">전송</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scenario 3: Requirements Confirmation -->
+    <section id="scenario3" class="scenario">
+        <div class="chat-container">
+            <div class="scenario-title">📍 Scenario 3: 요구사항 확인 - "이렇게 이해했습니다" 단계</div>
+            
+            <header class="chat-header">
+                <div class="logo-icon">🎯</div>
+                <div class="header-text">
+                    <h1>AI Solution Advisor</h1>
+                    <p>최적의 IT/AI 솔루션을 찾아드립니다</p>
+                </div>
+            </header>
+
+            <!-- Progress -->
+            <div class="progress-indicator">
+                <div class="progress-step">
+                    <div class="step-circle completed">✓</div>
+                    <span class="step-label">시작</span>
+                </div>
+                <div class="step-connector completed"></div>
+                <div class="progress-step">
+                    <div class="step-circle completed">✓</div>
+                    <span class="step-label">니즈 파악</span>
+                </div>
+                <div class="step-connector completed"></div>
+                <div class="progress-step">
+                    <div class="step-circle active">3</div>
+                    <span class="step-label active">요구사항 확인</span>
+                </div>
+                <div class="step-connector"></div>
+                <div class="progress-step">
+                    <div class="step-circle inactive">4</div>
+                    <span class="step-label">솔루션 추천</span>
+                </div>
+            </div>
+
+            <div class="messages-area">
+                <div class="message ai">
+                    <div class="avatar">AI</div>
+                    <div>
+                        <div class="bubble">
+                            말씀해주신 내용을 정리해봤습니다. 확인해주세요!
+                        </div>
+                        <div class="summary-card">
+                            <h3>📋 요구사항 요약</h3>
+                            <div class="summary-item">
+                                <span class="summary-label">적용 분야</span>
+                                <span class="summary-value">스마트팩토리 > 머신비전</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">적용 목적</span>
+                                <span class="summary-value">PCB 기판 불량 검출</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">현재 상황</span>
+                                <span class="summary-value">육안 검사 중, 불량 검출률 개선 필요</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">예산 범위</span>
+                                <span class="summary-value">1억 ~ 2억원</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">도입 시기</span>
+                                <span class="summary-value">2025년 내</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">우선순위</span>
+                                <span class="summary-value">검출 정확도 > 도입 비용 > 구축 기간</span>
+                            </div>
+                            <div class="confirm-buttons">
+                                <button class="btn-confirm secondary">🔄 수정하기</button>
+                                <button class="btn-confirm primary">✓ 맞습니다, 추천받기</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-area">
+            <div class="input-wrapper">
+                <input type="text" class="chat-input" placeholder="수정이 필요하시면 말씀해주세요...">
+                <button class="send-btn">전송</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scenario 4: Solution Recommendations -->
+    <section id="scenario4" class="scenario">
+        <div class="chat-container">
+            <div class="scenario-title">📍 Scenario 4: 솔루션 추천 결과 - Top 3 솔루션 카드 제시</div>
+            
+            <header class="chat-header">
+                <div class="logo-icon">🎯</div>
+                <div class="header-text">
+                    <h1>AI Solution Advisor</h1>
+                    <p>최적의 IT/AI 솔루션을 찾아드립니다</p>
+                </div>
+            </header>
+
+            <!-- Progress -->
+            <div class="progress-indicator">
+                <div class="progress-step">
+                    <div class="step-circle completed">✓</div>
+                    <span class="step-label">시작</span>
+                </div>
+                <div class="step-connector completed"></div>
+                <div class="progress-step">
+                    <div class="step-circle completed">✓</div>
+                    <span class="step-label">니즈 파악</span>
+                </div>
+                <div class="step-connector completed"></div>
+                <div class="progress-step">
+                    <div class="step-circle completed">✓</div>
+                    <span class="step-label">요구사항 확인</span>
+                </div>
+                <div class="step-connector completed"></div>
+                <div class="progress-step">
+                    <div class="step-circle active">4</div>
+                    <span class="step-label active">솔루션 추천</span>
+                </div>
+            </div>
+
+            <div class="messages-area">
+                <div class="message ai">
+                    <div class="avatar">AI</div>
+                    <div>
+                        <div class="bubble">
+                            요구사항에 맞는 <strong>Top 3 솔루션</strong>을 찾았습니다! 🎉<br><br>
+                            각 솔루션의 특징을 비교해보세요.
+                        </div>
+                        <div class="solutions-grid">
+                            <!-- Solution 1 - Recommended -->
+                            <div class="solution-card recommended">
+                                <span class="recommended-badge">🏆 최적 추천</span>
+                                <div class="solution-header">
+                                    <div class="solution-logo">CV</div>
+                                    <div>
+                                        <div class="solution-name">CogniVision Pro</div>
+                                        <div class="solution-vendor">by VisionTech</div>
+                                    </div>
+                                </div>
+                                <div class="solution-desc">
+                                    딥러닝 기반 PCB 검사 특화 솔루션. 미세 결함까지 99.7% 검출률.
+                                </div>
+                                <div class="solution-tags">
+                                    <span class="tag">딥러닝</span>
+                                    <span class="tag">PCB특화</span>
+                                    <span class="tag">실시간</span>
+                                </div>
+                                <div class="solution-meta">
+                                    <div class="meta-item">
+                                        <div class="meta-label">도입비용</div>
+                                        <div class="meta-value price">1.5억</div>
+                                    </div>
+                                    <div class="meta-item">
+                                        <div class="meta-label">구축기간</div>
+                                        <div class="meta-value">8주</div>
+                                    </div>
+                                    <div class="meta-item">
+                                        <div class="meta-label">난이도</div>
+                                        <div class="meta-value">중</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Solution 2 -->
+                            <div class="solution-card">
+                                <div class="solution-header">
+                                    <div class="solution-logo">AI</div>
+                                    <div>
+                                        <div class="solution-name">AICheck Edge</div>
+                                        <div class="solution-vendor">by SmartFactory Co.</div>
+                                    </div>
+                                </div>
+                                <div class="solution-desc">
+                                    엣지 컴퓨팅 기반 비전 검사. 빠른 도입과 확장성이 강점.
+                                </div>
+                                <div class="solution-tags">
+                                    <span class="tag">엣지AI</span>
+                                    <span class="tag">확장성</span>
+                                    <span class="tag">빠른도입</span>
+                                </div>
+                                <div class="solution-meta">
+                                    <div class="meta-item">
+                                        <div class="meta-label">도입비용</div>
+                                        <div class="meta-value price">1.2억</div>
+                                    </div>
+                                    <div class="meta-item">
+                                        <div class="meta-label">구축기간</div>
+                                        <div class="meta-value">4주</div>
+                                    </div>
+                                    <div class="meta-item">
+                                        <div class="meta-label">난이도</div>
+                                        <div class="meta-value">하</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Solution 3 -->
+                            <div class="solution-card">
+                                <div class="solution-header">
+                                    <div class="solution-logo">QV</div>
+                                    <div>
+                                        <div class="solution-name">QualityVision</div>
+                                        <div class="solution-vendor">by Kolon BenIT</div>
+                                    </div>
+                                </div>
+                                <div class="solution-desc">
+                                    자체 보유 솔루션. 맞춤 커스터마이징과 유지보수 용이.
+                                </div>
+                                <div class="solution-tags">
+                                    <span class="tag">자체솔루션</span>
+                                    <span class="tag">커스텀</span>
+                                    <span class="tag">유지보수</span>
+                                </div>
+                                <div class="solution-meta">
+                                    <div class="meta-item">
+                                        <div class="meta-label">도입비용</div>
+                                        <div class="meta-value price">1.8억</div>
+                                    </div>
+                                    <div class="meta-item">
+                                        <div class="meta-label">구축기간</div>
+                                        <div class="meta-value">12주</div>
+                                    </div>
+                                    <div class="meta-item">
+                                        <div class="meta-label">난이도</div>
+                                        <div class="meta-value">상</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="quick-actions" style="margin-top: 20px;">
+                            <button class="quick-btn">📊 상세 비교하기</button>
+                            <button class="quick-btn">💬 추가 질문하기</button>
+                            <button class="quick-btn">📧 담당자 연결</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-area">
+            <div class="input-wrapper">
+                <input type="text" class="chat-input" placeholder="솔루션에 대해 더 궁금한 점이 있으시면 질문해주세요...">
+                <button class="send-btn">전송</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scenario 5: Detailed Comparison -->
+    <section id="scenario5" class="scenario">
+        <div class="chat-container">
+            <div class="scenario-title">📍 Scenario 5: 상세 비교 - 솔루션 비교표</div>
+            
+            <header class="chat-header">
+                <div class="logo-icon">🎯</div>
+                <div class="header-text">
+                    <h1>AI Solution Advisor</h1>
+                    <p>최적의 IT/AI 솔루션을 찾아드립니다</p>
+                </div>
+            </header>
+
+            <div class="messages-area">
+                <div class="message user">
+                    <div class="avatar">U</div>
+                    <div class="bubble">상세 비교 보여주세요</div>
+                </div>
+
+                <div class="message ai">
+                    <div class="avatar">AI</div>
+                    <div>
+                        <div class="bubble">
+                            3개 솔루션의 상세 비교표입니다. 📊
+                        </div>
+                        <div class="comparison-section">
+                            <table class="comparison-table">
+                                <tr>
+                                    <th></th>
+                                    <th>🏆 CogniVision Pro</th>
+                                    <th>AICheck Edge</th>
+                                    <th>QualityVision</th>
+                                </tr>
+                                <tr>
+                                    <td>검출 정확도</td>
+                                    <td><strong>99.7%</strong></td>
+                                    <td>98.2%</td>
+                                    <td>99.1%</td>
+                                </tr>
+                                <tr>
+                                    <td>처리 속도</td>
+                                    <td>0.3초/장</td>
+                                    <td><strong>0.1초/장</strong></td>
+                                    <td>0.5초/장</td>
+                                </tr>
+                                <tr>
+                                    <td>도입 비용</td>
+                                    <td>1.5억</td>
+                                    <td><strong>1.2억</strong></td>
+                                    <td>1.8억</td>
+                                </tr>
+                                <tr>
+                                    <td>구축 기간</td>
+                                    <td>8주</td>
+                                    <td><strong>4주</strong></td>
+                                    <td>12주</td>
+                                </tr>
+                                <tr>
+                                    <td>PCB 특화</td>
+                                    <td><span class="check-icon">✓</span></td>
+                                    <td>△</td>
+                                    <td><span class="check-icon">✓</span></td>
+                                </tr>
+                                <tr>
+                                    <td>딥러닝 지원</td>
+                                    <td><span class="check-icon">✓</span></td>
+                                    <td><span class="check-icon">✓</span></td>
+                                    <td><span class="check-icon">✓</span></td>
+                                </tr>
+                                <tr>
+                                    <td>실시간 모니터링</td>
+                                    <td><span class="check-icon">✓</span></td>
+                                    <td><span class="check-icon">✓</span></td>
+                                    <td>△</td>
+                                </tr>
+                                <tr>
+                                    <td>기존 고객</td>
+                                    <td>삼성전자, LG전자</td>
+                                    <td>현대자동차</td>
+                                    <td>코오롱 그룹사</td>
+                                </tr>
+                                <tr>
+                                    <td>기술 지원</td>
+                                    <td>
+                                        <div class="rating">
+                                            <span class="star">★</span>
+                                            <span class="star">★</span>
+                                            <span class="star">★</span>
+                                            <span class="star">★</span>
+                                            <span class="star empty">★</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="rating">
+                                            <span class="star">★</span>
+                                            <span class="star">★</span>
+                                            <span class="star">★</span>
+                                            <span class="star empty">★</span>
+                                            <span class="star empty">★</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="rating">
+                                            <span class="star">★</span>
+                                            <span class="star">★</span>
+                                            <span class="star">★</span>
+                                            <span class="star">★</span>
+                                            <span class="star">★</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="summary-card" style="margin-top: 20px;">
+                            <h3>💡 AI 분석 의견</h3>
+                            <div style="font-size: 14px; line-height: 1.7; color: var(--text-dark);">
+                                <p>요구사항 분석 결과, <strong>CogniVision Pro</strong>를 추천드립니다.</p>
+                                <br>
+                                <p><strong>추천 이유:</strong></p>
+                                <p>• PCB 검사 특화 솔루션으로 검출 정확도가 가장 높음 (99.7%)</p>
+                                <p>• 예산 범위(1-2억) 내 도입 가능</p>
+                                <p>• 삼성전자, LG전자 등 대기업 레퍼런스 보유</p>
+                                <br>
+                                <p><strong>고려사항:</strong></p>
+                                <p>• 빠른 도입이 중요하다면 AICheck Edge도 검토 가능 (4주 구축)</p>
+                                <p>• 장기적 유지보수 편의성을 중시한다면 QualityVision 검토</p>
+                            </div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="action-btn outline">📧 상담 신청</button>
+                            <button class="action-btn outline">📄 제안서 요청</button>
+                            <button class="action-btn primary">📞 담당자 연결</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="message user">
+                    <div class="avatar">U</div>
+                    <div class="bubble">CogniVision Pro 구축 사례 더 알려줄 수 있어요?</div>
+                </div>
+
+                <div class="message ai">
+                    <div class="avatar">AI</div>
+                    <div class="bubble">
+                        네, CogniVision Pro의 주요 구축 사례를 알려드릴게요.<br><br>
+                        <strong>🏭 삼성전자 베트남 공장</strong><br>
+                        • 스마트폰 PCB 라인 적용<br>
+                        • 불량률 47% 감소<br>
+                        • ROI 14개월만에 달성<br><br>
+                        <strong>🏭 LG전자 평택 공장</strong><br>
+                        • 가전 PCB 라인 적용<br>
+                        • 기존 육안검사 대비 검출률 35% 향상<br><br>
+                        더 자세한 사례나 다른 솔루션 정보가 필요하시면 말씀해주세요!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-area">
+            <div class="input-wrapper">
+                <input type="text" class="chat-input" placeholder="추가 질문이나 다른 솔루션 비교가 필요하시면 말씀해주세요...">
+                <button class="send-btn">전송</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function showScenario(num) {
+            // Hide all scenarios
+            document.querySelectorAll('.scenario').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            
+            // Show selected scenario
+            document.getElementById('scenario' + num).classList.add('active');
+            document.querySelectorAll('.nav-btn')[num - 1].classList.add('active');
+        }
+    </script>
+</body>
+</html>

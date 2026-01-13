@@ -1,0 +1,855 @@
+"""
+AI Solution Advisor - Graph Nodes
+LangGraph 노드 정의 - Intent Router 기반 구조 + Neo4j 연동
+"""
+
+import json
+from typing import Dict, Any, Optional
+
+from graph.state import (
+    GraphState, ConversationPhase, ActionType, IntentType, FormConfig, FormType,
+    Message, Recommendation, SlotValue
+)
+from graph.tools import SolutionDatabase, FormTool, SearchTool, RecommendTool
+from llm import LLMClient, PerplexityClient
+from db import Neo4jClient, DBQueryResult
+from prompts import (
+    SYSTEM_PROMPT, GREETING_MESSAGE,
+    DYNAMIC_RESPONSE_PROMPT,
+    INTENT_ROUTER_PROMPT,
+    WEB_SEARCH_REFORMAT_PROMPT
+)
+from config import settings
+
+
+# ============================================================
+# 헬퍼 함수들
+# ============================================================
+
+def _get_conversation_history(state: GraphState, max_messages: int = 8) -> str:
+    """대화 이력을 문자열로 변환"""
+    history = ""
+    for msg in state.messages[-max_messages:]:
+        role = "사용자" if msg.role == "user" else "AI"
+        history += f"{role}: {msg.content}\n"
+    return history
+
+
+def _get_last_user_message(state: GraphState) -> str:
+    """마지막 사용자 메시지 가져오기"""
+    for msg in reversed(state.messages):
+        if msg.role == "user":
+            return msg.content
+    return ""
+
+
+def _get_original_request(state: GraphState) -> str:
+    """첫 번째 사용자 메시지(원래 요구사항) 가져오기"""
+    for msg in state.messages:
+        if msg.role == "user":
+            return msg.content
+    return "요구사항 없음"
+
+
+# ============================================================
+# 노드 1: Intent Router (의도 분류 + DB 조회 판단)
+# ============================================================
+
+def intent_router_node(state: GraphState, llm: LLMClient) -> GraphState:
+    """
+    사용자 의도 분류 노드
+    + DB 조회 필요 여부 판단
+    
+    Returns:
+        state with current_intent, search_query, needs_db_lookup set
+    """
+    if not llm or not llm.is_available():
+        state.current_intent = IntentType.SLOT_FILLING
+        return state
+    
+    user_message = _get_last_user_message(state)
+    conversation_history = _get_conversation_history(state, max_messages=6)
+    filled_slots = state.get_filled_slots()
+    empty_slots = state.get_empty_required_slots(settings.slot.required_slots)
+    
+    prompt = INTENT_ROUTER_PROMPT.format(
+        filled_slots=json.dumps(filled_slots, ensure_ascii=False, indent=2) if filled_slots else "없음",
+        empty_slots=json.dumps(empty_slots, ensure_ascii=False),
+        conversation_history=conversation_history,
+        user_message=user_message
+    )
+    
+    try:
+        print(f"[DEBUG] Intent Router 호출...")
+        result = llm.complete_json(prompt, system_prompt=SYSTEM_PROMPT)
+        
+        if result:
+            intent_str = result.get("intent", "slot_filling")
+            confidence = result.get("confidence", 0.5)
+            search_query = result.get("search_query", "")
+            extracted_info = result.get("extracted_info", {})
+            reason = result.get("reason", "")
+            
+            # DB 조회 관련
+            needs_db_lookup = result.get("needs_db_lookup", False)
+            db_query_type = result.get("db_query_type", "")
+            db_query_params = result.get("db_query_params", {})
+            
+            print(f"[DEBUG] 의도 분류: {intent_str} (확신도: {confidence})")
+            print(f"[DEBUG] DB 조회 필요: {needs_db_lookup}")
+            if needs_db_lookup:
+                print(f"[DEBUG] DB 쿼리: {db_query_type} / {db_query_params}")
+            print(f"[DEBUG] 분류 이유: {reason}")
+            
+            # Intent 설정
+            try:
+                state.current_intent = IntentType(intent_str)
+            except ValueError:
+                state.current_intent = IntentType.SLOT_FILLING
+            
+            state.search_query = search_query
+            
+            # DB 조회 설정
+            state.needs_db_lookup = needs_db_lookup
+            state.db_query_type = db_query_type if needs_db_lookup else None
+            state.db_query_params = db_query_params if needs_db_lookup else {}
+            
+            # 슬롯 업데이트
+            for slot_name, value in extracted_info.items():
+                if value and str(value).strip():
+                    state.update_slot(slot_name, str(value), source="llm")
+            
+            return state
+            
+    except Exception as e:
+        print(f"[ERROR] Intent Router 오류: {e}")
+        import traceback
+        traceback.print_exc()
+    
+    state.current_intent = IntentType.SLOT_FILLING
+    state.needs_db_lookup = False
+    return state
+
+
+# ============================================================
+# 노드 1.5: DB Lookup (Neo4j 조회)
+# ============================================================
+
+def db_lookup_node(state: GraphState, neo4j: Neo4jClient) -> GraphState:
+    """
+    Neo4j DB 조회 노드
+    조회 결과를 state.db_context에 저장
+    """
+    if not state.needs_db_lookup:
+        return state
+    
+    if not neo4j or not neo4j.is_available():
+        print("[WARNING] Neo4j 사용 불가 - DB 조회 건너뜀")
+        state.db_context = None
+        return state
+    
+    query_type = state.db_query_type
+    params = state.db_query_params
+    
+    print(f"[DEBUG] Neo4j 조회: {query_type} / {params}")
+    
+    try:
+        result = neo4j.query(query_type, params)
+        
+        if result.results:
+            # 결과를 LLM이 이해하기 좋은 형태로 변환
+            context = f"[DB 조회 결과: {result.summary}]\n"
+            context += json.dumps(result.results, ensure_ascii=False, indent=2)
+            state.db_context = context
+            print(f"[DEBUG] DB 조회 성공: {len(result.results)}건")
+        else:
+            state.db_context = f"[DB 조회 결과 없음: {result.summary}]"
+            print(f"[DEBUG] DB 조회 결과 없음")
+        
+    except Exception as e:
+        print(f"[ERROR] DB 조회 실패: {e}")
+        state.db_context = None
+    
+    return state
+
+
+# ============================================================
+# 노드 2: Web Search (Perplexity)
+# ============================================================
+
+def web_search_node(state: GraphState, perplexity: PerplexityClient, llm: LLMClient) -> GraphState:
+    """
+    Perplexity를 통한 웹 검색 노드
+    검색 후 LLM으로 결과를 자연스럽게 정리
+    """
+    if not perplexity or not perplexity.is_available():
+        state.add_message(
+            "assistant",
+            "죄송합니다, 웹 검색 서비스에 연결할 수 없습니다. PERPLEXITY_API_KEY를 확인해주세요.\n\n다른 질문을 해주시겠어요?",
+            action_type=ActionType.MESSAGE
+        )
+        return state
+    
+    user_message = _get_last_user_message(state)
+    search_query = state.search_query or user_message
+    conversation_context = _get_conversation_history(state, max_messages=4)
+    
+    try:
+        print(f"[DEBUG] Perplexity 검색 시작: {search_query}")
+        
+        search_result = perplexity.search_for_advisor(
+            query=search_query,
+            conversation_context=conversation_context
+        )
+        
+        print(f"[DEBUG] Perplexity 검색 완료: {len(search_result.content)}자")
+        
+        # LLM으로 결과 정리
+        if llm and llm.is_available():
+            reformat_prompt = WEB_SEARCH_REFORMAT_PROMPT.format(
+                conversation_context=conversation_context,
+                user_question=user_message,
+                search_result=search_result.content
+            )
+            
+            reformatted = llm.complete_json(reformat_prompt, system_prompt=SYSTEM_PROMPT)
+            
+            if reformatted:
+                message = reformatted.get("message", search_result.content)
+                follow_up = reformatted.get("follow_up_question", "")
+                
+                if follow_up:
+                    message += f"\n\n{follow_up}"
+                
+                # CONFIRMATION 상태면 추천 진행 여부 리마인더 추가
+                if state.phase == ConversationPhase.CONFIRMATION:
+                    message += "\n\n---\n💡 준비되시면 솔루션 추천해드릴게요!"
+                
+                # 선택지 표시 안함 (대화형)
+                state.form_config = None
+                state.add_message(
+                    "assistant",
+                    message,
+                    action_type=ActionType.MESSAGE,
+                    metadata={"search_query": search_query, "citations": search_result.citations}
+                )
+                return state
+        
+        # LLM 없으면 원본 그대로
+        state.add_message(
+            "assistant",
+            search_result.content,
+            action_type=ActionType.WEB_SEARCH,
+            metadata={"search_query": search_query}
+        )
+        return state
+        
+    except Exception as e:
+        print(f"[ERROR] 웹 검색 오류: {e}")
+        import traceback
+        traceback.print_exc()
+        
+        state.add_message(
+            "assistant",
+            f"검색 중 문제가 발생했습니다. 다시 질문해주시겠어요?",
+            action_type=ActionType.MESSAGE
+        )
+        return state
+
+
+# ============================================================
+# 노드 3: Slot Filling (기존 대화형 + DB Context)
+# ============================================================
+
+def slot_filling_node(state: GraphState, llm: LLMClient, db: SolutionDatabase) -> GraphState:
+    """슬롯 필링 대화 노드 (DB 조회 결과 포함)"""
+    if not llm or not llm.is_available():
+        state.add_message(
+            "assistant",
+            "죄송합니다, AI 서비스에 연결할 수 없습니다.",
+            action_type=ActionType.MESSAGE
+        )
+        return state
+    
+    conversation_history = _get_conversation_history(state)
+    last_user_msg = _get_last_user_message(state)
+    original_request = _get_original_request(state)  # 원래 요구사항
+    filled_slots = state.get_filled_slots()
+    required_slots = settings.slot.required_slots
+    important_slots = getattr(settings.slot, 'important_slots', [])
+    empty_required = state.get_empty_required_slots(required_slots)
+    
+    # DB Context가 있으면 프롬프트에 추가
+    db_context_section = ""
+    if state.db_context:
+        db_context_section = f"\n\n## 참고 정보 (DB 조회 결과)\n{state.db_context}\n"
+        print(f"[DEBUG] DB Context 포함됨")
+    
+    prompt = DYNAMIC_RESPONSE_PROMPT.format(
+        original_request=original_request,  # 원래 요구사항 전달!
+        filled_slots=json.dumps(filled_slots, ensure_ascii=False, indent=2) if filled_slots else "없음",
+        empty_slots=json.dumps(empty_required + important_slots, ensure_ascii=False),
+        conversation_history=conversation_history,
+        user_message=last_user_msg
+    )
+    
+    # DB Context 추가
+    if db_context_section:
+        prompt = prompt + db_context_section + "\n위 DB 조회 결과를 참고하여 정확한 정보로 응답하세요."
+    
+    try:
+        print(f"[DEBUG] Slot Filling LLM 호출...")
+        result = llm.complete_json(prompt, system_prompt=SYSTEM_PROMPT)
+        
+        if result:
+            # 유효한 슬롯 이름만 필터링
+            valid_slots = {
+                "purpose", "user_scale", "budget_range", "timeline",
+                "category", "subcategory", "infrastructure", "scale_type",
+                "data_integration", "tech_capability"
+            }
+            
+            extracted = result.get("extracted_info", {})
+            for slot_name, value in extracted.items():
+                # 유효한 슬롯만 저장 (내부 변수 제외)
+                if slot_name in valid_slots and value and str(value).strip():
+                    # dict인 경우 스킵
+                    if isinstance(value, dict):
+                        continue
+                    state.update_slot(slot_name, str(value), source="llm")
+            
+            message = result.get("message", "좀 더 자세히 알려주시겠어요?")
+            
+            # 필수 슬롯 확인 - 다 채워졌으면 자동 요약
+            empty_required = state.get_empty_required_slots(required_slots)
+            if len(empty_required) == 0 or result.get("ready_for_summary"):
+                state.phase = ConversationPhase.CONFIRMATION
+                return _generate_summary_response(state)
+            
+            # show_options는 무시 (선택지 표시 안함)
+            state.form_config = None
+            state.add_message(
+                "assistant",
+                message,
+                action_type=ActionType.MESSAGE
+            )
+            
+            # DB context 사용 후 초기화
+            state.db_context = None
+            state.needs_db_lookup = False
+            
+            return state
+            
+    except Exception as e:
+        print(f"[ERROR] Slot Filling 오류: {e}")
+        import traceback
+        traceback.print_exc()
+    
+    state.add_message(
+        "assistant",
+        "죄송합니다, 잠시 문제가 생겼어요. 다시 말씀해주시겠어요?",
+        action_type=ActionType.MESSAGE
+    )
+    return state
+
+
+# ============================================================
+# 노드 4: Recommendation (추천) - Neo4j + Perplexity 폴백
+# ============================================================
+
+RELEVANCE_CHECK_PROMPT = """당신은 IT/AI 솔루션 전문가입니다.
+사용자의 요구사항과 검색된 솔루션들이 얼마나 관련있는지 판단해주세요.
+
+## 사용자 요구사항
+{user_requirements}
+
+## 원래 요청
+{original_request}
+
+## 검색된 솔루션들
+{search_results}
+
+## 판단 기준
+- 사용자가 원하는 **목적**을 달성할 수 있는가?
+- 사용자의 **규모/예산**에 적합한가?
+- 기술적으로 **관련성**이 있는가?
+
+## 응답 (JSON)
+```json
+{{
+    "is_sufficient": true/false,
+    "reason": "판단 이유 (간단히)",
+    "missing_info": "부족한 정보가 있다면 무엇인지"
+}}
+```
+"""
+
+
+def recommendation_node(
+    state: GraphState, 
+    db: SolutionDatabase,
+    neo4j: Optional[Neo4jClient] = None,
+    perplexity: Optional[PerplexityClient] = None,
+    llm: Optional[LLMClient] = None
+) -> GraphState:
+    """
+    추천 응답 생성 - Neo4j 우선, 부족하면 Perplexity 폴백
+    
+    흐름:
+    1. Neo4j에서 요구사항 기반 검색
+    2. LLM이 "사용자 의도 충족 여부" 판단
+    3. 부족하면 Perplexity로 추가 검색
+    4. 결과 합쳐서 응답 생성
+    """
+    requirements = state.get_filled_slots()
+    original_request = _get_original_request(state)
+    
+    db_results = []
+    web_results = None
+    
+    # ============================================
+    # 1️⃣ Neo4j 검색
+    # ============================================
+    if neo4j and neo4j.is_available():
+        print(f"[DEBUG] Neo4j 추천 검색 시작...")
+        
+        # 카테고리/서브카테고리 기반 검색
+        category = requirements.get("category", "")
+        subcategory = requirements.get("subcategory", "")
+        purpose = requirements.get("purpose", "")
+        
+        # 키워드 검색
+        search_keyword = subcategory or category or purpose
+        if search_keyword:
+            result = neo4j.search_solutions(search_keyword)
+            if result.results:
+                db_results = result.results
+                print(f"[DEBUG] Neo4j 결과: {len(db_results)}개")
+    
+    # ============================================
+    # 2️⃣ LLM이 결과 충분한지 판단
+    # ============================================
+    is_sufficient = False
+    
+    if db_results and llm and llm.is_available():
+        print(f"[DEBUG] LLM 관련성 판단 중...")
+        
+        # 결과를 문자열로 변환
+        results_str = "\n".join([
+            f"- {r.get('solution', 'N/A')}: {r.get('description', 'N/A')}"
+            for r in db_results[:5]
+        ])
+        
+        req_str = "\n".join([f"- {k}: {v}" for k, v in requirements.items() if v])
+        
+        prompt = RELEVANCE_CHECK_PROMPT.format(
+            user_requirements=req_str,
+            original_request=original_request,
+            search_results=results_str if results_str else "검색 결과 없음"
+        )
+        
+        try:
+            result = llm.complete_json(prompt, system_prompt=SYSTEM_PROMPT)
+            if result:
+                is_sufficient = result.get("is_sufficient", False)
+                reason = result.get("reason", "")
+                print(f"[DEBUG] LLM 판단: 충분={is_sufficient}, 이유={reason}")
+        except Exception as e:
+            print(f"[ERROR] LLM 판단 실패: {e}")
+            is_sufficient = len(db_results) >= 3  # 폴백: 3개 이상이면 충분
+    else:
+        # LLM 없으면 개수로 판단
+        is_sufficient = len(db_results) >= 3
+    
+    # ============================================
+    # 3️⃣ 부족하면 Perplexity 폴백 검색
+    # ============================================
+    if not is_sufficient and perplexity and perplexity.is_available():
+        print(f"[DEBUG] Perplexity 폴백 검색 시작...")
+        
+        # 검색 쿼리 생성
+        category = requirements.get("category", "AI")
+        purpose = requirements.get("purpose", "")
+        subcategory = requirements.get("subcategory", "")
+        
+        search_query = f"{category} {subcategory} {purpose} 솔루션 추천 비교".strip()
+        
+        try:
+            web_result = perplexity.search_for_advisor(
+                query=search_query,
+                conversation_context=f"요구사항: {original_request}"
+            )
+            web_results = web_result.content
+            print(f"[DEBUG] Perplexity 결과: {len(web_results)}자")
+        except Exception as e:
+            print(f"[ERROR] Perplexity 검색 실패: {e}")
+    
+    # ============================================
+    # 4️⃣ 결과 합쳐서 응답 생성
+    # ============================================
+    response_parts = []
+    
+    # DB 결과가 있으면 표시
+    if db_results:
+        response_parts.append("📊 **데이터베이스 추천 결과**\n")
+        for i, r in enumerate(db_results[:3], 1):
+            name = r.get('solution', 'N/A')
+            desc = r.get('description', '')
+            vendor = r.get('vendor', '')
+            license_type = r.get('license', '')
+            
+            response_parts.append(f"**{i}. {name}**")
+            if vendor:
+                response_parts.append(f"   • 제공사: {vendor}")
+            if license_type:
+                response_parts.append(f"   • 라이선스: {license_type}")
+            if desc:
+                response_parts.append(f"   • {desc[:100]}...")
+            response_parts.append("")
+    
+    # 웹 검색 결과가 있으면 표시
+    if web_results:
+        if db_results:
+            response_parts.append("\n🌐 **추가 정보 (웹 검색)**\n")
+        else:
+            response_parts.append("🌐 **솔루션 추천 (웹 검색)**\n")
+        response_parts.append(web_results)
+    
+    # 결과가 아예 없으면
+    if not db_results and not web_results:
+        # 기존 JSON DB로 폴백
+        recommend_tool = RecommendTool(db)
+        json_results = recommend_tool.recommend(requirements, top_n=3)
+        
+        if json_results:
+            response_parts.append("🎉 **추천 솔루션**\n")
+            for r in json_results:
+                sol = r.get("solution", {})
+                response_parts.append(f"**{r['rank']}. {sol.get('name', 'N/A')}**")
+                response_parts.append(f"   • 매칭: {r['match_score']}%")
+                response_parts.append(f"   • {', '.join(r.get('reasons', []))}")
+                response_parts.append("")
+            
+            state.recommendations = [
+                Recommendation(
+                    solution_id=r["solution"]["id"],
+                    rank=r["rank"],
+                    match_score=r["match_score"],
+                    reasons=r["reasons"],
+                    considerations=r["considerations"],
+                    solution_data=r["solution"]
+                )
+                for r in json_results
+            ]
+        else:
+            response_parts.append("😅 현재 요구사항에 딱 맞는 솔루션을 찾지 못했어요.")
+            response_parts.append("조건을 조금 조정하거나, 더 자세한 정보를 알려주시면 다시 찾아볼게요!")
+    
+    response = "\n".join(response_parts)
+    response += "\n\n더 자세한 정보가 필요하시면 말씀해주세요!"
+    
+    # 대화형으로 출력 (카드 렌더링 안 함)
+    state.add_message(
+        "assistant",
+        response,
+        action_type=ActionType.MESSAGE
+    )
+    
+    state.phase = ConversationPhase.RECOMMENDATION
+    return state
+
+
+# ============================================================
+# 노드 5: General QA (일반 대화)
+# ============================================================
+
+def general_qa_node(state: GraphState, llm: LLMClient) -> GraphState:
+    """일반 대화 처리"""
+    user_message = _get_last_user_message(state)
+    
+    # 대화가 이미 진행 중인지 확인 (메시지가 4개 이상이면 진행 중)
+    is_conversation_ongoing = len(state.messages) > 4
+    
+    # 짧은 응답은 이전 대화 계속으로 처리 (Intent Router가 잘못 분류했을 수 있음)
+    short_responses = ["어", "어어", "응", "네", "ㅇㅇ", "그래", "좋아", "됐어", "ㅇㅋ", "오키", "해줘"]
+    if any(user_message.strip() == word for word in short_responses):
+        # 대화 중간이면 slot_filling으로 처리해야 함 → 여기서는 자연스럽게 이어가기
+        state.add_message(
+            "assistant",
+            "네, 알겠습니다! 계속 진행할게요.",
+            action_type=ActionType.MESSAGE
+        )
+        return state
+    
+    # 인사 처리 - 대화 시작 시만
+    if any(word in user_message.lower() for word in ["안녕", "하이", "hello", "hi"]):
+        if is_conversation_ongoing:
+            # 대화 중간에 "안녕"은 인사가 아니라 다른 의미일 수 있음
+            state.add_message(
+                "assistant",
+                "네! 무엇을 더 도와드릴까요?",
+                action_type=ActionType.MESSAGE
+            )
+        else:
+            state.add_message(
+                "assistant",
+                "안녕하세요! 무엇을 도와드릴까요? 😊",
+                action_type=ActionType.MESSAGE
+            )
+        return state
+    
+    # 감사 처리
+    if any(word in user_message.lower() for word in ["고마워", "감사", "땡큐", "thank"]):
+        state.add_message(
+            "assistant",
+            "도움이 되셨다니 기쁩니다! 더 궁금한 것이 있으시면 언제든 물어보세요. 😊",
+            action_type=ActionType.MESSAGE
+        )
+        return state
+    
+    # 대화 중간의 일반 응답 - LLM으로 자연스럽게 처리
+    if llm and llm.is_available():
+        try:
+            conversation_context = _get_conversation_history(state, max_messages=6)
+            filled_slots = state.get_filled_slots()
+            
+            # CONFIRMATION 상태면 컨텍스트에 요구사항 정보 추가
+            context_info = ""
+            if state.phase == ConversationPhase.CONFIRMATION:
+                context_info = f"""
+현재 파악된 요구사항:
+- 목적: {filled_slots.get('purpose', '미정')}
+- 규모: {filled_slots.get('user_scale', '미정')}
+- 예산: {filled_slots.get('budget_range', '미정')}
+- 인프라: {filled_slots.get('infrastructure', '미정')}
+
+질문에 답변한 후, 자연스럽게 "이 정보로 솔루션 추천해드릴까요?" 또는 "더 궁금한 거 있으시면 말씀해주세요!" 같이 마무리하세요.
+"""
+            
+            response = llm.complete(
+                prompt=f"대화 이력:\n{conversation_context}\n{context_info}\n사용자: {user_message}\n\n자연스럽게 답변하세요.",
+                system_prompt="당신은 친절한 IT/AI 솔루션 어드바이저입니다. 전문적이지만 편한 말투로 답변하세요. 문단 사이에 빈 줄을 넣어 가독성을 높이세요."
+            )
+            
+            state.add_message(
+                "assistant",
+                response.content,
+                action_type=ActionType.MESSAGE
+            )
+            return state
+        except:
+            pass
+    
+    state.add_message(
+        "assistant",
+        "네, 더 필요하신 것이 있으시면 말씀해주세요!",
+        action_type=ActionType.MESSAGE
+    )
+    return state
+
+
+# ============================================================
+# 노드 6: Summary (요약)
+# ============================================================
+
+def _generate_summary_response(state: GraphState) -> GraphState:
+    """요약 응답 생성 - 핵심 정보만 깔끔하게"""
+    filled = state.get_filled_slots()
+    
+    # 표시할 핵심 슬롯만 필터링 (내부 변수 제외)
+    display_slots = {
+        "purpose": "도입 목적",
+        "user_scale": "사용 규모", 
+        "budget_range": "예산 범위",
+        "timeline": "도입 시기",
+        "infrastructure": "인프라",
+        "data_integration": "연동 시스템",
+    }
+    
+    summary_lines = []
+    for slot, label in display_slots.items():
+        if slot in filled and filled[slot]:
+            value = filled[slot]
+            # dict인 경우 문자열로 변환하지 않고 스킵
+            if isinstance(value, dict):
+                continue
+            summary_lines.append(f"• **{label}**: {value}")
+    
+    # 추론된 기술 분야 추가 (있으면)
+    if filled.get("category"):
+        cat = filled.get("category", "")
+        subcat = filled.get("subcategory", "")
+        if subcat:
+            summary_lines.insert(0, f"• **분야**: {cat} > {subcat}")
+        elif cat:
+            summary_lines.insert(0, f"• **분야**: {cat}")
+    
+    response = "📋 **요구사항 정리**\n\n"
+    response += "\n".join(summary_lines)
+    response += "\n\n이대로 추천해드릴까요?\n\n💬 궁금한 게 더 있으시면 편하게 물어보세요!"
+    
+    # 선택지 없이 자연스러운 대화로
+    state.form_config = None
+    state.add_message(
+        "assistant",
+        response,
+        action_type=ActionType.SHOW_SUMMARY,
+        metadata={"summary": filled}
+    )
+    
+    return state
+
+
+# ============================================================
+# 노드 7: Greeting (인사)
+# ============================================================
+
+def greeting_node(state: GraphState) -> GraphState:
+    """초기 인사 메시지"""
+    state.add_message(
+        "assistant",
+        GREETING_MESSAGE,
+        action_type=ActionType.MESSAGE
+    )
+    state.form_config = None
+    state.phase = ConversationPhase.SLOT_FILLING
+    return state
+
+
+# ============================================================
+# 메인 응답 노드 (라우팅 통합)
+# ============================================================
+
+def response_node(
+    state: GraphState, 
+    db: SolutionDatabase, 
+    llm: Optional[LLMClient] = None,
+    router_llm: Optional[LLMClient] = None,
+    perplexity: Optional[PerplexityClient] = None,
+    neo4j: Optional[Neo4jClient] = None,
+    summary_llm: Optional[LLMClient] = None  # 요약/추천용 고성능 LLM
+) -> GraphState:
+    """
+    메인 응답 노드 - Intent 기반 라우팅 + Neo4j 연동
+    
+    Args:
+        state: 현재 상태
+        db: 솔루션 DB
+        llm: 메인 LLM (대화/슬롯필링)
+        router_llm: Router LLM (의도 분류용, 빠른 모델)
+        perplexity: Perplexity 클라이언트
+        neo4j: Neo4j 클라이언트
+        summary_llm: Summary LLM (요약/추천용, 고성능 모델)
+    """
+    # router_llm이 없으면 llm 사용 (fallback)
+    intent_llm = router_llm if router_llm and router_llm.is_available() else llm
+    # summary_llm이 없으면 llm 사용 (fallback)
+    recommend_llm = summary_llm if summary_llm and summary_llm.is_available() else llm
+    
+    print(f"[DEBUG] response_node 호출됨")
+    print(f"[DEBUG] Main LLM: {llm.model if llm else 'N/A'}")
+    print(f"[DEBUG] Router LLM: {intent_llm.model if intent_llm else 'N/A'}")
+    print(f"[DEBUG] Summary LLM: {recommend_llm.model if recommend_llm else 'N/A'}")
+    print(f"[DEBUG] 현재 phase: {state.phase}")
+    
+    # 확인 단계 처리
+    if state.phase == ConversationPhase.CONFIRMATION:
+        last_msg = _get_last_user_message(state).lower()
+        
+        # 1. 확정 → 추천 진행 (Summary LLM 사용)
+        confirmation_words = ["맞", "네", "확인", "추천해", "좋아", "✅", "응", "어", "ㅇㅇ", "해줘", "부탁"]
+        if any(word in last_msg for word in confirmation_words):
+            return recommendation_node(state, db, neo4j, perplexity, recommend_llm)
+        
+        # 2. 수정 요청 → 슬롯 필링으로
+        elif any(word in last_msg for word in ["수정", "바꿔", "변경", "아니", "✏️", "다시"]):
+            state.phase = ConversationPhase.SLOT_FILLING
+            state.add_message(
+                "assistant",
+                "어떤 부분을 수정하시겠어요? 말씀해주세요.",
+                action_type=ActionType.MESSAGE
+            )
+            return state
+        
+        # 3. 그 외 (질문) → Intent Router로 처리, phase 유지
+        else:
+            print(f"[DEBUG] CONFIRMATION 단계에서 질문 감지: {last_msg}")
+            
+            if intent_llm and intent_llm.is_available():
+                state = intent_router_node(state, intent_llm)
+                intent = state.current_intent
+                print(f"[DEBUG] 질문 의도: {intent}")
+                
+                # DB 조회 필요 시
+                if state.needs_db_lookup and neo4j and neo4j.is_available():
+                    state = db_lookup_node(state, neo4j)
+                
+                # 질문 유형에 따라 처리 (phase는 CONFIRMATION 유지!)
+                if intent == IntentType.WEB_SEARCH or intent == IntentType.COMPARISON:
+                    return web_search_node(state, perplexity, llm)
+                else:
+                    # 일반 질문 처리
+                    return general_qa_node(state, llm)
+            
+            # LLM 없으면 일반 응답
+            state.add_message(
+                "assistant",
+                "질문에 대해 답변드리고 싶은데, 조금 더 구체적으로 말씀해주시겠어요?",
+                action_type=ActionType.MESSAGE
+            )
+            return state
+    
+    # 추천 단계 (Summary LLM 사용)
+    if state.phase == ConversationPhase.RECOMMENDATION:
+        return recommendation_node(state, db, neo4j, perplexity, recommend_llm)
+    
+    # Intent Router 실행 (Router LLM 사용 - 빠른 모델)
+    if intent_llm and intent_llm.is_available():
+        state = intent_router_node(state, intent_llm)  # Router LLM 사용!
+        intent = state.current_intent
+        
+        print(f"[DEBUG] 분류된 의도: {intent}")
+        
+        # DB 조회 필요 시 실행
+        if state.needs_db_lookup and neo4j and neo4j.is_available():
+            state = db_lookup_node(state, neo4j)
+        
+        # Intent에 따라 분기
+        if intent == IntentType.WEB_SEARCH:
+            return web_search_node(state, perplexity, llm)  # 메인 LLM
+        
+        elif intent == IntentType.COMPARISON:
+            return web_search_node(state, perplexity, llm)  # 메인 LLM
+        
+        elif intent == IntentType.RECOMMENDATION:
+            empty_required = state.get_empty_required_slots(settings.slot.required_slots)
+            if len(empty_required) == 0:
+                return recommendation_node(state, db, neo4j, perplexity, recommend_llm)  # Summary LLM!
+            else:
+                return slot_filling_node(state, llm, db)  # 메인 LLM
+        
+        elif intent == IntentType.GENERAL_QA:
+            return general_qa_node(state, llm)  # 메인 LLM
+        
+        else:
+            return slot_filling_node(state, llm, db)  # 메인 LLM
+    
+    else:
+        state.add_message(
+            "assistant",
+            "죄송합니다, AI 서비스에 연결할 수 없습니다. API 키를 확인해주세요.",
+            action_type=ActionType.MESSAGE
+        )
+        return state
+
+
+# ============================================================
+# 레거시 호환용
+# ============================================================
+
+def extract_slots_node(state: GraphState, llm: Optional[LLMClient] = None) -> GraphState:
+    return state
+
+def router_node(state: GraphState) -> GraphState:
+    state.current_action = ActionType.SHOW_FORM
+    return state

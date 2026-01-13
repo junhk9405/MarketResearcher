@@ -1,0 +1,115 @@
+{
+  "solution": {
+    "id": "sol_browserbase",
+    "name": "Browserbase",
+    "description": "Browserbase는 AI 에이전트와 애플리케이션을 위한 서버리스 클라우드 브라우저 플랫폼으로, 원격에서 브라우저를 생성·조작해 웹 자동화·스크래핑·에이전트 브라우징 워크로드의 인프라·운영 난제를 해결한다. 인프라 관리, 봇 차단, 인증 세션 유지, 스케일링 문제를 해소하고 API 호출만으로 확장 가능한 브라우저 플릿을 제공하는 것이 핵심 가치다. 또한 스텔스 모드, CAPTCHA 처리, 세션 리플레이, 프록시 네트워크 등 신뢰성 높은 자동화 기능과 에이전트 통합 도구를 내장해 LLM/에이전트 기반 웹 상호작용을 쉽게 구현한다.",
+    "features": [
+      {
+        "name": "서버리스 클라우드 헤드리스 브라우저",
+        "detail": "API로 브라우저 인스턴스를 생성·제거하며 글로벌 리전의 고정 사양(예: 4 vCPU) 브라우저를 제공해 지연시간을 줄이고 자동 스케일링을 지원한다."
+      },
+      {
+        "name": "세션 관리 및 인증 친화적 워크플로우",
+        "detail": "쿠키·인증 상태를 유지하는 세션/컨텍스트 API로 로그인 상태를 안정적으로 유지해 반복적 스크래핑·자동화 작업에 적합하다."
+      },
+      {
+        "name": "스텔스·CAPTCHA·프록시 관리",
+        "detail": "지문(fingerprint) 생성, 레지덴셜 프록시, 관리형 CAPTCHA 해결 기능을 제공해 봇 탐지 회피 및 안정적 자동화를 보장한다."
+      },
+      {
+        "name": "관찰 가능성(Observability)",
+        "detail": "Live View 임베드, 세션 리플레이, 명령 로그·소스코드 캡처 등으로 디버깅·컴플라이언스 목적으로 활용 가능한 관찰 도구를 제공한다."
+      },
+      {
+        "name": "Stagehand 오픈소스 SDK",
+        "detail": "자연어 기반 지시를 고수준 브라우저 액션(page.goto, page.act, page.extract 등)으로 변환하는 SDK를 제공해 에이전트-driven 브라우저 조작을 지원한다."
+      },
+      {
+        "name": "Director(노코드) 및 MCP 통합",
+        "detail": "노코드 멀티스텝 자동화 UI(Director)와 MCP 오픈소스 서버를 통해 다양한 LLM(예: GPT‑4, Claude, Gemini)과의 표준화된 도구 호출 인터페이스를 제공한다."
+      }
+    ],
+    "strengths": [
+      "AI 에이전트 중심 설계 - LLM·에이전트 워크로드에 특화된 브라우저 인프라와 Stagehand·MCP 같은 에이전트 툴을 통합 제공한다.",
+      "신뢰성·스케일링 최적화 - 서버리스 브라우저, 자동 스케일링, 글로벌 리전 구조로 대량 세션을 낮은 지연으로 처리하며 인프라 운영 부담을 줄인다.",
+      "강력한 스텔스·보안·컴플라이언스 - 지문 관리, 프록시, CAPTCHA 처리와 SOC‑2/HIPAA 등 컴플라이언스 옵션 및 세분화된 로깅을 결합해 규제 산업에 적합하다.",
+      "풍부한 생태계 통합성 - Playwright/Puppeteer/Selenium 호환성과 LangChain, crewAI 등 주요 AI 스택과 연동 가능하다."
+    ],
+    "weaknesses": [
+      "가격·할당 정책 불투명 - 공개된 요금 구조가 없어 대규모 도입 전 비용 예측이 어려움 → 엔터프라이즈 협의 필요(확인필요).",
+      "브라우저 의존적 워크로드에 한정 - API 기반 시스템에는 과도한 선택일 수 있으며 UI 기반 웹 인터페이스가 핵심인 업무에 적합.",
+      "상대적으로 새로운 서비스 - 전통적 RPA/테스트 툴 대비 레퍼런스·베스트프랙티스가 제한적일 수 있음."
+    ],
+    "use_cases": [
+      "경쟁사/시장 인텔리전스 수집 및 가격·재고 모니터링 에이전트",
+      "로그인 필요한 SaaS/파트너 포털에서의 데이터 수집·리포트 다운로드(공식 API 미제공 시스템 통합)",
+      "KYC/규제 포털 및 내부 감사용 브라우저 액션 기록·리플레이 워크플로우",
+      "LLM 에이전트가 웹에서 로그인해 주문·티켓 발행·트랜잭션 수행하는 실행형 에이전트 시나리오"
+    ],
+    "deployment_type": [
+      "Cloud",
+      "SaaS",
+      "Hybrid"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": true,
+      "price_range": "확인필요",
+      "pricing_model": "사용량 기반 (확인필요)"
+    },
+    "target_company_size": [
+      "Startup",
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Application",
+    "functional_role": "에이전트인프라",
+    "mad_category": "Machine Learning & Artificial Intelligence - Build",
+    "mad_subcategory": "Agent Infra / Tooling",
+    "support_korean": "확인필요",
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_browserbase",
+    "name": "Browserbase",
+    "description": "AI 에이전트와 애플리케이션을 위한 서버리스 클라우저 플랫폼을 제공하는 기업"
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Playwright",
+        "comparison": "코드 기반 브라우저 자동화 프레임워크로 유연하지만 인프라·프록시·스텔스·세션 리플레이 등 관리형 기능은 직접 구축해야 하는 점에서 차별화됨"
+      },
+      {
+        "name": "Selenium",
+        "comparison": "전통적 테스트 자동화 스택으로 생태계는 크지만 AI 에이전트 통합, 스텔스·CAPTCHA·프록시 관리 등은 기본 제공하지 않아 Browserbase와 경쟁 관계"
+      },
+      {
+        "name": "UiPath",
+        "comparison": "데스크톱·웹 RPA에 강점이 있으나 서버리스 클라우드 브라우저와 MCP/Stagehand 기반의 AI 에이전트 통합 측면에서는 Browserbase가 더 특화(확인필요)"
+      }
+    ],
+    "complements": [
+      {
+        "name": "LangChain",
+        "direction": "upstream",
+        "use_case": "에이전트 오케스트레이션 레이어로 Browserbase의 MCP/SDK를 도구로 연결해 복잡한 브라우저 워크플로우를 관리"
+      },
+      {
+        "name": "Beam AI",
+        "direction": "parallel",
+        "use_case": "에이전트 인프라 및 워크플로우 자동화 통합으로 비즈니스 프로세스를 웹 상에서 자동 수행"
+      },
+      {
+        "name": "Trigger.dev",
+        "direction": "downstream",
+        "use_case": "일정/이벤트 기반으로 Browserbase 세션을 트리거해 크롤링·자동화 작업을 백엔드에서 오케스트레이션"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_browserbase_20251229_150031.json",
+    "converted_at": "2025-12-29T16:00:23.751886",
+    "original_collected_at": "2025-12-29T15:00:31.369198"
+  }
+}

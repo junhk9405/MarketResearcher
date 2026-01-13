@@ -1,0 +1,119 @@
+{
+  "solution": {
+    "id": "sol_sqreamdb",
+    "name": "SQreamDB",
+    "description": "SQreamDB는 NVIDIA GPU와 CUDA를 활용하는 GPU 가속 컬럼 기반 데이터웨어하우스(DB)로, 페타바이트급 대용량 데이터에 대한 SQL 기반 분석을 가속하도록 설계된 관계형 DBMS입니다. 디스크 기반 컬럼 저장구조와 하이퍼 파티셔닝, 존 맵 등을 통해 대규모 스캔·집계 연산에서 높은 처리량과 빠른 적재 성능을 제공합니다. 온프레미스 및 주요 퍼블릭 클라우드의 GPU 인스턴스에서 동작하며 기존 SQL/BI/ETL 도구와의 호환성을 통해 기존 분석 환경의 성능과 비용 효율을 개선하는 것을 목표로 합니다.",
+    "features": [
+      {
+        "name": "GPU 가속 컬럼 기반 SQL 엔진",
+        "detail": "컬럼 지향 저장구조와 GPU 대량 병렬 연산을 결합해 JOIN, GROUP BY, 정렬, 집계 등의 분석 쿼리를 GPU에서 고속으로 처리."
+      },
+      {
+        "name": "하이퍼 파티셔닝 및 청크 기반 스토리지",
+        "detail": "수직(컬럼)·수평(청크) 2단계 파티셔닝과 청크별 범위/통계(존 맵)를 사용해 불필요한 I/O를 회피하고 캐시 활용을 최적화."
+      },
+      {
+        "name": "대규모 배치/스트리밍 적재 가속",
+        "detail": "GPU 가속을 이용한 고속 데이터 적재를 지원하며, 소규모 인서트는 비최적 청크로 우선 기록하고 백그라운드에서 재정렬·재압축."
+      },
+      {
+        "name": "지능형 CPU/GPU/메모리 자원 활용",
+        "detail": "작업 특성에 따라 CPU와 GPU 중 적절한 실행 위치를 자동 선택하고 필요한 컬럼/청크만 GPU로 전송해 메모리 사용을 제어."
+      },
+      {
+        "name": "클러스터링 및 공유 스토리지 지원",
+        "detail": "단일 노드 또는 다중 노드 클러스터 구성 가능하며 NAS/NFS 등 공유 스토리지를 통해 병렬 액세스 최적화."
+      },
+      {
+        "name": "표준 SQL 및 BI/ETL 호환성",
+        "detail": "관계형 SQL을 사용하고 JDBC/ODBC 드라이버를 제공해 주요 BI/ETL 도구와 통합 가능(세부 호환 리스트는 확인필요)."
+      },
+      {
+        "name": "온프레미스 및 클라우드 지원",
+        "detail": "x86-64 및 IBM POWER9 서버 + NVIDIA GPU 환경에 설치 가능하며 AWS, Azure, IBM Cloud의 GPU 인스턴스에서 실행 가능."
+      }
+    ],
+    "strengths": [
+      "페타바이트급 분석에 최적화 - 디스크 기반 컬럼 스토리지로 10TB~PB 규모의 대용량 데이터셋을 단일 인스턴스 또는 클러스터에서 처리하도록 설계됨",
+      "하드웨어 대비 높은 성능/효율 - GPU 병렬 연산, 고압축, 하이퍼 파티셔닝, 존 맵 등으로 동일 워크로드에 적은 서버/GPU로 처리해 TCO 절감 가능",
+      "유연한 배포 옵션 및 표준 SQL 지원 - 온프레미스·클라우드 양쪽 지원 및 기존 SQL 인력/도구 재사용으로 도입 장벽 낮음",
+      "고속 데이터 적재와 분석 동시 가속 - 적재·압축·쿼리 전반을 GPU로 가속해 전체 파이프라인 처리 속도를 개선"
+    ],
+    "weaknesses": [
+      "NVIDIA GPU 및 CUDA 의존도 - 특정 GPU/HW에 최적화되어 있어 GPU가 없거나 타 벤더 GPU 사용 시 성능 이점 제한",
+      "대용량 분석 특화로 OLTP/소규모 워크로드 부적합 - 트랜잭션 중심의 서비스나 소규모 데이터셋에는 적합하지 않음",
+      "라이선스·비용 및 생태계 정보 투명성 부족 - 오픈소스가 아니며 가격정책·파트너 정보 등이 공개 문서에서 제한적이라 확인 필요"
+    ],
+    "use_cases": [
+      "통신사/ISP 로그 및 네트워크 이벤트 대규모 분석(수십 TB 이상)",
+      "금융 거래·리스크 분석 및 대규모 시계열 집계 분석",
+      "대형 e-commerce의 사용자 행동 로그 기반 추천·퍼널 분석",
+      "IoT/센서 데이터의 장기 저장 및 페타바이트급 히스토리 분석",
+      "기존 Hadoop/Hive 또는 CPU 기반 DW에서 성능·비용 한계에 따른 오프로드·가속 DW"
+    ],
+    "deployment_type": [
+      "On-premise",
+      "Cloud",
+      "Hybrid"
+    ],
+    "license_type": "상용",
+    "pricing": {
+      "has_free_tier": false,
+      "price_range": "별도문의",
+      "pricing_model": "별도문의"
+    },
+    "target_company_size": [
+      "SMB",
+      "Enterprise"
+    ],
+    "tech_layer": "Platform",
+    "functional_role": "데이터웨어하우스",
+    "mad_category": "Infrastructure - Store & Stream",
+    "mad_subcategory": "GPU Databases",
+    "support_korean": false,
+    "has_api": true
+  },
+  "company": {
+    "id": "comp_sqream",
+    "name": "SQream",
+    "description": "SQream은 GPU 가속 데이터웨어하우스 솔루션인 SQreamDB를 제공하는 기업입니다."
+  },
+  "relationships": {
+    "competes_with": [
+      {
+        "name": "Kinetica",
+        "comparison": "GPU 기반 인메모리 분석 DB로 초저지연·실시간 분석에 강점; Kinetica는 1~10TB급 인메모리 실시간 분석에 적합하고, SQream은 디스크 기반으로 10TB~PB급 배치/대용량 분석에 더 적합"
+      },
+      {
+        "name": "OmniSci",
+        "comparison": "GPU 기반 인메모리 DB 및 시각화 플랫폼으로 대화형 쿼리에 강점; OmniSci는 메모리 중심으로 수~수십 TB 규모에 적합하고 SQream은 페타바이트급 디스크 기반 분석에서 우위"
+      },
+      {
+        "name": "Brytlyt",
+        "comparison": "PostgreSQL 기반 GPU 가속 DB 등과 경쟁하며, Brytlyt 등은 PostgreSQL 생태계와의 연동이 특징인 반면 SQream은 페타바이트급 비인메모리 워크로드에 최적화"
+      }
+    ],
+    "complements": [
+      {
+        "name": "Kubernetes",
+        "direction": "parallel",
+        "use_case": "컨테이너화 및 오케스트레이션을 통한 배포·확장·업데이트 자동화(정식 Helm/Operator 지원 여부 확인필요)"
+      },
+      {
+        "name": "Pure Storage FlashBlade",
+        "direction": "downstream",
+        "use_case": "클러스터 환경에서 NAS/NFS 기반 고성능 공유 스토리지를 통해 병렬 I/O 및 대용량 네임스페이스 성능 향상"
+      },
+      {
+        "name": "Apache Kafka",
+        "direction": "upstream",
+        "use_case": "스트리밍 데이터 수집 파이프라인으로 사용해 SQreamDB로 고속 적재 및 실시간/배치 분석용 데이터 공급(구체 커넥터 지원 여부 확인필요)"
+      }
+    ]
+  },
+  "_meta": {
+    "source_file": "collected_data\\mad_sqream_20251229_152244.json",
+    "converted_at": "2025-12-29T16:59:05.621488",
+    "original_collected_at": "2025-12-29T15:22:44.080971"
+  }
+}
