@@ -13,9 +13,11 @@ from typing import List, Dict, Optional
 # ============================================
 # 🔐 연결 정보
 # ============================================
-URI = "neo4j+s://0c2a9963.databases.neo4j.io"
-USERNAME = "neo4j"
-PASSWORD = "bNHlTfS4pdGeFPVlQJy1lYVnE9TMybRvjkTdTdphbOs"
+import os
+
+URI = os.getenv("NEO4J_URI", "")
+USERNAME = os.getenv("NEO4J_USERNAME", "neo4j")
+PASSWORD = os.getenv("NEO4J_PASSWORD", "")
 
 
 class SolutionAdvisorDB:

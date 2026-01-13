@@ -1,6 +1,7 @@
 # Track only selected module folders (repo root)
 /*
 !.gitignore
+!/README.md
 !/mad-crawler/
 !/mad-normalizer/
 !/mad-organizer/
@@ -20,4 +21,3 @@
 **/.pytest_cache/
 **/node_modules/
 **/*.log
-

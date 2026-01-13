@@ -21,9 +21,9 @@ AI Solution Advisor에 Neo4j 그래프 DB를 연결하기 위한 작업.
 ## 🔐 Neo4j 연결 정보
 
 ```python
-URI = "neo4j+s://0c2a9963.databases.neo4j.io"
+URI = "neo4j+s://<your-instance>.databases.neo4j.io"
 USERNAME = "neo4j"
-PASSWORD = "bNHlTfS4pdGeFPVlQJy1lYVnE9TMybRvjkTdTdphbOs"
+PASSWORD = "<your-password>"
 ```
 
 ---

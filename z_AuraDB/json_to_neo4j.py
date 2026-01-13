@@ -35,9 +35,9 @@ load_dotenv()
 # ============================================
 # Neo4j 연결 정보
 # ============================================
-DEFAULT_URI = os.getenv("NEO4J_URI", "neo4j+s://0c2a9963.databases.neo4j.io")
+DEFAULT_URI = os.getenv("NEO4J_URI", "")
 DEFAULT_USERNAME = os.getenv("NEO4J_USERNAME", "neo4j")
-DEFAULT_PASSWORD = os.getenv("NEO4J_PASSWORD", "bNHlTfS4pdGeFPVlQJy1lYVnE9TMybRvjkTdTdphbOs")
+DEFAULT_PASSWORD = os.getenv("NEO4J_PASSWORD", "")
 
 
 class JsonToNeo4j:
@@ -52,6 +52,9 @@ class JsonToNeo4j:
     
     def connect(self) -> bool:
         """Neo4j 연결"""
+        if not self.uri or not self.user or not self.password:
+            print("Neo4j connection info missing. Set NEO4J_URI/NEO4J_USERNAME/NEO4J_PASSWORD in .env or environment.")
+            return False
         try:
             self.driver = GraphDatabase.driver(self.uri, auth=(self.user, self.password))
             self.driver.verify_connectivity()
