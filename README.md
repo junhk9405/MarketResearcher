@@ -104,8 +104,3 @@ streamlit run app.py
 
 `OPENAI_API_KEY`, `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD`는 `z_advisor/.env` 또는 `z_advisor/src/.env`에 넣으면 로드됩니다(`z_advisor/src/config/settings.py` 참고).
 
-## 보안/키 관리(중요)
-
-- `.env` 파일/키는 Git에 커밋하지 않는 것을 원칙으로 합니다.
-- 이 레포는 `**/.env`, `**/.env.*`를 무시하도록 설정되어 있습니다(`.gitignore`).
-- API 키/DB 비밀번호가 한번이라도 외부에 노출되었다면, 즉시 폐기/재발급(로테이션) 후 교체하세요.
